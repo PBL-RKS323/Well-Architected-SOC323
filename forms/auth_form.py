@@ -1,8 +1,7 @@
 from flask_wtf import FlaskForm
 from wtforms import StringField, PasswordField, BooleanField, SubmitField
-from wtforms.validators import DataRequired, Email, Length, EqualTo, Regexp, ValidationError
+from wtforms.validators import DataRequired, Email, Length, EqualTo, Regexp
 
-from models.user import User
 
 # Semua simbol diterima (mis. # - _ .), tidak dibatasi ke daftar tertentu
 PASSWORD_POLICY = r"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s]).{8,128}$"
@@ -56,9 +55,6 @@ class RegisterForm(FlaskForm):
     ])
     submit = SubmitField("Buat Akun")
 
-    def validate_email(self, field):
-        if User.query.filter_by(email=field.data.strip().lower()).first():
-            raise ValidationError("Email sudah terdaftar!")
 
 
 class LoginForm(FlaskForm):

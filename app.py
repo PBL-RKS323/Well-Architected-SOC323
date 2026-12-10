@@ -47,6 +47,16 @@ def create_app(config_class=Config):
         raise RuntimeError("SECRET_KEY belum diisi. Salin .env.example menjadi .env lalu isi SECRET_KEY.")
     if not app.config.get("SQLALCHEMY_DATABASE_URI"):
         raise RuntimeError("DATABASE_URL belum diisi di file .env.")
+    if str(app.config.get("APP_ENV", "development")).lower() == "production":
+        secret = str(app.config["SECRET_KEY"])
+        if len(secret) < 32 or "ganti-dengan" in secret:
+            raise RuntimeError("SECRET_KEY production harus acak dan minimal 32 karakter.")
+        if str(app.config["SQLALCHEMY_DATABASE_URI"]).startswith("sqlite"):
+            raise RuntimeError("DATABASE_URL production tidak boleh SQLite.")
+        if not app.config.get("SESSION_COOKIE_SECURE"):
+            raise RuntimeError("SESSION_COOKIE_SECURE harus aktif di production.")
+        if app.config.get("DEBUG"):
+            raise RuntimeError("DEBUG harus mati di production.")
 
     if app.config["TRUST_PROXY"]:
         # Ambil IP asli klien dari header X-Forwarded-For yang dikirim Nginx
@@ -105,7 +115,7 @@ def create_app(config_class=Config):
         response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
         response.headers["Content-Security-Policy"] = (
             "default-src 'self'; "
-            "script-src 'self' https://cdn.jsdelivr.net; "
+            "script-src 'self' https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5; "
             "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
             "font-src 'self' https://fonts.gstatic.com; "
             "img-src 'self' data:; "

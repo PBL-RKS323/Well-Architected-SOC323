@@ -26,10 +26,12 @@ class KodeOtp(db.Model):
 
     RESET_PASSWORD = "reset_password"
     VERIFIKASI_EMAIL = "verifikasi_email"
+    GANTI_EMAIL = "ganti_email"
     LOGIN = "login"
     JUDUL = {
         RESET_PASSWORD: "Atur ulang kata sandi",
         VERIFIKASI_EMAIL: "Verifikasi email",
+        GANTI_EMAIL: "Verifikasi email baru",
         LOGIN: "Masuk ke panel toko",
     }
 

@@ -28,6 +28,16 @@ def pengaturan_email():
     return akun_controller.ubah_email()
 
 
+@akun_bp.route("/pengaturan/email/verifikasi", methods=["GET", "POST"])
+def verifikasi_email_baru():
+    return akun_controller.verifikasi_email_baru()
+
+
+@akun_bp.route("/pengaturan/email/verifikasi/kirim-ulang", methods=["POST"])
+def verifikasi_email_baru_kirim_ulang():
+    return akun_controller.verifikasi_email_baru_kirim_ulang()
+
+
 @akun_bp.route("/pengaturan/password", methods=["POST"])
 def pengaturan_password():
     return akun_controller.ubah_password()

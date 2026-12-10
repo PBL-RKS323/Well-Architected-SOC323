@@ -6,6 +6,7 @@ from flask import render_template, redirect, url_for, flash, session, g
 
 from forms.auth_form import KodeOtpForm, LupaPasswordForm, ResetPasswordForm
 from helpers.email import email_aktif, kirim_kode_otp
+from helpers.rate_limit import catat_rate_limit, cek_rate_limit
 from helpers.security_logger import log_event
 from helpers.sesi import mulai_sesi, halaman_awal, samarkan_email
 from models import db
@@ -16,7 +17,7 @@ BATAS_TERTUNDA_DETIK = 15 * 60  # login yang menunggu kode harus selesai dalam 1
 PESAN_KODE_SALAH = "Kode salah atau sudah kedaluwarsa."
 
 
-def _kirim(user, tujuan):
+def _kirim(user, tujuan, recipient=None):
     """Membuat & mengirim kode. Mengembalikan pesan error, atau None jika terkirim."""
     try:
         kode = KodeOtp.buat(user, tujuan)
@@ -26,7 +27,7 @@ def _kirim(user, tujuan):
             return "Terlalu banyak permintaan kode. Coba lagi sekitar 1 jam lagi."
         return f"Tunggu {e.detik} detik sebelum meminta kode baru."
     db.session.commit()
-    if not kirim_kode_otp(user, kode, KodeOtp.JUDUL[tujuan]):
+    if not kirim_kode_otp(user, kode, KodeOtp.JUDUL[tujuan], recipient=recipient):
         return "Email gagal dikirim. Coba lagi beberapa saat lagi."
     log_event("OTP_SENT", user_id=user.id, purpose=tujuan)
     return None
@@ -116,6 +117,11 @@ def lupa_password():
         return redirect(url_for("akun.pengaturan"))
     form = LupaPasswordForm()
     if email_aktif() and form.validate_on_submit():
+        if (retry := cek_rate_limit("reset")):
+            flash(f"Terlalu banyak permintaan. Coba lagi dalam {retry} detik.", "danger")
+            response = render_template("auth/lupa_password.html", form=form, aktif=True)
+            return response, 429, {"Retry-After": str(retry)}
+        catat_rate_limit("reset")
         email = form.email.data.strip().lower()
         user = _user_aktif(email)
         if user:
@@ -160,6 +166,10 @@ def lupa_password_kirim_ulang():
     email = session.get("reset_email")
     if not email or not email_aktif():
         return redirect(url_for("auth.lupa_password"))
+    if cek_rate_limit("reset"):
+        flash("Terlalu banyak permintaan. Coba lagi nanti.", "danger")
+        return redirect(url_for("auth.lupa_password_kode"))
+    catat_rate_limit("reset")
     user = _user_aktif(email)
     if user:
         _kirim(user, KodeOtp.RESET_PASSWORD)

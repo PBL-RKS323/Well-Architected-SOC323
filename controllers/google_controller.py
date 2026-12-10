@@ -79,6 +79,11 @@ def callback():
         if user is not None:
             if user.google_sub and user.google_sub != sub:
                 return _gagal("google_account_mismatch")
+            if not user.email_terverifikasi:
+                log_event("GOOGLE_LOGIN_FAILED", logging.WARNING, reason="unverified_existing_account",
+                          user_id=user.id, status="failure")
+                flash("Email akun lama belum terverifikasi. Masuk dengan email dan verifikasi dulu.", "warning")
+                return redirect(url_for("auth.login"))
             if user.is_staf_toko():
                 # Akun panel tidak disambungkan otomatis lewat kesamaan email: jika email akun admin pernah
                 # salah ketik / milik orang lain, pemilik Gmail itu bisa ikut masuk sebagai admin.
@@ -86,6 +91,10 @@ def callback():
                 flash("Akun Admin/Staf masuk dengan email dan kata sandi.", "warning")
                 return redirect(url_for("auth.login"))
             user.google_sub = sub
+            # Kata sandi lama dicabut agar akun yang disiapkan penyerang tidak tetap bisa masuk.
+            user.set_password(secrets.token_urlsafe(32))
+            log_event("GOOGLE_ACCOUNT_LINKED", logging.WARNING, user_id=user.id,
+                      password_revoked=1, status="success")
 
     if user is None:
         user = User(username=_buat_username(email), nama_lengkap=_nama_dari_google(info, email), email=email,

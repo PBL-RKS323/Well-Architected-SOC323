@@ -34,19 +34,31 @@ def _cek_gambar(file_data):
 
 
 def upload_secure_image(file_data, target_folder):
-    """Menyimpan gambar setelah lolos cek ukuran dan isi biner.
+    """Validasi lalu encode ulang gambar produk/bukti bayar.
 
-    Mengembalikan nama file baru, atau None jika file ditolak.
+    Encode ulang membuang EXIF, metadata, dan payload polyglot yang menempel
+    setelah data gambar. Format JPEG/PNG dipertahankan.
     """
     actual_mime = _cek_gambar(file_data)
     if actual_mime is None:
         return None
-
-    # 3. Nama file acak dengan ekstensi sesuai isi asli, nama asli dari pengguna dibuang
-    unique_filename = f"{uuid.uuid4().hex}{ALLOWED_MIME_TYPES[actual_mime]}"
-
+    try:
+        with Image.open(file_data.stream) as img:
+            if img.width * img.height > MAX_PIXELS:
+                return None
+            img.load()
+            img = ImageOps.exif_transpose(img)
+            if actual_mime == "image/png":
+                img = img.convert("RGBA") if img.mode in ("RGBA", "LA", "P") else img.convert("RGB")
+                fmt, ext, kwargs = "PNG", ".png", {"optimize": True}
+            else:
+                img = img.convert("RGB")
+                fmt, ext, kwargs = "JPEG", ".jpg", {"quality": 88, "optimize": True}
+    except (UnidentifiedImageError, OSError, Image.DecompressionBombError, ValueError):
+        return None
+    unique_filename = f"{uuid.uuid4().hex}{ext}"
     os.makedirs(target_folder, exist_ok=True)
-    file_data.save(os.path.join(target_folder, unique_filename))
+    img.save(os.path.join(target_folder, unique_filename), fmt, **kwargs)
     return unique_filename
 
 
