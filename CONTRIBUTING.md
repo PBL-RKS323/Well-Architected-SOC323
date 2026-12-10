@@ -44,6 +44,10 @@ Admin repository perlu mengaktifkan branch protection untuk `development` dan `m
 
 Merge memakai merge commit atau squash sesuai keputusan reviewer, tetapi pesan akhir harus tetap menjelaskan perubahan dan pull request sumber.
 
+## Changelog
+
+Perbarui `CHANGELOG.md` untuk perubahan yang terlihat pengguna, perubahan keamanan, migrasi, atau perubahan cara menjalankan aplikasi. Tulis singkat: apa berubah, dampaknya, dan cara verifikasi.
+
 ## Secret dan data
 
 Jangan commit `.env`, password, token, API key, private key, cookie, OTP, database, dump, log, backup, atau screenshot berisi data sensitif. Gunakan `.env.example` dengan nilai kosong atau contoh aman. Jika secret terlanjur masuk, laporkan ke ketua tim, rotasi secret, dan bersihkan histori sesuai prosedur keamanan.
