@@ -43,6 +43,8 @@ jobs:
 
       - name: Compose config smoke
         env:
+          POSTGRES_DB: ci_db
+          POSTGRES_USER: ci_user
           POSTGRES_PASSWORD: ci-only-password
           SECRET_KEY: ci-test-secret
         run: docker compose -f docker-compose.yml config --quiet
