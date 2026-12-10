@@ -5,6 +5,7 @@ from wtforms import StringField, DecimalField, IntegerField, TextAreaField, File
 from wtforms.validators import DataRequired, InputRequired, Length, NumberRange, Optional, ValidationError
 
 from forms.auth_form import KLIEN_MAKS_2MB
+from models.kategori import Kategori
 from models.produk import Produk
 
 ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg"}
@@ -18,8 +19,16 @@ class FormProduk(FlaskForm):
     ])
     merek = SelectField("Merek", choices=[(m, m) for m in Produk.MEREK],
                         validators=[DataRequired(message="Merek wajib dipilih!")])
-    kategori = SelectField("Kategori", choices=[(k, k) for k in Produk.KATEGORI],
+    kategori = SelectField("Kategori", choices=[],
                            validators=[DataRequired(message="Kategori wajib dipilih!")])
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        aktif = [k.nama for k in Kategori.query.filter_by(aktif=True).order_by(Kategori.urutan, Kategori.nama).all()]
+        pilihan = aktif or Produk.KATEGORI
+        if self.kategori.data and self.kategori.data not in pilihan:
+            pilihan = [self.kategori.data] + pilihan
+        self.kategori.choices = [(k, k) for k in pilihan]
     harga = DecimalField("Harga (Rp)", places=2, validators=[
         DataRequired(message="Harga wajib diisi dengan angka!"),
         NumberRange(min=1000, max=999_999_999, message="Harga harus antara Rp 1.000 dan Rp 999.999.999"),

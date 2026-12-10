@@ -1,7 +1,7 @@
 import logging
 from functools import wraps
 
-from flask import request, session, redirect, url_for, flash, g
+from flask import request, session, redirect, url_for, flash, g, jsonify
 
 from helpers.security_logger import log_event
 from models import db
@@ -11,10 +11,12 @@ from models.user import User
 # Nama endpoint memakai awalan Blueprint ("toko.", "auth.").
 PUBLIC_ENDPOINTS = {
     "static",
-    "toko.beranda", "toko.jelajah", "toko.produk_detail", "toko.kredit_foto",
+    "toko.beranda", "toko.jelajah", "toko.produk_detail", "toko.kredit_foto", "toko.syarat_ketentuan", "toko.privasi",
     "auth.login", "auth.register", "auth.verifikasi_kode", "auth.verifikasi_kirim_ulang",
     "auth.lupa_password", "auth.lupa_password_kode", "auth.lupa_password_kirim_ulang",
     "auth.login_google", "auth.login_google_callback",
+    "api.csrf_token", "api.produk_list", "api.produk_detail", "api.kategori_list", "api.kategori_detail",
+    "healthz", "readyz",
 }
 
 
@@ -53,6 +55,8 @@ def init_auth_middleware(app):
 
         # 2. Autentikasi global
         if g.user is None:
+            if request.path.startswith("/api/"):
+                return jsonify({"error": {"code": "unauthorized", "message": "Login diperlukan."}}), 401
             flash("Silakan login terlebih dahulu untuk mengakses halaman ini.", "warning")
             # next hanya untuk GET (URL aksi POST tidak bisa dibuka ulang setelah login)
             return redirect(url_for("auth.login", next=request.full_path.rstrip("?") if request.method == "GET" else None))
