@@ -27,7 +27,12 @@ Pengujian perangkat lunak mencakup pengujian unit fungsional, pengujian integras
 ## 2. Hasil Ringkasan Eksekusi Pengujian
 
 - **Framework**: `pytest 9.1.1` (Python 3.13)
-- **Total Test Cases**: **186 tests**
-- **Tingkat Kelulusan (Pass Rate)**: **100% Passed (186/186)**
+- **Total Test Cases**: jumlah test sesuai commit yang diuji
+- **Tingkat Kelulusan (Pass Rate)**: hasil dicatat pada pull request atau laporan pengujian commit terkait
 - **Waktu Eksekusi Total**: ~2 menit
-- **Status Regresi**: Zero regression (semua dependensi terisolasi dengan aman di database memori / sqlite testing).
+- **Status Regresi**: Regresi dinilai dari test suite commit terkait (semua dependensi terisolasi dengan aman di database memori / sqlite testing).
+
+
+## Catatan status remediation
+
+Angka test dan hasil scan lama pada dokumen ini adalah catatan historis. Untuk branch `fix/audit-remediation`, gunakan hasil perintah, tanggal, commit, cakupan, dan pengecualian yang dicatat di pull request. Jangan memakai angka lama sebagai bukti commit baru.

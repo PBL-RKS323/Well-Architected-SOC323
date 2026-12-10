@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased] - Remediasi audit repository
+
+- Branch `fix/audit-remediation` mengintegrasikan context docs dan validasi client, lalu memperbaiki manajemen repo, kategori, REST API, keamanan, logging, CI, Docker, dan dokumentasi DevOps.
+- Status rilis menunggu review pull request ke `development` dan promosi ke `main`.
+
 Setiap perubahan dicatat di sini: apa yang berubah, alasannya, dan cara mengujinya.
 Format tanggal: YYYY-MM-DD (WIB).
 

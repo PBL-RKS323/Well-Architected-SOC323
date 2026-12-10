@@ -28,7 +28,7 @@ Pengujian otomatis terhadap vektor serangan OWASP Top 10 pada runtime aplikasi:
 - **Tool**: `pip-audit v2.8.0`
 - **Temuan Awal**: 41 CVE pada paket `pillow 12.3.0` dan advisory pada `pip 26.1.2`.
 - **Tindakan**: Upgrade menyeluruh ke **Pillow 13.0.0** dan **pip 26.3**.
-- **Hasil**: **0 known vulnerabilities found** (100% Bersih).
+- **Hasil**: **tidak ada kerentanan yang diketahui pada pemindaian saat itu.
 
 ---
 
@@ -42,3 +42,8 @@ Aplikasi terhubung ke **Wazuh Agent** melalui berkas log audit terstruktur `logs
 4. **Rule 100204 (Level 7)**: Upaya upload berkas berbahaya / manipulasi magic byte (`UPLOAD_REJECTED`).
 5. **Rule 100205 (Level 6)**: Upaya brute-force / enumerasi kode kupon promo (`COUPON_ABUSE`).
 6. **Rule 100206 (Level 9)**: Upaya pelanggaran isolasi IDOR / privilege escalation antar-pengguna (`IDOR_ATTEMPT`).
+
+
+## Catatan status remediation
+
+Angka test dan hasil scan lama pada dokumen ini adalah catatan historis. Untuk branch `fix/audit-remediation`, gunakan hasil perintah, tanggal, commit, cakupan, dan pengecualian yang dicatat di pull request. Jangan memakai angka lama sebagai bukti commit baru.

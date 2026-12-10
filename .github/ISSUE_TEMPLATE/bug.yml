@@ -1,0 +1,21 @@
+name: Bug
+description: Laporkan bug yang bisa direproduksi
+title: "[bug] "
+labels: [bug]
+body:
+  - type: textarea
+    id: masalah
+    attributes: {label: Masalah, description: Apa yang terjadi}
+    validations: {required: true}
+  - type: textarea
+    id: reproduksi
+    attributes: {label: Langkah reproduksi}
+    validations: {required: true}
+  - type: textarea
+    id: diharapkan
+    attributes: {label: Hasil yang diharapkan}
+    validations: {required: true}
+  - type: input
+    id: branch
+    attributes: {label: Branch dan commit}
+    validations: {required: true}
