@@ -1,7 +1,7 @@
 # DevOps
 
 ## CI
-GitHub Actions berjalan pada pull request dan push ke `development` atau `main`. Job memakai Python 3.11 dan 3.12, cache pip, lint Ruff `E9,F`, pytest, Bandit level medium ke atas, pip-audit, gitleaks, Docker build, dan artifact laporan. CI tidak melakukan deploy produksi otomatis.
+Template workflow ada di `docs/github-actions-ci.yml.example` dan harus disalin admin ke `.github/workflows/ci.yml` karena integrasi GitHub saat ini tidak punya izin menulis workflow. Setelah disalin, GitHub Actions berjalan pada pull request dan push ke `development` atau `main`. Job memakai Python 3.11 dan 3.12, cache pip, lint Ruff `E9,F`, pytest, Bandit level medium ke atas, pip-audit, gitleaks, Docker build, dan artifact laporan. CI tidak melakukan deploy produksi otomatis.
 
 ## Docker lokal
 Isi variabel wajib di shell atau file `.env` lokal yang tidak di-commit: `SECRET_KEY`, `POSTGRES_DB`, `POSTGRES_USER`, dan `POSTGRES_PASSWORD`. Lalu jalankan `docker compose up --build`. Aplikasi hanya bind ke `127.0.0.1:8000`. Migrasi dijalankan operator dengan `docker compose exec app flask db upgrade` setelah database siap.
