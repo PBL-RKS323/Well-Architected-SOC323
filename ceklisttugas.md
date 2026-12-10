@@ -18,70 +18,74 @@
 
 ## Aturan pengisian
 
-- Ceklis ini adalah catatan status tim, bukan bukti persetujuan dosen.
+- Ceklis ini catatan status tim, bukan bukti persetujuan dosen.
 - Paraf, nilai, dan persetujuan dosen tidak dicatat di file ini.
-- Catatan harus menyebut branch, commit, file, test, atau bukti lain. Hindari klaim selesai tanpa bukti.
-- Perbaikan audit sudah masuk `development` melalui PR #2. Workflow CI sudah masuk `development` melalui PR #3 dan CI hijau.
+- Catatan harus menyebut branch, file, test, atau bukti lain.
+- Perbaikan audit sudah masuk `development` melalui PR #2. CI sudah aktif melalui PR #3.
 
 ## Ceklis progres
 
-- [x] **FR-001: Autentikasi dan Otorisasi** — Login, register, logout, Google OAuth, OTP email, RBAC admin/staff/customer.
-  - [x] Login/Register/Logout
-  - [x] RBAC (Role-Based Access Control)
-  - [x] Fitur tambahan (Google OAuth, OTP email, reset password)
-  - **Catatan:** Di `development` (PR #2), `app/auth/routes.py`, `app/models.py`, `app/utils.py`, dan template auth; test auth/RBAC ada di `tests/`.
+- [x] **FR-001: Registrasi Akun** — User dapat membuat akun baru dengan email, username, dan password.
+  - [x] Form Registrasi
+  - [x] Validasi Input
+  - [x] Enkripsi Password
+  - **Catatan:** Di `development` (PR #2), `app/auth/forms.py`, `app/auth/routes.py`, `app/models.py`, `tests/test_auth.py`.
 
-- [x] **FR-002: Manajemen Produk dan Katalog** — CRUD produk, kategori, pencarian, filter, sorting, detail produk.
-  - [x] CRUD Produk (Create, Read, Update, Delete)
-  - [x] Katalog Produk
+- [x] **FR-002: Login dan Logout** — User dapat login, logout, session management, dan reset password.
+  - [x] Form Login
+  - [x] Session Management
+  - [x] Reset Password
+  - **Catatan:** Di `development` (PR #2), Flask-Login, OTP email, Google OAuth opsional, reset password, `tests/test_auth.py`, `tests/test_google_oauth.py`.
+
+- [x] **FR-003: Manajemen Produk** — Admin dapat CRUD produk dengan upload gambar, kategori, stok, harga, dan pencarian.
+  - [x] CRUD Produk
+  - [x] Upload Gambar
   - [x] Pencarian dan Filter
-  - **Catatan:** Di `development` (PR #2), `app/main/routes.py`, `app/admin/routes.py`, `app/api/routes.py`, dan CRUD kategori; test produk/katalog ada di `tests/`.
+  - **Catatan:** Di `development` (PR #2), `app/admin/routes.py`, CRUD kategori, upload gambar aman, `tests/test_admin_products.py`, `tests/test_categories.py`.
 
-- [x] **FR-003: Keranjang Belanja** — Tambah, ubah jumlah, hapus item, subtotal, checkout.
+- [x] **FR-004: Katalog dan Detail Produk** — User dapat melihat katalog, detail produk, pencarian, filter kategori, dan sorting harga.
+  - [x] Halaman Katalog
+  - [x] Detail Produk
+  - [x] Pencarian dan Filter
+  - **Catatan:** Di `development` (PR #2), `app/main/routes.py`, template katalog dan detail, `tests/test_catalog.py`.
+
+- [x] **FR-005: Keranjang Belanja** — User dapat menambah, mengubah jumlah, dan menghapus produk dari keranjang.
   - [x] Tambah ke Keranjang
-  - [x] Update Jumlah
+  - [x] Ubah Jumlah
   - [x] Hapus Item
-  - **Catatan:** Di `development` (PR #2), `app/main/routes.py`, `app/api/routes.py`, dan template keranjang; test keranjang ada di `tests/`.
+  - **Catatan:** Di `development` (PR #2), keranjang web dan REST API, `tests/test_cart_checkout.py`, `tests/test_api.py`.
 
-- [x] **FR-004: Checkout dan Pemesanan** — Checkout, alamat, metode pembayaran, upload bukti, order tracking.
+- [x] **FR-006: Checkout dan Pemesanan** — User dapat checkout, memilih metode pembayaran, upload bukti, dan melihat status pesanan.
   - [x] Proses Checkout
   - [x] Upload Bukti Pembayaran
-  - [x] Status Pesanan
-  - **Catatan:** Di `development` (PR #2), checkout, upload bukti, riwayat pesanan, dan status pesanan; test checkout/pesanan ada di `tests/`.
-
-- [x] **FR-005: Dashboard Admin** — Statistik, manajemen produk, pesanan, ulasan, laporan.
-  - [x] Statistik Dashboard
-  - [x] Manajemen Produk dan Pesanan
-  - [x] Laporan Transaksi
-  - **Catatan:** Di `development` (PR #2), `app/admin/routes.py` dan template admin; test admin/laporan ada di `tests/`.
-
-- [x] **FR-006: Profil Pengguna** — Edit profil, ganti password, alamat, riwayat pesanan.
-  - [x] Edit Profil
   - [x] Riwayat Pesanan
-  - **Catatan:** Di `development` (PR #2), profil, alamat, ganti password, dan riwayat pesanan; test profil ada di `tests/`.
+  - **Catatan:** Di `development` (PR #2), checkout, upload bukti pembayaran, riwayat dan detail pesanan, `tests/test_cart_checkout.py`.
 
-- [x] **FR-007: Ulasan dan Rating** — Beri ulasan, rating bintang, moderasi admin.
+- [x] **FR-007: Dashboard Admin** — Admin dapat melihat statistik, mengelola pesanan, produk, pengguna, ulasan, dan laporan.
+  - [x] Statistik Dashboard
+  - [x] Manajemen Pesanan
+  - [x] Laporan Transaksi
+  - **Catatan:** Di `development` (PR #2), `app/admin/routes.py`, template admin, `tests/test_admin_orders.py`, `tests/test_reports.py`.
+
+- [x] **FR-008: Profil Pengguna** — User dapat mengedit profil, mengganti password, dan melihat riwayat pesanan.
+  - [x] Edit Profil
+  - [x] Ganti Password
+  - [x] Riwayat Pesanan
+  - **Catatan:** Di `development` (PR #2), `app/main/routes.py`, template profil, `tests/test_profile.py`.
+
+- [x] **FR-009: Ulasan dan Rating** — User dapat memberi ulasan dan rating, admin dapat memoderasi ulasan.
   - [x] Beri Ulasan
+  - [x] Rating Bintang
   - [x] Moderasi Admin
-  - **Catatan:** Di `development` (PR #2), ulasan pelanggan dan moderasi admin; test ulasan ada di `tests/`.
+  - **Catatan:** Di `development` (PR #2), ulasan produk dan moderasi admin, `tests/test_reviews.py`.
 
-- [x] **FR-008: Keamanan Aplikasi** — Hash password, CSRF, XSS, SQL injection, rate limiting.
+- [x] **FR-010: Keamanan Aplikasi** — Hash password, CSRF, XSS, SQL injection, rate limiting, dan validasi input.
   - [x] Hash Password
   - [x] CSRF Protection
   - [x] Rate Limiting
-  - **Catatan:** Di `development` (PR #2), CSRF, rate limit, header keamanan, validasi upload, dan audit log; test keamanan ada di `tests/`.
+  - **Catatan:** Di `development` (PR #2), CSRF, rate limit, header keamanan, validasi upload, audit log, `tests/test_security.py`.
 
-- [x] **FR-009: Logging Keamanan** — Log login, gagal login, akses admin, perubahan data.
-  - [x] Log Login/Logout
-  - [x] Log Akses Admin
-  - **Catatan:** Di `development` (PR #2), `app/security_logging.py` dan pemanggilan audit log pada aksi sensitif; pengiriman log ke Wazuh belum terbukti di repository.
-
-- [x] **FR-010: Validasi Input** — Validasi client-side dan server-side, sanitasi input.
-  - [x] Validasi Server-side
-  - [x] Validasi Client-side
-  - **Catatan:** Di `development` (PR #2), validasi form server-side dan JavaScript client-side; test validasi ada di `tests/`.
-
-- [ ] **FR-011: Testing dan Deployment** — Unit testing, integration testing, deployment live.
+- [ ] **FR-011: Testing dan Deployment** — Unit testing, integration testing, deployment.
   - [x] Unit Testing
   - [ ] Deployment Live
-  - **Catatan:** Di `development` (PR #2 dan PR #3), test otomatis ada di `tests/` dan CI menjalankan pytest serta memeriksa konfigurasi Docker Compose. Deployment runtime, PostgreSQL, Wazuh, dan lab SOC belum terbukti dari repository ini.
+  - **Catatan:** Test ada di `tests/` dan CI hijau pada PR #3. Konfigurasi Docker Compose ada. Deployment runtime, PostgreSQL, Wazuh, dan lab SOC belum terbukti dari repository ini.
