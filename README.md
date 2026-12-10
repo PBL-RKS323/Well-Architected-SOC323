@@ -1,25 +1,31 @@
 # Well Architected SOC 323
 
-Proyek PBL RKS-323 Politeknik Negeri Batam: aplikasi e-commerce Elektronik Store berbasis Flask dan bukti pendukung SOC. Aplikasi web adalah workload yang dimonitor, bukan bukti bahwa seluruh rantai SOC sudah teruji ujung ke ujung.
+Proyek PBL RKS-323 Politeknik Negeri Batam: aplikasi e-commerce Elektronik Store berbasis Flask dan bukti pendukung SOC. Aplikasi web adalah aplikasi yang dipantau, bukan bukti bahwa seluruh rantai SOC sudah teruji ujung ke ujung.
+
+## Mulai dari sini
+
+1. Pakai branch `development` untuk pekerjaan baru.
+2. Baca [CONTRIBUTING.md](CONTRIBUTING.md) untuk cara membuat branch dan pull request.
+3. Jalankan aplikasi dan test dengan perintah pada bagian di bawah.
+4. Baca [docs/context/README.md](docs/context/README.md) untuk urutan dokumen konteks.
 
 ## Status branch dan penilaian
 
 - `main`: versi stabil yang dinilai dan di-deploy setelah promosi dari `development`.
-- `development`: branch integrasi tim. Pull request fitur dan perbaikan ditujukan ke sini.
-- `fix/audit-remediation`: branch perbaikan audit yang sedang direview. Isinya belum menjadi versi resmi sebelum merge ke `development`, lalu promosi `development` ke `main`.
-- Branch lama `ExpYudha`, `fix/validasi-klien`, dan `docs/context-md` jangan dipakai untuk pekerjaan baru. Branch tersebut boleh dihapus tim setelah isi yang relevan terverifikasi masuk melalui pull request remediation.
+- `development`: branch integrasi tim. Pull request fitur dan perbaikan ditujukan ke sini. Perbaikan audit dan workflow CI sudah masuk ke branch ini.
+- Branch lama jangan dipakai untuk pekerjaan baru. Branch tersebut boleh dihapus tim setelah isinya terverifikasi masuk melalui pull request.
 - Demo dan penilaian harus menyebut branch serta commit head yang dipakai. Jangan mengklaim fitur dari branch lain sebagai fitur branch penilaian.
 
-Status jujur saat remediation dibuat: aplikasi e-commerce, autentikasi, RBAC, katalog, keranjang, checkout, upload bukti pembayaran, order admin, laporan, logging keamanan, validasi client dan server, CRUD kategori, REST API, CI, dan Docker ditambahkan atau diperbaiki pada branch remediation dan masih menunggu review serta CI GitHub. Bukti OPNsense, Suricata, MISP, TheHive, Shuffle, dan log sampai Wazuh belum lengkap di repository. Lihat [matriks traceability](docs/TRACEABILITY.md) dan [indeks konteks](docs/context/README.md).
+Status saat ini: aplikasi e-commerce, autentikasi, RBAC, katalog, keranjang, checkout, upload bukti pembayaran, order admin, laporan, logging keamanan, validasi client dan server, CRUD kategori, REST API, CI, dan Docker sudah ada di `development`. Bukti OPNsense, Suricata, MISP, TheHive, Shuffle, dan log sampai Wazuh belum lengkap di repository. Lihat [keterlacakan kebutuhan](docs/TRACEABILITY.md) dan [indeks konteks](docs/context/README.md).
 
 ## Fitur aplikasi
 
-- Pelanggan: daftar, login, Google dan OTP email bila dikonfigurasi, katalog, pencarian, filter, detail produk, ulasan, keranjang, checkout, upload bukti bayar, riwayat pesanan, profil, dan alamat.
-- Admin dan staf: dashboard, produk, kategori, pesanan, ulasan, pengguna sesuai izin, dan laporan transaksi untuk admin.
+- Pelanggan: daftar, login, Google dan OTP email bila dikonfigurasi, katalog, pencarian, filter, detail produk, keranjang, checkout, pesanan, profil, dan ulasan.
+- Admin dan staf: dashboard, produk, kategori, pesanan, ulasan, pengguna sesuai izin, dan laporan transaksi.
 - REST API: resource produk, kategori, keranjang, pesanan, profil, dan ringkasan admin. Lihat [docs/API.md](docs/API.md).
-- Keamanan: hash kata sandi, CSRF, RBAC, rate limit, upload gambar yang di-encode ulang, header keamanan, dan log audit untuk Wazuh.
+- Keamanan: hash kata sandi, CSRF, RBAC, rate limit, upload gambar yang di-encode ulang, header keamanan, dan audit log.
 
-Teknologi: Python 3.11 atau 3.12, Flask, Flask-SQLAlchemy, Flask-Migrate, Flask-WTF, PostgreSQL atau SQLite lokal, Jinja2, Tailwind CSS, dan pytest.
+Teknologi: Python (CI memakai 3.13), Flask, Flask-SQLAlchemy, Flask-Migrate, Flask-WTF, PostgreSQL atau SQLite untuk pengembangan, Redis, Gunicorn, Nginx, Docker Compose, dan Wazuh.
 
 ## Tim
 
@@ -29,49 +35,48 @@ Teknologi: Python 3.11 atau 3.12, Flask, Flask-SQLAlchemy, Flask-Migrate, Flask-
 | Pedro Juanda Sebayang | 4332501040 | Backend dan Database Admin | backend, database, deployment |
 | Ihsan Alfareno | 4332501048 | Network Security dan SOC Analyst | jaringan, keamanan, SOC |
 | Ripasha Alvarisi Lirawanda | 4332501054 | System Analyst dan Penetration Tester | analisis, pengujian, keamanan |
-| Intan Sri Diana | 4332501057 | Frontend dan DMZ Admin | frontend, UI, DMZ |
+| Yosia | 4332501050 | Frontend dan UI/UX Designer | frontend, UI/UX |
+| M. Rizki Ramadhani | 4332501036 | DevOps dan Cloud Engineer | Docker, CI/CD, infrastruktur |
+| Aditya Nurfauzan | 4332501002 | Quality Assurance dan Dokumentasi | QA, dokumentasi, pengujian |
 
-## Cara menjalankan lokal
+NIM dan peran mengikuti dokumen RPP. Baris Aditya adalah pengecualian yang perlu dikonfirmasi bila tabel tim resmi kampus berbeda.
+
+## Menjalankan lokal
 
 ```bash
 python -m venv .venv
-.venv/bin/pip install -r requirements.txt
+source .venv/bin/activate
+pip install -r requirements.txt -r requirements-dev.txt
 cp .env.example .env
+# isi SECRET_KEY dan kredensial database lokal di .env
+flask --app run db upgrade
+flask --app run seed-db
+python run.py
 ```
 
-Isi `SECRET_KEY` dan `DATABASE_URL` di `.env`. Jangan commit `.env`.
+Aplikasi berjalan di `http://127.0.0.1:5000`. Untuk Docker Compose, salin `.env.example` menjadi `.env`, isi nilai wajib, lalu jalankan `docker compose up --build`.
+
+## Test dan kualitas
 
 ```bash
-.venv/bin/flask db upgrade
-.venv/bin/flask seed-admin
-.venv/bin/flask seed-katalog
-.venv/bin/flask run
+pytest -q
+ruff check app tests
+bandit -r app -ll
+pip-audit -r requirements.txt
 ```
 
-Pengujian:
-
-```bash
-.venv/bin/pip install -r requirements-dev.txt
-.venv/bin/python -m pytest -q
-```
-
-Docker lokal dan prosedur backup ada di [docs/DEVOPS.md](docs/DEVOPS.md). Instalasi rinci ada di [docs/INSTALASI.md](docs/INSTALASI.md).
-
-## Alur kerja Git
-
-Baca [CONTRIBUTING.md](CONTRIBUTING.md). Ringkasnya: issue, branch dari `development`, commit kecil, pull request ke `development`, review dan CI hijau, merge ke `development`, lalu pull request promosi `development` ke `main`. Jangan push langsung ke `main` atau `development`.
+CI GitHub Actions di `.github/workflows/ci.yml` menjalankan test dan memeriksa konfigurasi Docker Compose pada pull request ke `development` dan `main`.
 
 ## Dokumentasi
 
-| Dokumen | Isi |
-|---|---|
-| [docs/context/README.md](docs/context/README.md) | Indeks konteks umum, RPP, implementasi mata kuliah, dan OPNsense |
-| [docs/TRACEABILITY.md](docs/TRACEABILITY.md) | Requirement, implementasi, test, dan status bukti |
-| [docs/API.md](docs/API.md) | REST API |
-| [docs/DEVOPS.md](docs/DEVOPS.md) | CI, Docker, backup, restore, rollback |
-| [docs/KEAMANAN.md](docs/KEAMANAN.md) | Kontrol keamanan dan format log |
-| [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) | Threat model ringkas |
-| [infrastructure/README.md](infrastructure/README.md) | Indeks bukti SOC dan status yang belum terbukti |
-| [CHANGELOG.md](CHANGELOG.md) | Riwayat perubahan |
+- Konteks proyek: [docs/context/README.md](docs/context/README.md)
+- API: [docs/API.md](docs/API.md)
+- Arsitektur: [docs/ARSITEKTUR.md](docs/ARSITEKTUR.md)
+- Deployment: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
+- Keamanan: [docs/KEAMANAN.md](docs/KEAMANAN.md)
+- Keterlacakan kebutuhan: [docs/TRACEABILITY.md](docs/TRACEABILITY.md)
+- Panduan kontribusi: [CONTRIBUTING.md](CONTRIBUTING.md)
 
-Lisensi belum ditentukan tim. Repository dipakai untuk keperluan akademik PBL sampai tim menetapkan lisensi atau batas penggunaan lain.
+## Batasan bukti SOC
+
+Repository ini memuat aplikasi, konfigurasi, dan dokumentasi. Klaim integrasi SOC hanya boleh dibuat bila ada bukti runtime, misalnya log Wazuh, alert, case, atau hasil uji yang tersimpan. Tanpa bukti itu, statusnya adalah rencana atau konfigurasi, bukan integrasi yang terbukti.
