@@ -250,7 +250,7 @@ def test_unggah_bukti_bayar_disimpan_privat(app, pelanggan):
     assert not os.path.exists(os.path.join(app.config["UPLOAD_FOLDER"], p.bukti_bayar))
     assert pelanggan.get(f"/static/uploads/{p.bukti_bayar}").status_code == 404
     resp = pelanggan.get(f"/pesanan/{p.kode}/bukti")
-    assert resp.status_code == 200 and resp.data == PNG_BYTES
+    assert resp.status_code == 200 and resp.data.startswith(PNG_BYTES[:8])  # gambar di-encode ulang
     assert "no-store" in resp.headers["Cache-Control"]
     assert "PAYMENT_PROOF_UPLOADED" in read_log(app)
     # Setelah terkirim, pelanggan tidak bisa membatalkan sendiri

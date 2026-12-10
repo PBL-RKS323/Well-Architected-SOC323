@@ -13,7 +13,10 @@ from models.alamat import Alamat
 
 
 class RealSecurityConfig(Config):
+    APP_ENV = "test"
     TESTING = True
+    SECRET_KEY = "kunci-khusus-pengujian-dast"
+    SECURITY_LOG_FILE = "/tmp/soc323-dast-security.log"
     SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
     WTF_CSRF_ENABLED = True
     WTF_CSRF_CHECK_DEFAULT = True
