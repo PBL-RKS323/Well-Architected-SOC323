@@ -22,20 +22,19 @@ Selain `SECRET_KEY` dan `DATABASE_URL`: `TRUST_PROXY=1` (IP asli dari Nginx), `S
 
 ## Memperbarui aplikasi
 
-Repo belum di GitHub, jadi kode dikirim sebagai git bundle lewat SSH:
+Repository ada di GitHub. Alur aman: review dan merge pull request ke `development`, promosikan ke `main`, backup database, ambil commit `main` yang sudah direview di server, install dependency, jalankan migrasi, restart service, lalu smoke test. Jangan deploy langsung dari branch fitur.
 
 ```bash
-git bundle create toko.bundle main
-scp -i D:\oci.key toko.bundle ubuntu@168.110.216.98:/tmp/toko.bundle
-ssh -i D:\oci.key ubuntu@168.110.216.98
 cd /opt/elektronik-store
-git pull /tmp/toko.bundle main
+scripts/backup.sh
+git fetch origin
+git checkout main
+git pull --ff-only origin main
 .venv/bin/pip install -r requirements.txt
 .venv/bin/flask db upgrade
 sudo systemctl restart elektronik-store
+BASE_URL=http://127.0.0.1:8100 scripts/smoke.sh
 ```
-
-Setelah repo ada di GitHub, `git pull` bisa langsung dari remote.
 
 ## HTTPS
 

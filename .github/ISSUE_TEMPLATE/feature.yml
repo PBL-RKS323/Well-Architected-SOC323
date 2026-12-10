@@ -1,0 +1,16 @@
+name: Fitur atau tugas
+description: Usulkan fitur, perbaikan, atau tugas PBL
+title: "[task] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: kebutuhan
+    attributes: {label: Kebutuhan dan alasan}
+    validations: {required: true}
+  - type: textarea
+    id: selesai
+    attributes: {label: Kriteria selesai dan cara verifikasi}
+    validations: {required: true}
+  - type: textarea
+    id: risiko
+    attributes: {label: Risiko dan batasan}

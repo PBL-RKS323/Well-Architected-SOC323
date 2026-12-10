@@ -4,9 +4,11 @@ from models import db, utcnow
 class Produk(db.Model):
     __tablename__ = "produk"
 
-    # Merek elektronik yang dijual toko (handphone, laptop, dll). Hanya merek yang punya produk
-    # yang muncul di beranda; daftar ini juga mengisi pilihan di form & filter jelajah.
-    MEREK = ["Apple", "Samsung", "Xiaomi", "Lenovo", "Asus", "Dell", "HP", "Acer"]
+    # Merek elektronik yang dijual toko (handphone, laptop, dll). Merek diparodikan untuk menghindari hak cipta.
+    MEREK = [
+        "Apel", "Samsul", "Siomi", "Lenopo", "Asos", "Del", "HaPe", "Aser",
+        "Apple", "Samsung", "Xiaomi", "Lenovo", "Asus", "Dell", "HP", "Acer"
+    ]
     KATEGORI = ["Handphone", "Laptop", "Smartwatch", "Tablet", "Audio", "Aksesoris"]
     STOK_MENIPIS = 5
 
@@ -14,6 +16,7 @@ class Produk(db.Model):
     nama_produk = db.Column(db.String(100), nullable=False)
     merek = db.Column(db.String(50), nullable=False)
     kategori = db.Column(db.String(30), nullable=False)
+    kategori_id = db.Column(db.Integer, db.ForeignKey("kategori.id", ondelete="SET NULL"), nullable=True, index=True)
     harga = db.Column(db.Numeric(12, 2), nullable=False)
     harga_normal = db.Column(db.Numeric(12, 2), nullable=True)  # harga sebelum diskon (opsional)
     stok = db.Column(db.Integer, nullable=False, default=0)
@@ -24,6 +27,9 @@ class Produk(db.Model):
     gambar = db.Column(db.String(255), nullable=False)
     created_at = db.Column(db.DateTime, nullable=False, default=utcnow)
     updated_at = db.Column(db.DateTime, nullable=False, default=utcnow, onupdate=utcnow)
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
 
     @property
     def diskon_persen(self):

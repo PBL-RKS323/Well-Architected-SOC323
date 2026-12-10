@@ -1,7 +1,8 @@
+from decimal import Decimal
 import logging
 import os
 
-from flask import render_template, redirect, url_for, flash, request, g, current_app, abort, send_from_directory
+from flask import render_template, redirect, url_for, flash, request, g, current_app, abort, send_from_directory, jsonify
 from sqlalchemy import exists
 
 from controllers.toko_controller import _escape_like
@@ -15,13 +16,18 @@ from models.keranjang import KeranjangItem
 from models.pesanan import Pesanan, PesananItem, PesananRiwayat
 from models.produk import Produk
 from models.ulasan import Ulasan
+from models.kupon import Kupon
+from models.pembayaran import Pembayaran
 
 PER_HALAMAN = 10
 TAB = {
     "semua": None,
-    "aktif": Pesanan.STATUS_AKTIF,
+    "belum_bayar": [Pesanan.MENUNGGU_PEMBAYARAN, Pesanan.MENUNGGU_VERIFIKASI],
+    "dikemas": [Pesanan.DIPROSES],
+    "dikirim": [Pesanan.DIKIRIM, Pesanan.SIAP_DIAMBIL],
     "selesai": [Pesanan.SELESAI],
     "dibatalkan": [Pesanan.DIBATALKAN],
+    "aktif": Pesanan.STATUS_AKTIF,
 }
 
 
@@ -100,15 +106,44 @@ def checkout():
 
         kurir = form.metode_pengiriman.data == Pesanan.KURIR
         ongkir = _ongkir(form.metode_pengiriman.data)
+        diskon_kupon = Decimal('0')
+        kupon_obj = None
+        kode_input = (form.kode_kupon.data or "").strip().upper() if hasattr(form, 'kode_kupon') else ""
+        if kode_input:
+            kupon_obj = Kupon.query.filter_by(kode=kode_input, aktif=True).first()
+            if kupon_obj:
+                sudah_pakai = Pesanan.query.filter(
+                    Pesanan.user_id == g.user.id,
+                    Pesanan.kupon_id == kupon_obj.id,
+                    Pesanan.status != Pesanan.DIBATALKAN
+                ).first()
+                if sudah_pakai:
+                    flash(f"Kamu sudah pernah menggunakan voucher '{kode_input}'. Voucher hanya berlaku 1 kali per akun.", "warning")
+                    kupon_obj = None
+                else:
+                    potongan = kupon_obj.hitung_diskon(subtotal)
+                    if potongan > Decimal('0'):
+                        diskon_kupon = potongan
+                        kupon_obj.terpakai += 1
+                    else:
+                        flash(f"Kupon {kode_input} tidak memenuhi syarat minimal belanja.", "warning")
+            else:
+                flash(f"Kode voucher '{kode_input}' tidak valid.", "warning")
+
+        total_akhir = max(Decimal('0'), Decimal(str(subtotal)) + Decimal(str(ongkir)) - diskon_kupon)
         pesanan = Pesanan(
             kode=Pesanan.buat_kode(), user_id=g.user.id, status=Pesanan.MENUNGGU_PEMBAYARAN,
             metode_pengiriman=form.metode_pengiriman.data, metode_pembayaran=form.metode_pembayaran.data,
             nama_penerima=form.nama_penerima.data, telepon=form.telepon.data,
             alamat=form.alamat.data if kurir else None, kota=form.kota.data if kurir else None,
             kode_pos=form.kode_pos.data if kurir else None, catatan=form.catatan.data or None,
-            subtotal=subtotal, ongkir=ongkir, total=subtotal + ongkir, batas_bayar=Pesanan.hitung_batas_bayar(),
+            subtotal=subtotal, ongkir=ongkir, diskon=diskon_kupon, kupon_id=kupon_obj.id if kupon_obj else None,
+            total=total_akhir, batas_bayar=Pesanan.hitung_batas_bayar(),
         )
         db.session.add(pesanan)
+        db.session.flush()
+        transaksi = Pembayaran(pesanan_id=pesanan.id, metode_pembayaran=pesanan.metode_pembayaran, jumlah=pesanan.total, status=Pembayaran.STATUS_PENDING, waktu_bayar=utcnow())
+        db.session.add(transaksi)
 
         # Kosongkan keranjang lebih dulu. Jika jumlah baris yang terhapus kurang, berarti keranjang ini
         # sudah diproses request lain (mis. tombol diklik dua kali), jadi pesanan kedua dibatalkan.
@@ -217,6 +252,11 @@ def unggah_bukti(kode):
     pesanan.bukti_bayar = nama_file
     pesanan.bukti_diunggah_at = utcnow()
     pesanan.alasan_tolak = None
+    for b in pesanan.daftar_transaksi:
+        b.bukti_bayar = nama_file
+        b.status = Pembayaran.STATUS_PENDING
+        b.waktu_bayar = utcnow()
+        b.catatan_verifikasi = None
     db.session.commit()
 
     log_event("PAYMENT_PROOF_UPLOADED", user_id=g.user.id, kode=kode)
@@ -288,3 +328,52 @@ def beli_lagi(kode):
     else:
         flash("Produk dari pesanan ini sudah tidak tersedia.", "warning")
     return redirect(url_for("belanja.keranjang"))
+
+
+@pelanggan_required
+def cek_kupon():
+    """Endpoint AJAX untuk memeriksa validitas kode kupon dan mengestimasi nilai potongan belanja."""
+    data = request.get_json(silent=True) or {}
+    kode = (data.get("kode") or request.form.get("kode") or "").strip().upper()
+    subtotal_str = (data.get("subtotal") or request.form.get("subtotal") or "0")
+    try:
+        subtotal = Decimal(str(subtotal_str))
+    except (ValueError, ArithmeticError):
+        subtotal = Decimal("0")
+
+    if not kode:
+        return jsonify({"valid": False, "pesan": "Kode voucher tidak boleh kosong."}), 400
+
+    kupon = Kupon.query.filter_by(kode=kode, aktif=True).first()
+    if not kupon:
+        return jsonify({"valid": False, "pesan": f"Kode kupon '{kode}' tidak ditemukan atau sudah tidak aktif."}), 404
+
+    if subtotal < Decimal(str(kupon.min_belanja or 0)):
+        return jsonify({
+            "valid": False,
+            "pesan": f"Minimal belanja untuk kupon ini adalah Rp {int(kupon.min_belanja):,}."
+        }), 400
+
+    if kupon.kuota and kupon.terpakai >= kupon.kuota:
+        return jsonify({"valid": False, "pesan": "Kuota kupon telah habis."}), 400
+
+    sudah_pakai = Pesanan.query.filter(
+        Pesanan.user_id == g.user.id,
+        Pesanan.kupon_id == kupon.id,
+        Pesanan.status != Pesanan.DIBATALKAN
+    ).first()
+    if sudah_pakai:
+        return jsonify({
+            "valid": False,
+            "pesan": f"Kamu sudah pernah menggunakan kode voucher '{kode}'. Voucher ini hanya berlaku 1 kali per akun."
+        }), 400
+
+    potongan = kupon.hitung_diskon(subtotal)
+    return jsonify({
+        "valid": True,
+        "kode": kupon.kode,
+        "potongan": float(potongan),
+        "potongan_formatted": f"Rp {int(potongan):,}".replace(",", "."),
+        "pesan": f"Kupon {kupon.kode} berhasil diterapkan! Diskon: Rp {int(potongan):,}".replace(",", ".")
+    })
+

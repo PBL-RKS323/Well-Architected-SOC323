@@ -7,6 +7,7 @@ from flask import render_template, redirect, url_for, flash, session, request, c
 from controllers.otp_controller import mulai_verifikasi
 from forms.auth_form import RegisterForm, LoginForm
 from helpers.email import email_aktif
+from helpers.rate_limit import catat_rate_limit, cek_rate_limit, reset_rate_limit
 from helpers.security_logger import log_event
 from helpers.sesi import mulai_sesi, safe_next_url as _safe_next_url, halaman_awal  # noqa: F401
 from models import db
@@ -26,26 +27,31 @@ def _buat_username(email):
 def register():
     if g.user:
         return redirect(url_for("toko.beranda"))
-
     form = RegisterForm()
     if form.validate_on_submit():
+        if (retry := cek_rate_limit("register")):
+            flash(f"Terlalu banyak permintaan. Coba lagi dalam {retry} detik.", "danger")
+            return render_template("auth/register.html", form=form), 429, {"Retry-After": str(retry)}
+        catat_rate_limit("register")
         email = form.email.data.strip().lower()
+        pesan_umum = ("Jika email dapat didaftarkan, langkah berikutnya akan dikirim ke email tersebut. "
+                      "Silakan login untuk melanjutkan.")
+        if User.query.filter_by(email=email).first():
+            log_event("REGISTER_DUPLICATE", logging.WARNING, email=email, status="failure")
+            flash(pesan_umum, "info")
+            return redirect(url_for("auth.login"))
         new_user = User(
             username=_buat_username(email),
             nama_lengkap=" ".join(form.nama_lengkap.data.split()),
             email=email,
             role=User.ROLE_CUSTOMER,
-            # Jika email aktif, akun baru harus membuktikan email-nya miliknya lewat kode OTP
             email_terverifikasi=not email_aktif(),
         )
         new_user.set_password(form.password.data)
         db.session.add(new_user)
         db.session.commit()
-
-        log_event("REGISTER_SUCCESS", user_id=new_user.id, username=new_user.username)
-        if not new_user.email_terverifikasi:
-            return mulai_verifikasi(new_user, KodeOtp.VERIFIKASI_EMAIL)
-        flash("Pendaftaran berhasil! Silakan login.", "success")
+        log_event("REGISTER_SUCCESS", user_id=new_user.id, username=new_user.username, status="success")
+        flash(pesan_umum, "info")
         return redirect(url_for("auth.login"))
     return render_template("auth/register.html", form=form)
 
@@ -68,6 +74,9 @@ def login():
 
     form = LoginForm()
     if form.validate_on_submit():
+        if (retry := cek_rate_limit("login")):
+            flash(f"Terlalu banyak percobaan login. Coba lagi dalam {retry} detik.", "danger")
+            return render_template("auth/login.html", form=form), 429, {"Retry-After": str(retry)}
         email = form.email.data.strip().lower()
         user = User.query.filter_by(email=email).first()
 
@@ -86,6 +95,7 @@ def login():
 
             user.reset_failed_login()
             db.session.commit()
+            reset_rate_limit("login")
 
             next_url = _safe_next_url(request.args.get("next"))
             tujuan_otp = _perlu_otp(user)
@@ -104,13 +114,15 @@ def login():
             just_locked = user.register_failed_login(current_app.config["MAX_LOGIN_ATTEMPTS"],
                                                      current_app.config["LOCKOUT_MINUTES"])
             db.session.commit()
-            log_event("FAILED_LOGIN", logging.WARNING, email=email, reason="invalid_password")
+            catat_rate_limit("login")
+            log_event("FAILED_LOGIN", logging.WARNING, email=email, user_id=user.id, reason="invalid_password", status="failure")
             if just_locked:
                 log_event("ACCOUNT_LOCKED", logging.WARNING, user_id=user.id, username=user.username,
                           minutes=current_app.config["LOCKOUT_MINUTES"])
         else:
             User.check_dummy_password(form.password.data)
-            log_event("FAILED_LOGIN", logging.WARNING, email=email, reason="unknown_email")
+            catat_rate_limit("login")
+            log_event("FAILED_LOGIN", logging.WARNING, email=email, reason="unknown_email", status="failure")
 
         flash("Email atau kata sandi salah!", "danger")
     return render_template("auth/login.html", form=form)

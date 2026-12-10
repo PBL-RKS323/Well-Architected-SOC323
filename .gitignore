@@ -1,12 +1,54 @@
+# Python dan lingkungan lokal
 venv/
 .venv/
 __pycache__/
-*.pyc
+*.py[cod]
 .pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 instance/
+.lokal/
 
-# Rahasia & data lokal
+# Secret dan data lokal
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
 logs/
+*.log
 static/uploads/*
 !static/uploads/.gitkeep
+
+# Database, dump, dan backup
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.sql.gz
+*.bak
+*.backup
+backups/
+
+# Node dan artefak build
+node_modules/
+dist/
+build/
+*.egg-info/
+
+# Sistem operasi dan editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/settings.json
+
+# Alat agent lokal
+.agents/
+.gemini/
+AGENTS.md
+GEMINI.md

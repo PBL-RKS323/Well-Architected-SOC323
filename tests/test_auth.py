@@ -56,12 +56,14 @@ def test_ingat_saya_membuat_sesi_permanen(client):
     assert "Expires=" not in resp.headers.get("Set-Cookie", "")
 
 
-def test_register_menolak_email_duplikat(client):
+def test_register_email_duplikat_respons_generik(client):
     resp = client.post("/register", data={
         "nama_lengkap": "Budi Dua", "setuju": "y", "email": "budi@tokoelektronik.id",
         "password": "Rahasia123!", "confirm_password": "Rahasia123!",
     })
-    assert "Email sudah terdaftar" in resp.get_data(as_text=True)
+    assert resp.status_code == 302
+    assert resp.headers["Location"].endswith("/login")
+    assert "Email sudah terdaftar" not in client.get("/login").get_data(as_text=True)
 
 
 def test_login_sukses_dicatat_di_log(client, app):

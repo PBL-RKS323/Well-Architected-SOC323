@@ -8,8 +8,9 @@ from routes.auth import auth_bp
 from routes.belanja import belanja_bp
 from routes.akun import akun_bp
 from routes.admin import admin_bp
+from routes.api import api_bp
 
-BLUEPRINTS = (toko_bp, auth_bp, belanja_bp, akun_bp, admin_bp)
+BLUEPRINTS = (toko_bp, auth_bp, belanja_bp, akun_bp, admin_bp, api_bp)
 
 
 def register_blueprints(app):

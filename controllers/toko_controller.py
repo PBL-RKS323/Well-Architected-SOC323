@@ -4,6 +4,7 @@ from sqlalchemy import case, or_, select
 from forms.ulasan_form import UlasanForm
 from helpers.katalog_contoh import baca_katalog
 from models import db
+from models.kategori import Kategori
 from models.keranjang import KeranjangItem
 from models.produk import Produk
 from models.ulasan import Ulasan
@@ -45,21 +46,27 @@ def beranda():
         if items:
             ekosistem.append((merek, items))
 
+    kategori_list = [k.nama for k in Kategori.query.filter_by(aktif=True).order_by(Kategori.urutan).all()] or Produk.KATEGORI
     return render_template("toko/beranda.html", unggulan=unggulan, ekosistem=ekosistem,
-                           kategori_list=Produk.KATEGORI)
+                           kategori_list=kategori_list)
 
 
 def jelajah():
     """Semua produk dengan pencarian, filter, urutan, dan halaman"""
     q = request.args.get("q", "").strip()[:100]
+    kategori_list = [k.nama for k in Kategori.query.filter_by(aktif=True).order_by(Kategori.urutan).all()] or Produk.KATEGORI
     kategori = request.args.get("kategori", "")
-    kategori = kategori if kategori in Produk.KATEGORI else ""
+    kategori = kategori if kategori in kategori_list else ""
     merek = request.args.get("merek", "")
     merek = merek if merek in Produk.MEREK else ""
     harga_min = _angka(request.args.get("min"))
     harga_max = _angka(request.args.get("max"))
     urut = request.args.get("urut", "terbaru")
     urut = urut if urut in URUTAN else "terbaru"
+    promo = request.args.get("promo", "").strip().lower() in ("1", "true", "yes")
+    pesan_filter = ""
+    if harga_min is not None and harga_max is not None and harga_min > harga_max:
+        pesan_filter = "Harga minimum lebih besar dari harga maksimum. Periksa kembali rentang harga."
 
     stmt = select(Produk)
     if q:
@@ -76,21 +83,23 @@ def jelajah():
         stmt = stmt.where(Produk.harga >= harga_min)
     if harga_max is not None:
         stmt = stmt.where(Produk.harga <= harga_max)
+    if promo:
+        stmt = stmt.where(Produk.harga_normal > Produk.harga)
     stmt = stmt.order_by(URUTAN[urut][1], Produk.id.desc())
 
     halaman = db.paginate(stmt, page=request.args.get("page", 1, type=int), per_page=PER_HALAMAN,
                           error_out=False)
 
-    filter_aktif = {"q": q, "kategori": kategori, "merek": merek, "min": harga_min, "max": harga_max}
+    filter_aktif = {"q": q, "kategori": kategori, "merek": merek, "min": harga_min, "max": harga_max, "promo": "1" if promo else ""}
     args_dasar = {k: v for k, v in filter_aktif.items() if v not in ("", None)}
     if urut != "terbaru":
         args_dasar["urut"] = urut
-    jumlah_filter = sum(1 for k in ("kategori", "merek", "min", "max") if k in args_dasar)
+    jumlah_filter = sum(1 for k in ("kategori", "merek", "min", "max", "promo") if k in args_dasar)
 
     return render_template(
         "toko/jelajah.html", halaman=halaman, f=filter_aktif, urut=urut, urutan=URUTAN,
         args_dasar=args_dasar, jumlah_filter=jumlah_filter,
-        kategori_list=Produk.KATEGORI, merek_list=Produk.MEREK,
+        kategori_list=kategori_list, merek_list=Produk.MEREK, pesan_filter=pesan_filter,
     )
 
 
@@ -122,3 +131,11 @@ def detail(produk_id, ulasan_form=None):
 def kredit_foto():
     """Sumber & lisensi foto katalog contoh (wajib untuk foto berlisensi Creative Commons)."""
     return render_template("toko/kredit_foto.html", katalog=baca_katalog(current_app))
+
+
+def syarat_ketentuan():
+    return render_template("toko/syarat_ketentuan.html")
+
+
+def privasi():
+    return render_template("toko/privasi.html")

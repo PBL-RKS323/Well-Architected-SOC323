@@ -1,84 +1,77 @@
-# Well-Architected-SOC323
+# Well Architected SOC 323
 
-Proyek PBL tim SOC323 (RKS 3B, Politeknik Negeri Batam): aplikasi web e-commerce **Elektronik Store**
-(Flask, pola MVC + Blueprint) beserta konfigurasi infrastruktur SOC.
+Proyek PBL RKS-323 Politeknik Negeri Batam: aplikasi e-commerce Elektronik Store berbasis Flask dan bukti pendukung SOC. Aplikasi web adalah workload yang dimonitor, bukan bukti bahwa seluruh rantai SOC sudah teruji ujung ke ujung.
 
-**Live:** https://toko.neteye.my.id
+## Status branch dan penilaian
 
-## Fitur
+- `main`: versi stabil yang dinilai dan di-deploy setelah promosi dari `development`.
+- `development`: branch integrasi tim. Pull request fitur dan perbaikan ditujukan ke sini.
+- `fix/audit-remediation`: branch perbaikan audit yang sedang direview. Isinya belum menjadi versi resmi sebelum merge ke `development`, lalu promosi `development` ke `main`.
+- Branch lama `ExpYudha`, `fix/validasi-klien`, dan `docs/context-md` jangan dipakai untuk pekerjaan baru. Branch tersebut boleh dihapus tim setelah isi yang relevan terverifikasi masuk melalui pull request remediation.
+- Demo dan penilaian harus menyebut branch serta commit head yang dipakai. Jangan mengklaim fitur dari branch lain sebagai fitur branch penilaian.
 
-- **Pelanggan:** daftar, login (+ Google & kode OTP email), cari & filter produk, detail produk dengan
-  spesifikasi dan ulasan, keranjang, checkout, unggah bukti bayar, riwayat pesanan, profil & alamat.
-- **Admin / Staf:** kelola produk, verifikasi pembayaran & status pesanan, balas ulasan, laporan transaksi
-  (CSV), kelola pengguna dan peran (RBAC).
-- **Keamanan:** hash kata sandi, CSRF, kunci akun setelah 5x gagal login, upload gambar aman,
-  header keamanan, log keamanan untuk Wazuh.
+Status jujur saat remediation dibuat: aplikasi e-commerce, autentikasi, RBAC, katalog, keranjang, checkout, upload bukti pembayaran, order admin, laporan, logging keamanan, validasi client dan server, CRUD kategori, REST API, CI, dan Docker ditambahkan atau diperbaiki pada branch remediation dan masih menunggu review serta CI GitHub. Bukti OPNsense, Suricata, MISP, TheHive, Shuffle, dan log sampai Wazuh belum lengkap di repository. Lihat [matriks traceability](docs/TRACEABILITY.md) dan [indeks konteks](docs/context/README.md).
 
-Semua kebutuhan minimal *OUTPUT PBL 1* sudah terpenuhi.
+## Fitur aplikasi
 
-**Teknologi:** Python 3.11+, Flask 3, Flask-SQLAlchemy, Flask-Migrate, Flask-WTF, PostgreSQL,
-Jinja2, Tailwind CSS, pytest.
+- Pelanggan: daftar, login, Google dan OTP email bila dikonfigurasi, katalog, pencarian, filter, detail produk, ulasan, keranjang, checkout, upload bukti bayar, riwayat pesanan, profil, dan alamat.
+- Admin dan staf: dashboard, produk, kategori, pesanan, ulasan, pengguna sesuai izin, dan laporan transaksi untuk admin.
+- REST API: resource produk, kategori, keranjang, pesanan, profil, dan ringkasan admin. Lihat [docs/API.md](docs/API.md).
+- Keamanan: hash kata sandi, CSRF, RBAC, rate limit, upload gambar yang di-encode ulang, header keamanan, dan log audit untuk Wazuh.
+
+Teknologi: Python 3.11 atau 3.12, Flask, Flask-SQLAlchemy, Flask-Migrate, Flask-WTF, PostgreSQL atau SQLite lokal, Jinja2, Tailwind CSS, dan pytest.
 
 ## Tim
 
-| Anggota | Peran | Bagian |
-|---|---|---|
-| Yudha Pratama | Ketua tim, Frontend | `templates/`, `static/`, `infrastructure/`, review Pull Request |
-| Intan Sri Diana | Desain UI/UX | `frontend/` (prototipe), `templates/`, `static/` |
-| Pedro Juanda Sebayang | Backend | `routes/`, `controllers/`, `models/`, `migrations/` |
-| Ripasha Alvarisi L. | Quality Assurance | `tests/` |
-| Ihsan Alfareno | Fitur tambahan & keamanan | fitur baru, audit keamanan / pentest |
+| Anggota | NIM | Peran RPP | Area repository |
+|---|---:|---|---|
+| Yudha Pratama | 4332501045 | Ketua Tim dan SOC Engineer | arsitektur, SOC, review, infrastruktur |
+| Pedro Juanda Sebayang | 4332501040 | Backend dan Database Admin | backend, database, deployment |
+| Ihsan Alfareno | 4332501048 | Network Security dan SOC Analyst | jaringan, keamanan, SOC |
+| Ripasha Alvarisi Lirawanda | 4332501054 | System Analyst dan Penetration Tester | analisis, pengujian, keamanan |
+| Intan Sri Diana | 4332501057 | Frontend dan DMZ Admin | frontend, UI, DMZ |
 
-## Struktur Folder
-
-**Ringkasnya:** frontend = `templates/` + `static/`; backend = semua folder Python (`routes/`,
-`controllers/`, `models/`, `forms/`, `middlewares/`, `helpers/`, `migrations/`), ditambah `app.py`
-dan `config.py`.
-
-| Bagian | Folder |
-|---|---|
-| Frontend | `templates/` (halaman HTML), `static/` (JavaScript, foto upload) |
-| Backend | `routes/` (Blueprint), `controllers/` (logika), `models/` (database), `forms/` (validasi), `middlewares/` (login & hak akses), `helpers/`, `migrations/`, `app.py`, `config.py` |
-| Pendukung | `tests/` (pengujian), `docs/` (dokumentasi), `seed/` (produk contoh), `deploy/` (Nginx & systemd) |
-| Lainnya | `frontend/` (prototipe UI Figma, tidak dijalankan), `infrastructure/` (Wazuh, OPNsense, Cloudflare) |
-
-## Cara Menjalankan
+## Cara menjalankan lokal
 
 ```bash
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
+python -m venv .venv
+.venv/bin/pip install -r requirements.txt
+cp .env.example .env
 ```
 
-Salin `.env.example` menjadi `.env`, lalu isi:
-- `SECRET_KEY` dengan string acak: `python -c "import secrets; print(secrets.token_hex(32))"`
-- `DATABASE_URL=sqlite:///toko_lokal.db` (cara tercepat untuk mencoba; produksi memakai PostgreSQL)
+Isi `SECRET_KEY` dan `DATABASE_URL` di `.env`. Jangan commit `.env`.
 
 ```bash
-flask db upgrade
-flask seed-admin
-flask seed-katalog
-flask run --debug
+.venv/bin/flask db upgrade
+.venv/bin/flask seed-admin
+.venv/bin/flask seed-katalog
+.venv/bin/flask run
 ```
 
-Buka http://127.0.0.1:5000. Pengujian: `pytest -q`.
+Pengujian:
 
-PostgreSQL/MySQL, pengaturan email & Google, dan solusi error ada di [docs/INSTALASI.md](docs/INSTALASI.md).
+```bash
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/python -m pytest -q
+```
 
-## Alur Kerja Git
+Docker lokal dan prosedur backup ada di [docs/DEVOPS.md](docs/DEVOPS.md). Instalasi rinci ada di [docs/INSTALASI.md](docs/INSTALASI.md).
 
-- `main` = versi stabil (dinilai & di-deploy), `development` = gabungan pekerjaan tim.
-- Buat branch dari `development`: `git checkout development && git pull && git checkout -b fitur/nama-fitur`
-- Commit dengan akun GitHub sendiri, push, lalu buka **Pull Request ke `development`**. Ketua tim yang merge.
-- Jalankan `pytest -q` sebelum Pull Request. Jangan commit `.env`, database, atau `venv/`.
+## Alur kerja Git
+
+Baca [CONTRIBUTING.md](CONTRIBUTING.md). Ringkasnya: issue, branch dari `development`, commit kecil, pull request ke `development`, review dan CI hijau, merge ke `development`, lalu pull request promosi `development` ke `main`. Jangan push langsung ke `main` atau `development`.
 
 ## Dokumentasi
 
 | Dokumen | Isi |
 |---|---|
-| [docs/PANDUAN-KODE.md](docs/PANDUAN-KODE.md) | Cara kerja kode, file wajib dibaca per anggota, pertanyaan dosen + jawaban, urutan demo |
-| [docs/INSTALASI.md](docs/INSTALASI.md) | Instalasi lengkap, pengujian, solusi error |
-| [docs/KEAMANAN.md](docs/KEAMANAN.md) | Kontrol keamanan & format log |
-| [docs/DEPLOY.md](docs/DEPLOY.md) | Deploy ke server, HTTPS, Gmail & Google login |
-| [docs/DESIGN.md](docs/DESIGN.md) | Arah desain tampilan |
+| [docs/context/README.md](docs/context/README.md) | Indeks konteks umum, RPP, implementasi mata kuliah, dan OPNsense |
+| [docs/TRACEABILITY.md](docs/TRACEABILITY.md) | Requirement, implementasi, test, dan status bukti |
+| [docs/API.md](docs/API.md) | REST API |
+| [docs/DEVOPS.md](docs/DEVOPS.md) | CI, Docker, backup, restore, rollback |
+| [docs/KEAMANAN.md](docs/KEAMANAN.md) | Kontrol keamanan dan format log |
+| [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) | Threat model ringkas |
+| [infrastructure/README.md](infrastructure/README.md) | Indeks bukti SOC dan status yang belum terbukti |
 | [CHANGELOG.md](CHANGELOG.md) | Riwayat perubahan |
+
+Lisensi belum ditentukan tim. Repository dipakai untuk keperluan akademik PBL sampai tim menetapkan lisensi atau batas penggunaan lain.
