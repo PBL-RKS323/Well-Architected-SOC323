@@ -3,7 +3,7 @@ from wtforms import StringField, PasswordField, SelectField, SubmitField
 from wtforms.validators import DataRequired, Email, Length, Regexp, AnyOf, Optional, ValidationError
 
 from forms.auth_form import (PASSWORD_POLICY, PASSWORD_POLICY_MESSAGE, NAMA_POLICY, rapikan_email, KLIEN_EMAIL,
-                             KLIEN_NAMA, KLIEN_PASSWORD_BARU, KLIEN_MAKS_2MB, klien_sama_dengan)
+                             KLIEN_NAMA, KLIEN_PASSWORD_BARU)
 from models.user import User
 
 PILIHAN_PERAN = list(User.LABEL_ROLE.items())

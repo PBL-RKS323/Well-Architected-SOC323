@@ -1,0 +1,9 @@
+/opt/elektronik-store/logs/security.log {
+    daily
+    rotate 14
+    compress
+    missingok
+    notifempty
+    copytruncate
+    su elektronik-store elektronik-store
+}

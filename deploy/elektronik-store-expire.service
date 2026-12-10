@@ -1,0 +1,15 @@
+[Unit]
+Description=Batalkan pesanan Elektronik Store yang kedaluwarsa
+After=network.target
+
+[Service]
+Type=oneshot
+User=elektronik-store
+Group=elektronik-store
+WorkingDirectory=/opt/elektronik-store
+ExecStart=/opt/elektronik-store/.venv/bin/flask batalkan-kedaluwarsa
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/elektronik-store/logs /opt/elektronik-store/instance

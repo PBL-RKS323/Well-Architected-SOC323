@@ -6,7 +6,7 @@ from flask import render_template, redirect, url_for, flash, session, g, current
 
 from controllers.auth_controller import mulai_sesi
 from forms.auth_form import KodeOtpForm
-from forms.akun_form import UbahBiodataForm, UbahNamaForm, UbahEmailForm, UbahPasswordForm, AvatarForm
+from forms.akun_form import UbahBiodataForm, UbahEmailForm, UbahPasswordForm, AvatarForm
 from helpers.email import email_aktif, kirim_kode_otp
 from helpers.sesi import samarkan_email
 from helpers.image_security import simpan_avatar, delete_image

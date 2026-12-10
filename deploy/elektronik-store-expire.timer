@@ -1,0 +1,10 @@
+[Unit]
+Description=Jalankan pembatalan pesanan kedaluwarsa tiap jam
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+Unit=elektronik-store-expire.service
+
+[Install]
+WantedBy=timers.target

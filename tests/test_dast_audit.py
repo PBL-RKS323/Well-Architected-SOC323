@@ -9,7 +9,6 @@ from config import Config
 from models import db
 from models.user import User
 from models.produk import Produk
-from models.pesanan import Pesanan
 from models.alamat import Alamat
 
 

@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB wajib diisi}
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER wajib diisi}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD wajib diisi}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  app:
+    build: .
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      SECRET_KEY: ${SECRET_KEY:?SECRET_KEY wajib diisi}
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-0}
+      DEMO_MODE: ${DEMO_MODE:-1}
+      SECURITY_LOG_FILE: /app/logs/security.log
+      BUKTI_BAYAR_FOLDER: /app/instance/bukti_bayar
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - app-logs:/app/logs
+      - app-instance:/app/instance
+      - app-uploads:/app/static/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  postgres-data:
+  app-logs:
+  app-instance:
+  app-uploads:

@@ -1,7 +1,6 @@
 import re
 
 from conftest import login, produk_data, ADMIN_PASSWORD, CUSTOMER_PASSWORD
-from models import db
 from models.produk import Produk
 from models.user import User
 
