@@ -8,7 +8,7 @@ from config import TestConfig
 from models import db, utcnow
 from models.user import User
 from models.produk import Produk
-from models.pesanan import Pesanan, PesananItem
+from models.pesanan import Pesanan
 from models.kategori import Kategori
 from models.favorit import Favorit
 from models.kupon import Kupon

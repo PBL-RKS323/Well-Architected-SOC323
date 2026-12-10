@@ -1,0 +1,11 @@
+{% extends 'layouts/admin.html' %}
+{% from '_macros.html' import field %}
+{% block title %}{{ 'Tambah' if mode == 'tambah' else 'Edit' }} Kategori - {{ app_name }}{% endblock %}
+{% block content %}
+<a href="{{ url_for('admin.kategori') }}" class="text-sm font-medium text-muted">Kembali ke daftar kategori</a>
+<h1 class="font-display text-3xl font-extrabold my-6">{{ 'Tambah' if mode == 'tambah' else 'Edit' }} Kategori</h1>
+<form method="POST" class="bg-white border border-slate-100 rounded-2xl p-6 space-y-5 max-w-2xl" novalidate>
+{{ form.hidden_tag() }}{{ field(form.nama) }}{{ field(form.slug, placeholder='Kosongkan untuk dibuat dari nama') }}{{ field(form.ikon) }}{{ field(form.deskripsi, rows=3) }}{{ field(form.urutan) }}
+<label class="flex items-center gap-2">{{ form.aktif() }} {{ form.aktif.label.text }}</label>
+<div class="flex gap-3"><a href="{{ url_for('admin.kategori') }}" class="border px-4 py-3 rounded-full">Batal</a>{{ form.submit(class='bg-brand text-white px-5 py-3 rounded-full cursor-pointer') }}</div>
+</form>{% endblock %}

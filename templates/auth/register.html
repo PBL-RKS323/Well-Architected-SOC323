@@ -19,6 +19,7 @@
         </div>
         {{ field(form.confirm_password, ikon='lock', autocomplete="new-password", placeholder="Ulangi kata sandi") }}
         {{ checkbox(form.setuju) }}
+        <p class="text-xs text-muted -mt-3">Baca <a class="text-brand font-semibold hover:underline" href="{{ url_for('toko.syarat_ketentuan') }}" target="_blank" rel="noopener">syarat dan ketentuan</a> serta <a class="text-brand font-semibold hover:underline" href="{{ url_for('toko.privasi') }}" target="_blank" rel="noopener">privasi</a>.</p>
         {{ tombol_utama(form.submit) }}
     </form>
 </div>

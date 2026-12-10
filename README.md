@@ -1,88 +1,103 @@
-# Well-Architected-SOC323
+# Elektronik Store - Well-Architected SOC 323
 
-Proyek PBL tim SOC323 (RKS 3B, Politeknik Negeri Batam): aplikasi web e-commerce **Elektronik Store**
-(Flask, pola MVC + Blueprint) beserta konfigurasi infrastruktur SOC.
+Aplikasi e-commerce Elektronik Store berbasis Flask untuk PBL RKS-323 Politeknik Negeri Batam, dengan dokumentasi dan konfigurasi pendukung SOC berbasis Wazuh. Repository ini berisi aplikasi web sebagai aplikasi yang dipantau dan bukti pendukung SOC. Klaim integrasi SOC harus dibaca dari status bukti, bukan dari nama proyek.
 
-**Live:** https://toko.neteye.my.id
+## Mulai dari sini
 
-## Fitur
+1. Pakai branch `development` untuk pekerjaan baru.
+2. Baca [CONTRIBUTING.md](CONTRIBUTING.md) untuk cara membuat branch dan pull request.
+3. Jalankan aplikasi dan test dengan perintah pada bagian di bawah.
+4. Baca [docs/context/README.md](docs/context/README.md) untuk urutan dokumen konteks.
 
-- **Pelanggan:** daftar, login (+ Google & kode OTP email), cari & filter produk, detail produk dengan
-  spesifikasi dan ulasan, keranjang, checkout, unggah bukti bayar, riwayat pesanan, profil & alamat.
-- **Admin / Staf:** kelola produk, verifikasi pembayaran & status pesanan, balas ulasan, laporan transaksi
-  (CSV), kelola pengguna dan peran (RBAC).
-- **Keamanan:** hash kata sandi, CSRF, kunci akun setelah 5x gagal login, upload gambar aman,
-  header keamanan, log keamanan untuk Wazuh.
+## Status branch dan penilaian
 
-Semua kebutuhan minimal *OUTPUT PBL 1* sudah terpenuhi.
+- `main` adalah versi stabil untuk penilaian dan deployment setelah promosi dari `development`.
+- `development` adalah branch integrasi tim dan tujuan pull request fitur atau perbaikan. Perbaikan audit sudah masuk melalui PR #2 dan workflow CI sudah aktif melalui PR #3.
+- Branch lama jangan dipakai untuk pekerjaan baru. Branch tersebut boleh dihapus tim setelah isinya terverifikasi masuk melalui pull request.
+- Saat demo atau penilaian, sebutkan branch dan commit head yang dipakai. Fitur yang hanya ada di branch lain tidak boleh diklaim sebagai fitur branch penilaian.
 
-**Teknologi:** Python 3.11+, Flask 3, Flask-SQLAlchemy, Flask-Migrate, Flask-WTF, PostgreSQL,
-Jinja2, Tailwind CSS, pytest.
+Status saat ini: autentikasi, RBAC, katalog, keranjang, checkout, upload bukti pembayaran, order admin, laporan, logging keamanan, validasi client dan server, CRUD kategori, REST API, CI, dan Docker sudah ada di `development`. Bukti OPNsense, Suricata, MISP, TheHive, Shuffle, dan log sampai Wazuh belum lengkap di repository. Lihat [keterlacakan kebutuhan](docs/TRACEABILITY.md) dan [indeks konteks](docs/context/README.md).
 
-## Tim
+## Anggota tim
 
-| Anggota | Peran | Bagian |
-|---|---|---|
-| Yudha Pratama | Ketua tim, Frontend | `templates/`, `static/`, `infrastructure/`, review Pull Request |
-| Intan Sri Diana | Desain UI/UX | `frontend/` (prototipe), `templates/`, `static/` |
-| Pedro Juanda Sebayang | Backend | `routes/`, `controllers/`, `models/`, `migrations/` |
-| Ripasha Alvarisi L. | Quality Assurance | `tests/` |
-| Ihsan Alfareno | Fitur tambahan & keamanan | fitur baru, audit keamanan / pentest |
+| No | Nama | NIM | Peran |
+| --- | --- | --- | --- |
+| 1 | Yudha Pratama | 4332501045 | Ketua Tim dan SOC Engineer |
+| 2 | Pedro Juanda Sebayang | 4332501040 | Backend dan Database Admin |
+| 3 | Ihsan Alfareno | 4332501048 | Network Security dan SOC Analyst |
+| 4 | Ripasha Alvarisi Lirawanda | 4332501054 | System Analyst dan Penetration Tester |
+| 5 | Intan Sri Diana | 4332501057 | Frontend dan DMZ Admin |
 
-## Struktur Folder
+## Fitur utama
 
-**Ringkasnya:** frontend = `templates/` + `static/`; backend = semua folder Python (`routes/`,
-`controllers/`, `models/`, `forms/`, `middlewares/`, `helpers/`, `migrations/`), ditambah `app.py`
-dan `config.py`.
+- Autentikasi: register, login, logout, Google OAuth opsional, OTP email opsional, reset password, dan RBAC untuk admin, staff, dan customer.
+- Katalog: produk, kategori, pencarian, filter, sorting, detail produk, dan upload gambar produk.
+- Belanja: keranjang, checkout, upload bukti pembayaran, riwayat pesanan, detail pesanan, dan ulasan produk.
+- Admin: dashboard, CRUD produk dan kategori, pesanan, pengguna, ulasan, dan laporan transaksi.
+- Keamanan: CSRF, rate limiting, validasi upload, header keamanan, audit log, dan sanitasi input.
+- REST API: resource produk, kategori, keranjang, pesanan, profil, dan ringkasan admin. Lihat [docs/API.md](docs/API.md).
 
-| Bagian | Folder |
-|---|---|
-| Frontend | `templates/` (halaman HTML), `static/` (JavaScript, foto upload) |
-| Backend | `routes/` (Blueprint), `controllers/` (logika), `models/` (database), `forms/` (validasi), `middlewares/` (login & hak akses), `helpers/`, `migrations/`, `app.py`, `config.py` |
-| Pendukung | `tests/` (pengujian), `docs/` (dokumentasi), `seed/` (produk contoh), `deploy/` (Nginx & systemd) |
-| Lainnya | `frontend/` (prototipe UI Figma, tidak dijalankan), `infrastructure/` (Wazuh, OPNsense, Cloudflare) |
+## Teknologi
 
-## Cara Menjalankan
+- Python (CI memakai 3.13), Flask, Flask-SQLAlchemy, Flask-Migrate, Flask-WTF, Flask-Login, Flask-Mail, dan Authlib.
+- PostgreSQL untuk deployment, SQLite untuk pengembangan lokal bila `DATABASE_URL` tidak diisi.
+- Docker Compose, Gunicorn, Nginx, Redis untuk rate limit, dan Wazuh untuk rencana atau integrasi SOC.
 
-```bash
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-```
-
-Salin `.env.example` menjadi `.env`, lalu isi:
-- `SECRET_KEY` dengan string acak: `python -c "import secrets; print(secrets.token_hex(32))"`
-- `DATABASE_URL=sqlite:///toko_lokal.db` (cara tercepat untuk mencoba; produksi memakai PostgreSQL)
+## Cara menjalankan lokal
 
 ```bash
-flask db upgrade
-flask seed-admin
-flask seed-katalog
-flask run --debug
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt -r requirements-dev.txt
+cp .env.example .env
+# isi SECRET_KEY dan kredensial database lokal di .env
+flask --app run db upgrade
+flask --app run seed-admin
+flask --app run seed-katalog
+flask --app run run --host 127.0.0.1 --port 5000
 ```
 
-Buka http://127.0.0.1:5000. Pengujian: `pytest -q`.
+Di Windows PowerShell, aktifkan virtual environment dengan `.venv\Scripts\Activate.ps1`.
 
-PostgreSQL/MySQL, pengaturan email & Google, dan solusi error ada di [docs/INSTALASI.md](docs/INSTALASI.md).
+## Cara menjalankan dengan Docker Compose
 
-## Alur Kerja Git
+```bash
+cp .env.example .env
+# isi POSTGRES_DB, POSTGRES_USER, POSTGRES_PASSWORD, dan SECRET_KEY di .env
+docker compose up --build
+```
 
-- `main` = versi stabil (dinilai & di-deploy), `development` = gabungan pekerjaan tim.
-- Buat branch dari `development`: `git checkout development && git pull && git checkout -b fitur/nama-fitur`
-- Commit dengan akun GitHub sendiri, push, lalu buka **Pull Request ke `development`**. Ketua tim yang merge.
-- Jalankan `pytest -q` sebelum Pull Request. Jangan commit `.env`, database, atau `venv/`.
+Aplikasi berjalan melalui Nginx pada port yang diatur di `docker-compose.yml`. Jangan commit file `.env`.
+
+## Test dan pemeriksaan kualitas
+
+```bash
+pytest -q
+ruff check app tests
+bandit -r app -ll
+pip-audit -r requirements.txt
+```
+
+CI GitHub Actions di `.github/workflows/ci.yml` menjalankan test dan memeriksa konfigurasi Docker Compose pada pull request ke `development` dan `main`.
 
 ## Dokumentasi
 
-| Dokumen | Isi |
-|---|---|
-| [docs/PANDUAN-KODE.md](docs/PANDUAN-KODE.md) | Cara kerja kode, file wajib dibaca per anggota, pertanyaan dosen + jawaban, urutan demo |
-| [docs/BACKEND_ERD.md](docs/BACKEND_ERD.md) | Arsitektur database, ERD, normalisasi 3NF, relasi kategori, kupon, favorit, dan pembayaran (Pedro) |
-| [docs/KOMPONEN_UI.md](docs/KOMPONEN_UI.md) | Panduan desain UI/UX e-shop, palet warna coral, tipografi, dan komponen antarmuka (Intan) |
-| [docs/RENCANA_PENGUJIAN.md](docs/RENCANA_PENGUJIAN.md) | Matriks pengujian QA otomatis (186 pytest cases lulus 100%) dan skenario pengujian (Ripasha) |
-| [docs/AUDIT_KEAMANAN.md](docs/AUDIT_KEAMANAN.md) | Laporan audit SAST Bandit, DAST audit suite, SCA dependensi, dan aturan Wazuh SOC (Ihsan) |
-| [docs/INSTALASI.md](docs/INSTALASI.md) | Instalasi lengkap, pengujian, solusi error |
-| [docs/KEAMANAN.md](docs/KEAMANAN.md) | Kontrol keamanan & format log |
-| [docs/DEPLOY.md](docs/DEPLOY.md) | Deploy ke server, HTTPS, Gmail & Google login |
-| [docs/DESIGN.md](docs/DESIGN.md) | Arah desain tampilan |
-| [CHANGELOG.md](CHANGELOG.md) | Riwayat perubahan |
+| File | Isi |
+| --- | --- |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Alur branch, commit, review, dan syarat selesai. |
+| [docs/context/README.md](docs/context/README.md) | Indeks konteks proyek dan urutan baca. |
+| [docs/ARSITEKTUR.md](docs/ARSITEKTUR.md) | Arsitektur aplikasi dan SOC. |
+| [docs/API.md](docs/API.md) | Dokumentasi REST API. |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Panduan deployment. |
+| [docs/KEAMANAN.md](docs/KEAMANAN.md) | Catatan keamanan aplikasi. |
+| [docs/TRACEABILITY.md](docs/TRACEABILITY.md) | Keterlacakan kebutuhan dan bukti. |
+| [ceklisttugas.md](ceklisttugas.md) | Ceklis progres tugas. |
+| [CHANGELOG.md](CHANGELOG.md) | Catatan perubahan. |
+
+## Batasan bukti SOC
+
+Repository ini memuat aplikasi, konfigurasi, dan dokumentasi. Integrasi SOC hanya boleh diklaim bila ada bukti runtime, misalnya log Wazuh, alert, case, atau hasil uji yang tersimpan. Tanpa bukti itu, statusnya adalah rencana atau konfigurasi, bukan integrasi yang terbukti.
+
+## Lisensi
+
+Proyek akademik Politeknik Negeri Batam. Gunakan sesuai ketentuan kampus dan tim.

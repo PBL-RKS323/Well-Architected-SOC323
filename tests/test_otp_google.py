@@ -147,13 +147,11 @@ DAFTAR = {"nama_lengkap": "Siti Aminah", "email": "siti@gmail.com", "password": 
 def test_daftar_wajib_verifikasi_email(app_email, kotak_masuk):
     c = app_email.test_client()
     resp = c.post("/register", data=DAFTAR)
-    assert resp.headers["Location"].endswith("/verifikasi")
-    assert kotak_masuk[0].recipients == ["siti@gmail.com"]
+    assert resp.headers["Location"].endswith("/login")
+    assert len(kotak_masuk) == 0
     assert not _user(app_email, "siti@gmail.com").email_terverifikasi
     assert "/login" in c.get("/profil").headers["Location"]  # belum login sebelum kode dimasukkan
 
-    # Keluar lalu login lagi: tetap diminta kode (kode baru dikirim setelah jeda)
-    _mundurkan_otp(app_email)
     c2 = app_email.test_client()
     assert login(c2, "siti@gmail.com", "SitiAman123!").headers["Location"].endswith("/verifikasi")
     resp = c2.post("/verifikasi", data={"kode": _kode(kotak_masuk[-1])})

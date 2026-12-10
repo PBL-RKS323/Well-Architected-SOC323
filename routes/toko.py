@@ -32,6 +32,16 @@ def ulasan_hapus(produk_id):
     return ulasan_controller.hapus_milik_sendiri(produk_id)
 
 
+@toko_bp.route("/syarat-ketentuan")
+def syarat_ketentuan():
+    return toko_controller.syarat_ketentuan()
+
+
+@toko_bp.route("/privasi")
+def privasi():
+    return toko_controller.privasi()
+
+
 @toko_bp.route("/kredit-foto")
 def kredit_foto():
     return toko_controller.kredit_foto()

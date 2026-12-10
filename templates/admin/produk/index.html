@@ -24,7 +24,7 @@
 <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
     <div>
         <h1 class="font-display text-2xl lg:text-3xl font-extrabold">Produk</h1>
-        <p class="text-muted mt-1">{{ produk_list | length }} produk{{ ' untuk pencarian "' ~ q ~ '"' if q }}</p>
+        <p class="text-muted mt-1">{{ halaman.total }} produk{{ ' untuk pencarian "' ~ q ~ '"' if q }}</p>
     </div>
     <a href="{{ url_for('admin.produk_tambah') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand hover:bg-brand-dark text-white font-medium px-5 py-3 rounded-full">
         {{ icon('plus', 'w-5 h-5') }} Tambah Produk
@@ -97,4 +97,5 @@
     </table>
 </div>
 {% endif %}
+{% if halaman.pages > 1 %}<nav class="mt-6 flex justify-center gap-2">{% if halaman.has_prev %}<a class="px-4 py-2 border rounded-full" href="{{ url_for('admin.produk', page=halaman.prev_num, q=q) }}">Sebelumnya</a>{% endif %}<span class="px-3 py-2 text-sm text-muted">Halaman {{ halaman.page }} dari {{ halaman.pages }}</span>{% if halaman.has_next %}<a class="px-4 py-2 border rounded-full" href="{{ url_for('admin.produk', page=halaman.next_num, q=q) }}">Selanjutnya</a>{% endif %}</nav>{% endif %}
 {% endblock %}

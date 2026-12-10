@@ -12,7 +12,7 @@
         {{ kolom_kode(form.kode) }}
         {{ tombol_utama(form.submit) }}
     </form>
-    <form method="POST" action="{{ url_for('auth.verifikasi_kirim_ulang') }}" class="mt-4 text-center">
+    <form method="POST" action="{{ url_for(kirim_ulang_endpoint|default('auth.verifikasi_kirim_ulang')) }}" class="mt-4 text-center">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <span class="text-sm text-muted">Belum menerima kode?</span>
         <button type="submit" class="min-h-11 px-2 text-sm font-semibold text-brand hover:underline cursor-pointer">Kirim ulang</button>

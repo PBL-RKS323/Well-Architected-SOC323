@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Panduan kontribusi
+    url: https://github.com/PBL-RKS323/Well-Architected-SOC323/blob/development/CONTRIBUTING.md
+    about: Baca alur branch, review, dan definition of done sebelum membuat issue.

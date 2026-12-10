@@ -15,12 +15,12 @@ def email_aktif():
     return bool(cfg.get("MAIL_USERNAME") and cfg.get("MAIL_PASSWORD"))
 
 
-def kirim_kode_otp(user, kode, tujuan_label):
+def kirim_kode_otp(user, kode, tujuan_label, recipient=None):
     """Mengirim kode OTP ke email user. Mengembalikan True jika terkirim.
     Kode hanya ada di isi email, tidak di subjek (agar tidak terlihat di notifikasi layar kunci HP)."""
     data = {"user": user, "kode": kode, "judul": tujuan_label,
             "menit": current_app.config["OTP_BERLAKU_MENIT"], "app_name": current_app.config["APP_NAME"]}
-    msg = Message(f"{tujuan_label} - {current_app.config['APP_NAME']}", recipients=[user.email],
+    msg = Message(f"{tujuan_label} - {current_app.config['APP_NAME']}", recipients=[recipient or user.email],
                   body=render_template("email/kode_otp.txt", **data),
                   html=render_template("email/kode_otp.html", **data))
     try:

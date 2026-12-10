@@ -8,6 +8,7 @@ from helpers.image_security import upload_secure_image, delete_image
 from helpers.security_logger import log_event
 from middlewares.auth_middleware import izin_required
 from models import db
+from models.kategori import Kategori
 from models.keranjang import KeranjangItem
 from models.pesanan import PesananItem
 from models.produk import Produk
@@ -17,6 +18,8 @@ def _isi_produk(produk, form):
     produk.nama_produk = form.nama_produk.data.strip()
     produk.merek = form.merek.data.strip()
     produk.kategori = form.kategori.data
+    kategori = Kategori.query.filter_by(nama=form.kategori.data).first()
+    produk.kategori_id = kategori.id if kategori else None
     produk.harga = form.harga.data
     produk.harga_normal = form.harga_normal.data or None
     produk.stok = form.stok.data
@@ -40,8 +43,9 @@ def index():
     if q:
         pola = f"%{_escape_like(q)}%"
         query = query.filter(Produk.nama_produk.ilike(pola, escape="\\") | Produk.merek.ilike(pola, escape="\\"))
-    daftar_produk = query.order_by(Produk.id.desc()).all()
-    return render_template("admin/produk/index.html", produk_list=daftar_produk, q=q)
+    halaman = query.order_by(Produk.id.desc()).paginate(
+        page=request.args.get("page", 1, type=int), per_page=20, error_out=False)
+    return render_template("admin/produk/index.html", produk_list=halaman.items, halaman=halaman, q=q)
 
 
 @izin_required("kelola_produk")

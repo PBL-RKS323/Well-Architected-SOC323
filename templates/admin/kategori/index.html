@@ -1,0 +1,14 @@
+{% extends 'layouts/admin.html' %}
+{% from '_icons.html' import icon %}
+{% block title %}Kelola Kategori - {{ app_name }}{% endblock %}
+{% block content %}
+<div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+  <div><h1 class="font-display text-2xl lg:text-3xl font-extrabold">Kategori</h1><p class="text-muted mt-1">{{ halaman.total }} kategori</p></div>
+  <a href="{{ url_for('admin.kategori_tambah') }}" class="inline-flex items-center gap-2 bg-brand text-white font-medium px-5 py-3 rounded-full">{{ icon('plus','w-5 h-5') }} Tambah Kategori</a>
+</div>
+<form method="GET" class="relative mb-4"><input type="search" name="q" value="{{ q }}" placeholder="Cari kategori..." class="w-full bg-white border border-slate-100 rounded-full px-4 py-3 text-sm"></form>
+<div class="bg-white border border-slate-100 rounded-2xl overflow-hidden">
+<table class="w-full text-sm"><thead class="bg-soft text-muted text-xs uppercase text-left"><tr><th class="px-5 py-3">Nama</th><th class="px-5 py-3">Slug</th><th class="px-5 py-3">Produk</th><th class="px-5 py-3">Status</th><th class="px-5 py-3 text-right">Aksi</th></tr></thead>
+<tbody class="divide-y divide-slate-100">{% for k in kategori_list %}<tr><td class="px-5 py-3 font-semibold">{{ k.nama }}</td><td class="px-5 py-3 text-muted">{{ k.slug }}</td><td class="px-5 py-3">{{ jumlah_produk[k.id] }}</td><td class="px-5 py-3">{{ 'Aktif' if k.aktif else 'Nonaktif' }}</td><td class="px-5 py-3"><div class="flex justify-end gap-2"><a class="border border-slate-200 px-4 py-2 rounded-full" href="{{ url_for('admin.kategori_edit', kategori_id=k.id) }}">Edit</a><form method="POST" action="{{ url_for('admin.kategori_hapus', kategori_id=k.id) }}" data-confirm="Hapus kategori {{ k.nama }}?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="bg-red-50 text-coral px-4 py-2 rounded-full" type="submit">Hapus</button></form></div></td></tr>{% else %}<tr><td colspan="5" class="px-5 py-10 text-center text-muted">Belum ada kategori.</td></tr>{% endfor %}</tbody></table></div>
+{% if halaman.pages > 1 %}<nav class="mt-6 flex justify-center gap-2">{% if halaman.has_prev %}<a class="px-4 py-2 border rounded-full" href="{{ url_for('admin.kategori', page=halaman.prev_num, q=q) }}">Sebelumnya</a>{% endif %}{% if halaman.has_next %}<a class="px-4 py-2 border rounded-full" href="{{ url_for('admin.kategori', page=halaman.next_num, q=q) }}">Selanjutnya</a>{% endif %}</nav>{% endif %}
+{% endblock %}

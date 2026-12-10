@@ -9,12 +9,14 @@ from config import Config
 from models import db
 from models.user import User
 from models.produk import Produk
-from models.pesanan import Pesanan
 from models.alamat import Alamat
 
 
 class RealSecurityConfig(Config):
+    APP_ENV = "test"
     TESTING = True
+    SECRET_KEY = "kunci-khusus-pengujian-dast"
+    SECURITY_LOG_FILE = "/tmp/soc323-dast-security.log"
     SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
     WTF_CSRF_ENABLED = True
     WTF_CSRF_CHECK_DEFAULT = True

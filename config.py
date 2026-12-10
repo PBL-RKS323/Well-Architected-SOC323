@@ -9,6 +9,7 @@ def _flag(name, default="0"):
 
 
 class Config:
+    APP_ENV = os.getenv("APP_ENV", "development").strip().lower()
     SECRET_KEY = os.getenv("SECRET_KEY")
     SQLALCHEMY_DATABASE_URI = os.getenv("DATABASE_URL")
     SQLALCHEMY_TRACK_MODIFICATIONS = False
@@ -18,7 +19,7 @@ class Config:
 
     APP_NAME = os.getenv("APP_NAME", "Elektronik Store")
     # Isi 1 di server publik: tampilkan pemberitahuan bahwa ini toko demo (rekening & produk bukan asli)
-    DEMO_MODE = _flag("DEMO_MODE")
+    DEMO_MODE = _flag("DEMO_MODE", "1")
 
     # Upload gambar produk
     UPLOAD_FOLDER = os.path.join(BASE_DIR, "static", "uploads")
@@ -45,9 +46,17 @@ class Config:
     # Proteksi brute force login
     MAX_LOGIN_ATTEMPTS = 5
     LOCKOUT_MINUTES = 5
+    # Rate limit per IP di memori proses. Untuk banyak worker, pindahkan ke Redis atau reverse proxy.
+    RATE_LIMIT_WINDOW_SECONDS = int(os.getenv("RATE_LIMIT_WINDOW_SECONDS", "900"))
+    RATE_LIMIT_LOGIN_MAX_FAILURES = int(os.getenv("RATE_LIMIT_LOGIN_MAX_FAILURES", "20"))
+    RATE_LIMIT_REGISTER_MAX = int(os.getenv("RATE_LIMIT_REGISTER_MAX", "10"))
+    RATE_LIMIT_RESET_MAX = int(os.getenv("RATE_LIMIT_RESET_MAX", "10"))
+    RATE_LIMIT_BASE_DELAY_SECONDS = int(os.getenv("RATE_LIMIT_BASE_DELAY_SECONDS", "60"))
 
     TRUST_PROXY = _flag("TRUST_PROXY")
     SECURITY_LOG_FILE = os.getenv("SECURITY_LOG_FILE", os.path.join(BASE_DIR, "logs", "security.log"))
+    SECURITY_LOG_MAX_BYTES = int(os.getenv("SECURITY_LOG_MAX_BYTES", str(5 * 1024 * 1024)))
+    SECURITY_LOG_BACKUP_COUNT = int(os.getenv("SECURITY_LOG_BACKUP_COUNT", "5"))
 
     # Email (Flask-Mail) untuk kode OTP: lupa kata sandi, verifikasi email, OTP login panel.
     # Gmail: MAIL_USERNAME = alamat Gmail pengirim, MAIL_PASSWORD = App Password 16 huruf (BUKAN kata sandi
@@ -74,6 +83,7 @@ class Config:
 
 
 class TestConfig(Config):
+    APP_ENV = "test"
     TESTING = True
     SECRET_KEY = "kunci-khusus-pengujian"
     # Default SQLite di memori. Isi TEST_DATABASE_URL untuk menguji di PostgreSQL (database khusus uji!)

@@ -5,7 +5,7 @@ import re
 import click
 from dotenv import load_dotenv
 from email_validator import validate_email, EmailNotValidError
-from flask import Flask, render_template, request, g
+from flask import Flask, jsonify, render_template, request, g
 from flask_migrate import Migrate
 from flask_wtf.csrf import CSRFProtect, CSRFError
 from werkzeug.middleware.proxy_fix import ProxyFix
@@ -47,6 +47,16 @@ def create_app(config_class=Config):
         raise RuntimeError("SECRET_KEY belum diisi. Salin .env.example menjadi .env lalu isi SECRET_KEY.")
     if not app.config.get("SQLALCHEMY_DATABASE_URI"):
         raise RuntimeError("DATABASE_URL belum diisi di file .env.")
+    if str(app.config.get("APP_ENV", "development")).lower() == "production":
+        secret = str(app.config["SECRET_KEY"])
+        if len(secret) < 32 or "ganti-dengan" in secret:
+            raise RuntimeError("SECRET_KEY production harus acak dan minimal 32 karakter.")
+        if str(app.config["SQLALCHEMY_DATABASE_URI"]).startswith("sqlite"):
+            raise RuntimeError("DATABASE_URL production tidak boleh SQLite.")
+        if not app.config.get("SESSION_COOKIE_SECURE"):
+            raise RuntimeError("SESSION_COOKIE_SECURE harus aktif di production.")
+        if app.config.get("DEBUG"):
+            raise RuntimeError("DEBUG harus mati di production.")
 
     if app.config["TRUST_PROXY"]:
         # Ambil IP asli klien dari header X-Forwarded-For yang dikirim Nginx
@@ -61,6 +71,19 @@ def create_app(config_class=Config):
     google_controller.init_google(app)
 
     register_blueprints(app)  # route per area ada di folder routes/ (toko, auth, belanja, akun, admin)
+
+    @app.get("/healthz")
+    def healthz():
+        return jsonify({"status": "ok"})
+
+    @app.get("/readyz")
+    def readyz():
+        try:
+            with db.engine.connect() as conn:
+                conn.exec_driver_sql("SELECT 1")
+        except Exception:
+            return jsonify({"status": "not_ready"}), 503
+        return jsonify({"status": "ready"})
     register_error_handlers(app)
     register_commands(app)
 
@@ -105,7 +128,7 @@ def create_app(config_class=Config):
         response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
         response.headers["Content-Security-Policy"] = (
             "default-src 'self'; "
-            "script-src 'self' https://cdn.jsdelivr.net; "
+            "script-src 'self' https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5; "
             "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
             "font-src 'self' https://fonts.gstatic.com; "
             "img-src 'self' data:; "
@@ -122,13 +145,23 @@ def create_app(config_class=Config):
 def register_error_handlers(app):
     @app.errorhandler(CSRFError)
     def csrf_error(error):
-        log_event("CSRF_FAILURE", logging.WARNING, path=request.path, reason=error.description)
+        log_event("CSRF_FAILURE", logging.WARNING, path=request.path, reason=error.description, status="failure")
+        if request.path.startswith("/api/"):
+            return jsonify({"error": {"code": "csrf_failed", "message": "Token CSRF tidak valid."}}), 400
         return render_template("error.html", code=400,
                                message="Sesi formulir tidak valid atau kedaluwarsa. Muat ulang halaman lalu coba lagi."), 400
 
     @app.errorhandler(404)
     def not_found(error):
+        if request.path.startswith("/api/"):
+            return jsonify({"error": {"code": "not_found", "message": "Endpoint tidak ditemukan."}}), 404
         return render_template("error.html", code=404, message="Halaman tidak ditemukan."), 404
+
+    @app.errorhandler(405)
+    def method_not_allowed(error):
+        if request.path.startswith("/api/"):
+            return jsonify({"error": {"code": "method_not_allowed", "message": "Method tidak diizinkan."}}), 405
+        return render_template("error.html", code=405, message="Method tidak diizinkan."), 405
 
     @app.errorhandler(413)
     def too_large(error):

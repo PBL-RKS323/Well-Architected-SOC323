@@ -12,7 +12,6 @@ from models.produk import Produk
 from models.kupon import Kupon
 from models.pesanan import Pesanan
 from models.keranjang import KeranjangItem
-from models.pembayaran import Pembayaran
 
 
 class TestKuponCheckout(unittest.TestCase):

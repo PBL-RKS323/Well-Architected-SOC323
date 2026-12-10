@@ -8,6 +8,7 @@
 {% set semua_menu = [
     ('panel', 'admin.dashboard', 'layout-dashboard', 'Dasbor', 'Dasbor', ep == 'admin.dashboard'),
     ('kelola_produk', 'admin.produk', 'package', 'Produk', 'Produk', ep.startswith('admin.produk')),
+    ('kelola_produk', 'admin.kategori', 'grid', 'Kategori', None, ep.startswith('admin.kategori')),
     ('kelola_pesanan', 'admin.pesanan', 'shopping-bag', 'Pesanan', 'Pesanan', ep.startswith('admin.pesanan')),
     ('kelola_produk', 'admin.ulasan', 'message-square', 'Ulasan', None, ep.startswith('admin.ulasan')),
     ('lihat_laporan', 'admin.laporan', 'chart-column', 'Laporan', None, ep.startswith('admin.laporan')),

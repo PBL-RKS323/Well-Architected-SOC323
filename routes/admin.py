@@ -1,7 +1,7 @@
 """Panel toko (/admin). Hak akses dicek per izin peran (RBAC) di middleware & decorator controller."""
 from flask import Blueprint
 
-from controllers import (admin_controller, produk_controller, admin_pesanan_controller, ulasan_controller,
+from controllers import (admin_controller, produk_controller, kategori_controller, admin_pesanan_controller, ulasan_controller,
                          admin_laporan_controller, admin_pengguna_controller)
 
 admin_bp = Blueprint("admin", __name__, url_prefix="/admin")
@@ -31,6 +31,27 @@ def produk_edit(produk_id):
 @admin_bp.route("/produk/<int:produk_id>/hapus", methods=["POST"])
 def produk_hapus(produk_id):
     return produk_controller.destroy(produk_id)
+
+
+# --- KATEGORI (izin kelola_produk) ---
+@admin_bp.route("/kategori")
+def kategori():
+    return kategori_controller.index()
+
+
+@admin_bp.route("/kategori/tambah", methods=["GET", "POST"])
+def kategori_tambah():
+    return kategori_controller.create()
+
+
+@admin_bp.route("/kategori/<int:kategori_id>/edit", methods=["GET", "POST"])
+def kategori_edit(kategori_id):
+    return kategori_controller.edit(kategori_id)
+
+
+@admin_bp.route("/kategori/<int:kategori_id>/hapus", methods=["POST"])
+def kategori_hapus(kategori_id):
+    return kategori_controller.destroy(kategori_id)
 
 
 # --- PESANAN (izin kelola_pesanan) ---

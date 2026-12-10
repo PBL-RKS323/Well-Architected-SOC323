@@ -127,7 +127,7 @@ def test_checkout_kurir_membuat_pesanan(app, pelanggan, produk_ids):
     assert _stok(app, produk_ids["Galaxy Buds 3"]) == 1
     with app.app_context():
         assert KeranjangItem.query.count() == 0
-    assert f"ORDER_CREATE" in read_log(app) and p.kode in read_log(app)
+    assert "ORDER_CREATE" in read_log(app) and p.kode in read_log(app)
 
     html = pelanggan.get(f"/pesanan/{p.kode}/konfirmasi").get_data(as_text=True)
     assert "Pesanan Berhasil Dibuat" in html and p.kode in html and "Rp\u00a041.515.000" in html
@@ -250,7 +250,7 @@ def test_unggah_bukti_bayar_disimpan_privat(app, pelanggan):
     assert not os.path.exists(os.path.join(app.config["UPLOAD_FOLDER"], p.bukti_bayar))
     assert pelanggan.get(f"/static/uploads/{p.bukti_bayar}").status_code == 404
     resp = pelanggan.get(f"/pesanan/{p.kode}/bukti")
-    assert resp.status_code == 200 and resp.data == PNG_BYTES
+    assert resp.status_code == 200 and resp.data.startswith(PNG_BYTES[:8])  # gambar di-encode ulang
     assert "no-store" in resp.headers["Cache-Control"]
     assert "PAYMENT_PROOF_UPLOADED" in read_log(app)
     # Setelah terkirim, pelanggan tidak bisa membatalkan sendiri

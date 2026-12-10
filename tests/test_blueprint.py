@@ -2,11 +2,11 @@
 oleh peran yang berhak (memastikan tidak ada url_for yang masih memakai nama endpoint lama)."""
 from conftest import login, ADMIN_PASSWORD, CUSTOMER_PASSWORD
 
-BLUEPRINT_DIHARAPKAN = {"toko", "auth", "belanja", "akun", "admin"}
+BLUEPRINT_DIHARAPKAN = {"toko", "auth", "belanja", "akun", "admin", "api"}
 
 
 def test_semua_route_berada_di_blueprint(app):
-    endpoint = {r.endpoint for r in app.url_map.iter_rules()} - {"static"}
+    endpoint = {r.endpoint for r in app.url_map.iter_rules()} - {"static", "healthz", "readyz"}
     assert set(app.blueprints) == BLUEPRINT_DIHARAPKAN
     tanpa_blueprint = [e for e in endpoint if "." not in e]
     assert tanpa_blueprint == []
