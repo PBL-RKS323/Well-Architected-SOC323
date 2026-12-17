@@ -3,7 +3,7 @@
 Dokumen ini indeks bukti dan konfigurasi aman. Isi folder ini bukan bukti bahwa seluruh lab sudah berjalan end to end.
 
 ## Arsitektur yang direncanakan
-- DMZ VLAN 10 `192.168.10.0/27`, Internal VLAN 20 `192.168.20.0/25`, Server VLAN 80 `192.168.80.0/27`, Database VLAN 84/85, dan SOC VLAN 99 `192.168.99.0/27`.
+- Zona subnet: Z01-DMZ `192.168.10.0/27`, Z02-Client `192.168.20.0/25`, Z05-DC `192.168.80.0/27`, Z06-DB-Primary/Z07-DB-Backup, dan Z03-SOC `192.168.99.0/27`. Nama resmi dan catatan rekonsiliasi subnet ada di [`../docs/zona-subnet.md`](../docs/zona-subnet.md). Segmentasi ini zona subnet, bukan VLAN 802.1Q.
 - OPNsense sebagai router dan firewall, Suricata untuk IDS, Wazuh untuk SIEM, TheHive untuk triage, MISP untuk threat intel, Shuffle untuk SOAR, dan Bastion plus Tailscale ACL untuk akses admin.
 - Detail konteks ada di `docs/context/01-context-umum.md`, `02-context-rpp.md`, dan `04-context-opnsense.md`.
 
