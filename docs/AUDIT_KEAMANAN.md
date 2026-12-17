@@ -34,7 +34,7 @@ Pengujian otomatis terhadap vektor serangan OWASP Top 10 pada runtime aplikasi:
 
 ## 2. Arsitektur Monitoring SIEM / SOC (Wazuh)
 
-Aplikasi terhubung ke **Wazuh Agent** melalui berkas log audit terstruktur `logs/security.log`. Aturan korelasi lokal disesuaikan di `infrastructure/wazuh_ecommerce_rules.xml`:
+Aplikasi terhubung ke **Wazuh Agent** melalui berkas log audit terstruktur `logs/security.log`. Aturan korelasi lokal disesuaikan di `infra/iac/wazuh/wazuh_ecommerce_rules.xml`:
 
 1. **Rule 100201 (Level 5)**: Percobaan login gagal (`FAILED_LOGIN`).
 2. **Rule 100202 (Level 10)**: Korelasi threshold brute-force login (5 kegagalan dalam rentang 60 detik dari IP yang sama, pemetaan MITRE ATT&CK T1110).
