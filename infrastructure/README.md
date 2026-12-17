@@ -10,7 +10,7 @@ Dokumen ini indeks bukti dan konfigurasi aman. Isi folder ini bukan bukti bahwa 
 ## Artefak di repository
 | Artefak | Status |
 |---|---|
-| `infrastructure/wazuh_ecommerce_rules.xml` | Rule aplikasi e-commerce tersedia; pemasangan dan hasil alert di manager belum terbukti dari repo |
+| `infra/iac/wazuh/wazuh_ecommerce_rules.xml` | Rule aplikasi e-commerce tersedia; pemasangan dan hasil alert di manager belum terbukti dari repo |
 | `docs/context/04-context-opnsense.md` | Audit konfigurasi OPNsense yang disuplai tim; pengiriman Suricata ke Wazuh belum terbukti |
 | Log aplikasi `logs/security.log` | Format timestamp WIB, level, event, IP, user, status; rotasi aplikasi tersedia |
 | `docs/RUNBOOK_INSIDENT.md` | Runbook umum aplikasi |

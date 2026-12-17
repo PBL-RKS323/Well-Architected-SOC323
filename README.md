@@ -86,12 +86,13 @@ CI GitHub Actions di `.github/workflows/ci.yml` menjalankan test dan memeriksa k
 | --- | --- |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Alur branch, commit, review, dan syarat selesai. |
 | [docs/context/README.md](docs/context/README.md) | Indeks konteks proyek dan urutan baca. |
-| [docs/ARSITEKTUR.md](docs/ARSITEKTUR.md) | Arsitektur aplikasi dan SOC. |
+| [docs/DESIGN.md](docs/DESIGN.md) | Desain dan arsitektur aplikasi. |
 | [docs/API.md](docs/API.md) | Dokumentasi REST API. |
-| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Panduan deployment. |
+| [docs/DEPLOY.md](docs/DEPLOY.md) | Panduan deployment. |
 | [docs/KEAMANAN.md](docs/KEAMANAN.md) | Catatan keamanan aplikasi. |
 | [docs/TRACEABILITY.md](docs/TRACEABILITY.md) | Keterlacakan kebutuhan dan bukti. |
-| [ceklisttugas.md](ceklisttugas.md) | Ceklis progres tugas. |
+| [reports/ceklisttugas.md](reports/ceklisttugas.md) | Ceklis progres tugas. |
+| [docs/STRUKTUR-REPO.md](docs/STRUKTUR-REPO.md) | Hierarki folder target dan aturan pindah file. |
 | [CHANGELOG.md](CHANGELOG.md) | Catatan perubahan. |
 
 ## Batasan bukti SOC
