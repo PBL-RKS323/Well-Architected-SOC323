@@ -1,5 +1,5 @@
 # Laporan
 
-Ceklis progres, laporan milestone, dan bahan presentasi.
+Ceklis, laporan progres, dan bahan presentasi.
 
-- [`ceklisttugas.md`](ceklisttugas.md) ceklis progres tugas.
+- [`ceklisttugas.md`](ceklisttugas.md): ceklis progres.

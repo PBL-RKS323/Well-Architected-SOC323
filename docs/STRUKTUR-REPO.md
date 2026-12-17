@@ -1,43 +1,35 @@
-# Struktur Repository SOC 323
+# Struktur Repo SOC 323
 
-Repository ini rumah semua pekerjaan PBL Well Architected SOC 323: aplikasi web yang dipantau, infrastruktur dan konfigurasi SOC, dokumentasi, bukti uji, dan laporan. Satu tema satu pull request, tujuan `development`, `main` hanya promosi stabil.
-
-## Hierarki target
+Repo ini berisi semua pekerjaan PBL: web, infrastruktur, konfigurasi, dokumen, bukti, dan laporan. Satu tema satu PR ke `development`.
 
 ```text
-.
-├── web/          aplikasi e-commerce yang dipantau SOC
-├── infra/
-│   └── iac/      konfigurasi sebagai kode: rule Wazuh, template, playbook
-├── config/       contoh konfigurasi aman tanpa secret
-├── docs/         dokumentasi, konteks, arsitektur, runbook
-├── scripts/      skrip operasional dan pemeriksaan
-├── evidence/     bukti uji UC-01 sampai UC-04 dan hasil verifikasi
-├── reports/      ceklis, laporan progres, bahan presentasi
-├── tests/        test aplikasi
-└── .github/      CI, template issue dan pull request, CODEOWNERS
+web/        aplikasi yang dipantau SOC
+infra/iac/  rule Wazuh, template, playbook
+config/     contoh konfigurasi tanpa secret
+docs/       dokumen dan konteks
+scripts/    skrip operasional
+evidence/   bukti uji UC-01 sampai UC-04
+reports/    ceklis dan laporan
+tests/      test aplikasi
+.github/    CI dan template
 ```
 
-## Pemetaan dari struktur saat ini
+## Status pindah
 
-| Saat ini | Target | Status |
+| Sekarang | Tujuan | Status |
 |---|---|---|
-| `app.py`, `controllers/`, `models/`, `routes/`, `forms/`, `helpers/`, `middlewares/`, `templates/`, `static/`, `frontend/`, `seed/`, `migrations/` | `web/` | Belum dipindah. Pemindahan menyentuh impor Python, Dockerfile, docker-compose, dan CI, jadi satu PR khusus dengan test penuh. |
-| `infrastructure/wazuh_ecommerce_rules.xml` | `infra/iac/wazuh/wazuh_ecommerce_rules.xml` | Dipindah pada PR struktur ini, referensi diperbarui. |
-| `infrastructure/README.md` | `infra/README.md` | Indeks baru dibuat di `infra/`; file lama dipertahankan sampai referensinya habis, tidak dihapus tanpa bukti. |
-| `deploy/` | `config/deploy/` atau `infra/iac/deploy/` | Belum dipindah, dirujuk dokumen deployment dan DevOps. |
-| `.env.example` | `config/.env.example` | Belum dipindah, dirujuk README dan alur Docker. Isi contoh saja, secret asli tidak pernah masuk repo. |
-| `docs/`, `docs/context/` | tetap `docs/` | Sudah rapi, satu topik satu file. |
-| `scripts/` | tetap `scripts/` | Sudah sesuai, ditambah indeks. |
-| `ceklisttugas.md` | `reports/ceklisttugas.md` | Dipindah pada PR struktur ini, tautan README diperbarui. |
-| bukti uji yang tersebar di dokumen | `evidence/` | Folder dan aturan bukti dibuat; isi menyusul per use case, tidak mengarang bukti. |
-| `CHANGELOG.md`, `CONTRIBUTING.md`, `README.md` | tetap di root | Konvensi GitHub. |
+| Aplikasi di root | `web/` | Belum. Menyentuh impor, Docker, dan CI. PR tersendiri. |
+| `infrastructure/wazuh_ecommerce_rules.xml` | `infra/iac/wazuh/` | Sudah dipindah. |
+| `infrastructure/README.md` | `infra/README.md` | Indeks baru dibuat. File lama tetap sampai referensinya habis. |
+| `deploy/` | `config/` atau `infra/iac/` | Belum. Masih dirujuk dokumen. |
+| `.env.example` | `config/` | Belum. Masih dirujuk README dan Docker. |
+| `ceklisttugas.md` | `reports/` | Sudah dipindah. |
+| Bukti di dokumen | `evidence/` | Folder siap. Isi menyusul dari hasil uji nyata. |
 
-## Aturan pindah file
+## Aturan
 
-1. Pindah dengan `git mv` di checkout lokal bila memungkinkan supaya riwayat terbaca sebagai rename. Lewat connector GitHub, pindah adalah salin lalu hapus, jadi hanya untuk file kecil yang referensinya jelas.
-2. Perbarui semua tautan dan referensi path pada PR yang sama.
-3. Jangan hapus isi tanpa bukti duplikat. Folder lama yang masih dirujuk dipertahankan sebagai penunjuk sampai referensinya pindah.
-4. Jangan commit secret: `.env`, token, password, private key, dan file konfigurasi berisi kredensial tidak masuk repo. Contoh konfigurasi memakai nilai dummy yang jelas.
-5. Pemindahan aplikasi web adalah PR tersendiri: sesuaikan impor, `Dockerfile`, `docker-compose.yml`, CI, dan jalankan test penuh sebelum merge.
-6. Bukti di `evidence/` harus hasil nyata: waktu WIB, sumber log, rule, alert, tiket, tindakan, hasil akhir. Rencana bukan bukti.
+1. Pindah file dan perbarui referensinya di PR yang sama.
+2. Jangan hapus file tanpa bukti duplikat.
+3. Secret tidak masuk repo. Contoh konfigurasi memakai nilai dummy.
+4. Pindah aplikasi web perlu test penuh sebelum merge.
+5. Bukti harus hasil nyata. Rencana bukan bukti.
