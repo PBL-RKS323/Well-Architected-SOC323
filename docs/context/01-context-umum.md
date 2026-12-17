@@ -3,7 +3,9 @@
 > **Status:** Development phase (Tailscale mesh).  
 > **Project Context:** Politeknik Negeri Batam (PBL). Priority: **Velocity & Functionality > Strict Production Security.**  
 > **Owner / Tailnet Admin:** rkspbl323@gmail.com  
-> **Last updated:** 2026-12-10
+> **Last updated:** 2026-12-10 (penamaan zona subnet diperbarui 2026-12-17)
+>
+> **Istilah jaringan:** segmentasi lab ini adalah zona subnet, bukan VLAN 802.1Q. Tidak ada switch, trunk, atau tag VLAN. Nama resmi Z01-DMZ sampai Z07-DB-Backup ada di [`../zona-subnet.md`](../zona-subnet.md). Subnet dan gateway pada dokumen ini tidak diubah oleh penamaan ulang; perbedaan nomor subnet lama di dokumen ini dengan desain lab terakhir dicatat di dokumen zona subnet untuk direkonsiliasi tim.
 
 ---
 
@@ -28,12 +30,12 @@ Any AI or engineer must follow these rules:
 | Project | Well Architectured SOC 323 (PBL Polibatam) |
 | Tailnet owner | `rkspbl323@gmail.com` |
 | Web domain example | `eshop.my.id` |
-| **Primary VLANs (RPP & Current)** | 10 (DMZ), 20 (Internal), 77 (Analyst), 80 (Server/DC), 84 (DB1), 85 (DB2), 99 (SOC/LAN) |
+| **Zona subnet utama** | Z01-DMZ, Z02-Client, Z03-SOC, Z04-Analyst, Z05-DC, Z06-DB-Primary, Z07-DB-Backup |
 | Firewall | OPNsense on PC1 (Tailscale IP: `100.99.75.119`) |
-| SIEM | Wazuh on PC2 / VLAN99 (`100.99.37.48`) |
-| SOAR | Shuffle on PC2 / VLAN99 |
+| SIEM | Wazuh on PC2 / Z03-SOC (`100.99.37.48`) |
+| SOAR | Shuffle on PC2 / Z03-SOC |
 | Threat Intel | MISP + AbuseIPDB |
-| Ticketing | TheHive 5 on PC1 / VLAN99 (`100.127.35.102`) |
+| Ticketing | TheHive 5 on PC1 / Z03-SOC (`100.127.35.102`) |
 | Log retention | **15 days** (hot 5 + warm 10), replicas=0 |
 | Use Cases | 19 MITRE ATT&CK Scenarios (4 Main) |
 | Production access | Tailscale (admin) + OpenVPN (employee) |
@@ -106,33 +108,33 @@ Build a **defensible, segmented, monitored SOC lab** that simulates an enterpris
 | PC4 | Intan | Web Server + Linux Client | Nginx on Ubuntu |
 | PC5 | Pedro | Bastion + DB Primary + DB Backup | Admin entry point |
 
-### 2.2 VM & VLAN Matrix
+### 2.2 VM & Zona Subnet Matrix
 
-| VM / Service | Host | VLAN | Tailscale IP (100.x) | Role | Criticality |
+| VM / Service | Host | Zona subnet | Tailscale IP (100.x) | Role | Criticality |
 |---|---|---|---|---|---|
 | OPNsense (R1) | PC1 | Router | 100.99.75.119 | Firewall, routing, OpenVPN, Suricata | Critical |
-| VM SOC Analyst (S2) | PC1 | 99 | 100.127.35.102 | MISP + TheHive 5 | High |
-| VM SOC Server (S1) | PC2 | 99 | 100.99.37.48 | Wazuh, Shuffle, AbuseIPDB | Critical |
-| VM DC (WS1) | PC3 | 80 | 100.101.47.12 | Domain Controller | Critical |
-| VM Windows Client (C2) | PC3 | 20 | 100.107.105.124 | Domain-joined endpoint | Medium |
-| VM Linux Client (C1) | PC4 | 20 | 100.114.63.59 | Linux endpoint | Medium |
+| VM SOC Analyst (S2) | PC1 | Z03-SOC | 100.127.35.102 | MISP + TheHive 5 | High |
+| VM SOC Server (S1) | PC2 | Z03-SOC | 100.99.37.48 | Wazuh, Shuffle, AbuseIPDB | Critical |
+| VM DC (WS1) | PC3 | Z05-DC | 100.101.47.12 | Domain Controller | Critical |
+| VM Windows Client (C2) | PC3 | Z02-Client | 100.107.105.124 | Domain-joined endpoint | Medium |
+| VM Linux Client (C1) | PC4 | Z02-Client | 100.114.63.59 | Linux endpoint | Medium |
 | VM Attacker (Internet) | PC3 | NAT | 100.110.255.71 | Attacker / Pentester | High risk |
-| VM Web Server (D1) | PC4 | 10 | 100.64.73.19 | Nginx, Cloudflare origin | High |
-| VM Bastion (B1) | PC5 | 80 *(plan: 10)* | 100.111.1.25 | SSH jump host | Critical |
-| VM DB 1 Primary (DB1) | PC5 | 84 | 100.120.141.78 | PostgreSQL primary | Critical |
-| VM DB 2 Backup (DB2) | PC5 | 85 | 100.82.201.122 | PostgreSQL backup | Critical |
+| VM Web Server (D1) | PC4 | Z01-DMZ | 100.64.73.19 | Nginx, Cloudflare origin | High |
+| VM Bastion (B1) | PC5 | Z05-DC *(plan: Z01-DMZ)* | 100.111.1.25 | SSH jump host | Critical |
+| VM DB 1 Primary (DB1) | PC5 | Z06-DB-Primary | 100.120.141.78 | PostgreSQL primary | Critical |
+| VM DB 2 Backup (DB2) | PC5 | Z07-DB-Backup | 100.82.201.122 | PostgreSQL backup | Critical |
 
 ### 2.3 Network Zones & Subnets
 
-| VLAN | Name | Subnet | OPNsense Int | Zone Policy (Default) |
+| Zona subnet | Name | Subnet | OPNsense Int | Zone Policy (Default) |
 |---|---|---|---|---|
-| 10 | DMZ | 192.168.10.0/27 | em2 | Deny inbound from others; allow web ingress |
-| 20 | Internal | 192.168.20.0/25 | em3 | Deny to 80/84/85/99 unless explicit |
-| 77 | Analyst | 192.168.77.0/28 | em4 | Restricted to SOC analysts |
-| 80 | Server | 192.168.80.0/27 | em5 | Allow AD/Kerberos/LDAP/DNS from 20 and bastion |
-| 84 | DB Primary | 192.168.84.0/27 | em6 | Allow only from Web Server / Bastion |
-| 85 | DB Backup | 192.168.85.0/27 | em7 | Allow only from DB Primary / Bastion |
-| 99 | SOC (LAN) | 192.168.99.0/27 | em1 | Accept logs from agents; deny inbound |
+| Z01-DMZ | DMZ | 192.168.10.0/27 | em2 | Deny inbound from others; allow web ingress |
+| Z02-Client | Internal | 192.168.20.0/25 | em3 | Deny to Z05-DC/Z06-DB-Primary/Z07-DB-Backup/Z03-SOC unless explicit |
+| Z04-Analyst | Analyst | 192.168.77.0/28 | em4 | Restricted to SOC analysts |
+| Z05-DC | Server | 192.168.80.0/27 | em5 | Allow AD/Kerberos/LDAP/DNS from Z02-Client and bastion |
+| Z06-DB-Primary | DB Primary | 192.168.84.0/27 | em6 | Allow only from Web Server / Bastion |
+| Z07-DB-Backup | DB Backup | 192.168.85.0/27 | em7 | Allow only from DB Primary / Bastion |
+| Z03-SOC | SOC (LAN) | 192.168.99.0/27 | em1 | Accept logs from agents; deny inbound |
 
 ### 2.4 Existing VM Inventory & Software Status
 
@@ -140,7 +142,7 @@ Build a **defensible, segmented, monitored SOC lab** that simulates an enterpris
 | VM | Role | vCPU | RAM | Disk | Adapters | Software Status |
 |---|---|---|---|---|---|---|
 | OPNsense R1 | Firewall / Router | 2 (2x1) | 6144 MB | 20 GB (9.2 GB used) | 8: NAT + 7 host-only | Fully configured |
-| SOC Analyst S2 | MISP + TheHive 5 | 4 (2x2) | 6144 MB | 70 GB (28.1 GB used) | Adapter 1 host-only (VLAN 99), Adapter 2 NAT | **Installed, Unconfigured** |
+| SOC Analyst S2 | MISP + TheHive 5 | 4 (2x2) | 6144 MB | 70 GB (28.1 GB used) | Adapter 1 host-only (Z03-SOC), Adapter 2 NAT | **Installed, Unconfigured** |
 
 #### PC2 — Yudha (Lenovo ThinkPad L15 Gen 2a, Ryzen 5 PRO 5650U, 14.83 GB RAM, 62.19 GB free)
 | VM | Role | vCPU | RAM | Disk | Adapters | Software Status |
@@ -150,22 +152,22 @@ Build a **defensible, segmented, monitored SOC lab** that simulates an enterpris
 #### PC3 — Pasha (ASUS ExpertBook P1403CVA, i5-13420H, 15.59 GB RAM, 121.9 GB free)
 | VM | Role | vCPU | RAM | Disk | Adapters | Software Status |
 |---|---|---|---|---|---|---|
-| DC WS1 | Windows Server 2025 | 4 (2x2) | 4096 MB | 60 GB (59.2 GB used ⚠️) | NAT + VLAN 80 | Installed |
-| Windows Client C2 | Windows 10 Pro | 4 (2x2) | 3104 MB | 40 GB (39.0 GB used ⚠️) | NAT + VLAN 20 | Installed |
+| DC WS1 | Windows Server 2025 | 4 (2x2) | 4096 MB | 60 GB (59.2 GB used ⚠️) | NAT + Z05-DC | Installed |
+| Windows Client C2 | Windows 10 Pro | 4 (2x2) | 3104 MB | 40 GB (39.0 GB used ⚠️) | NAT + Z02-Client | Installed |
 | Kali | Attacker/Pentester | 4 (2x2) | 2560 MB | 40 GB (17.9 GB used) | NAT | Installed |
 
 #### PC4 — Intan (MSI GF63 Thin 10SC, i5-10500H, 15.83 GB RAM, 170.34 GB free)
 | VM | Role | vCPU | RAM | Disk | Adapters | Software Status |
 |---|---|---|---|---|---|---|
-| Web Server D1 | Nginx (DMZ) | 2 (2x1) | 3072 MB | 30 GB (7.1 GB used) | NAT + VLAN 10 | Installed |
+| Web Server D1 | Nginx (DMZ) | 2 (2x1) | 3072 MB | 30 GB (7.1 GB used) | NAT + Z01-DMZ | Installed |
 | Linux Client C1 | Ubuntu client | *pending* | *pending* | *pending* | *pending* | *Pending screenshot* |
 
 #### PC5 — Pedro (HP 240R 14 G9, Core 5 120U, 8 GB RAM, 366.7 GB free)
 | VM | Role | vCPU | RAM | Disk | Adapters | Software Status |
 |---|---|---|---|---|---|---|
-| Bastion B1 | SSH jump host | 2 (2x1) | 1024 MB | 15 GB (24.3 MB used) | NAT + VLAN 80 | Installed |
-| DB Primary DB1 | PostgreSQL | 2 (2x1) | 1024 MB | 30 GB (17.5 MB used) | NAT + VLAN 84 | Installed |
-| DB Backup DB2 | PostgreSQL | 2 (2x1) | 1024 MB | 30 GB (*used pending*) | NAT + VLAN 85 | Installed |
+| Bastion B1 | SSH jump host | 2 (2x1) | 1024 MB | 15 GB (24.3 MB used) | NAT + Z05-DC | Installed |
+| DB Primary DB1 | PostgreSQL | 2 (2x1) | 1024 MB | 30 GB (17.5 MB used) | NAT + Z06-DB-Primary | Installed |
+| DB Backup DB2 | PostgreSQL | 2 (2x1) | 1024 MB | 30 GB (*used pending*) | NAT + Z07-DB-Backup | Installed |
 
 ---
 
@@ -175,7 +177,7 @@ Build a **defensible, segmented, monitored SOC lab** that simulates an enterpris
 |---|---|---|---|
 | Administrator (Owner) | Tailscale (rkspbl323@gmail.com) + MFA + SSH key | Bastion, then jump to targets | Tailscale → Bastion → SSH/RDP |
 | Team Member | Tailscale (own account, joined to owner's tailnet) | Scoped via ACL tags per role | Tailscale → assigned tag → allowed assets |
-| Internal Employee | OpenVPN on OPNsense | Only assigned client VM (VLAN20) | OpenVPN → VLAN20 only |
+| Internal Employee | OpenVPN on OPNsense | Only assigned client VM (Z02-Client) | OpenVPN → Z02-Client only |
 | Public User | None | HTTPS web only | Internet → Cloudflare WAF → Nginx |
 | Attacker | None | Web surface only | Internet → Cloudflare WAF → Nginx |
 | Internal Pentester | Tailscale (own account) / Isolated attacker VM | Authorized lab targets only | Isolated attacker VM → controlled targets |
@@ -200,7 +202,7 @@ Build a **defensible, segmented, monitored SOC lab** that simulates an enterpris
 ### 3.3 Admin Account Separation (Tier Model)
 | Tier | Account | Scope | Used On |
 |---|---|---|---|
-| Tier 0 | `domain-admin` | DC only | VLAN80 only |
+| Tier 0 | `domain-admin` | DC only | Z05-DC only |
 | Tier 1 | `server-admin` | Member servers | Server VMs only |
 | Tier 2 | `workstation-admin` | Client PCs | Client VMs only |
 
@@ -209,21 +211,21 @@ Build a **defensible, segmented, monitored SOC lab** that simulates an enterpris
 ## 4. SECURITY ARCHITECTURE & DATA FLOWS
 
 ### 4.1 Ingress Web Flow
-`Internet → Cloudflare WAF (OWASP CRS PL1) → Nginx DMZ VLAN10 → PostgreSQL VLAN84`
+`Internet → Cloudflare WAF (OWASP CRS PL1) → Nginx DMZ Z01-DMZ → PostgreSQL Z06-DB-Primary`
 - Cloudflare OWASP CRS, start PL1, tune, then PL2.
 - Origin IP hidden; Nginx restricted to Cloudflare IP ranges.
 - Nginx hardening: TLS 1.2+, HSTS, CSP, `X-Content-Type-Options`, `X-Frame-Options`.
 
 ### 4.2 Remote Employee Flow
-`Employee laptop → OpenVPN on OPNsense → VLAN20 client VM only`
+`Employee laptop → OpenVPN on OPNsense → Z02-Client client VM only`
 - Split tunneling: disabled.
 
 ### 4.3 Admin Flow
-`Admin laptop → Tailscale → Bastion (VLAN80) → SSH/RDP to target`
+`Admin laptop → Tailscale → Bastion (Z05-DC) → SSH/RDP to target`
 - OPNsense Tailscale IP: `100.99.75.119`.
 
 ### 4.4 SOC / Detection Flow
-`Endpoints → Wazuh agent → Wazuh manager VLAN99 (s1: 100.99.37.48) → Shuffle → Telegram / AbuseIPDB / TheHive (s2: 100.127.35.102)`
+`Endpoints → Wazuh agent → Wazuh manager Z03-SOC (s1: 100.99.37.48) → Shuffle → Telegram / AbuseIPDB / TheHive (s2: 100.127.35.102)`
 
 ---
 
@@ -235,13 +237,13 @@ Build a **defensible, segmented, monitored SOC lab** that simulates an enterpris
 | Tailscale | All VMs (dev) | Zero-trust access | ACL tags; MFA; hub-and-spoke |
 | OpenVPN | OPNsense | Employee remote access | Cert-based; split tunnel off |
 | Cloudflare | Edge | WAF, DNS, DDoS | OWASP CRS PL1; origin lock; **Logpush → Wazuh** |
-| Wazuh | PC2 / VLAN99 | SIEM, HIDS, FIM, SCA | Native; agents on endpoints; 15-day ISM |
+| Wazuh | PC2 / Z03-SOC | SIEM, HIDS, FIM, SCA | Native; agents on endpoints; 15-day ISM |
 | Shuffle | PC2 / Docker | SOAR | Approval gate; allowlist; TTL |
-| MISP | PC1 / VLAN99 | Threat intel | Feed ingestion; IOC export |
-| TheHive 5 | PC1 / VLAN99 | Ticketing | RBAC; templates; Shuffle API |
+| MISP | PC1 / Z03-SOC | Threat intel | Feed ingestion; IOC export |
+| TheHive 5 | PC1 / Z03-SOC | Ticketing | RBAC; templates; Shuffle API |
 | AbuseIPDB | API from Shuffle | IP reputation | API key in secret store |
-| Nginx | PC4 / VLAN10 | Web server | Hardened; Cloudflare-only origin |
-| PostgreSQL | PC5 / VLAN84 & 85 | Primary + backup DB | LUKS-encrypted disk; TLS |
+| Nginx | PC4 / Z01-DMZ | Web server | Hardened; Cloudflare-only origin |
+| PostgreSQL | PC5 / Z06-DB-Primary & Z07-DB-Backup | Primary + backup DB | LUKS-encrypted disk; TLS |
 | Suricata | OPNsense | IDS | EVE JSON → Wazuh |
 | Wazuh agent | See §6.1 | Collection | One per endpoint |
 | Telegram Bot | Shuffle | 2-way notify | Token in secret store; Level 10+ only |
@@ -358,8 +360,8 @@ Recon (Suricata), Initial Access (WAF), Execution (Sysmon 1), Persistence (Sysmo
 | 1 | **PC2 SOC disk 12.3 GB free** | Disk exhaustion | 15-day ISM policy |
 | 2 | **OPNsense disk 1.2 GB free** | Firewall crash | Delete snapshots, expand to 40 GB |
 | 3 | **Credentials shared in chat** | Compromise | Rotate before final presentation |
-| 4 | **VLAN renumbering on hold** | Rules mismatch | Keep VLAN 80, 84, 85, 99 as primary |
-| 5 | **DHCP Range Mismatch (OPNsense)** | Clients in LAN don't get IP | Fix Dnsmasq DHCP range to include LAN (VLAN 99) |
+| 4 | **Penomoran ulang zona subnet on hold** | Rules mismatch | Pertahankan subnet lama Z05-DC, Z06-DB-Primary, Z07-DB-Backup, Z03-SOC sampai rekonsiliasi selesai |
+| 5 | **DHCP Range Mismatch (OPNsense)** | Clients in LAN don't get IP | Fix Dnsmasq DHCP range to include LAN (Z03-SOC) |
 | 6 | **OpenVPN missing DB2 route** | VPN clients can't reach DB2 | Add 192.168.85.0/27 to OpenVPN push |
 | 7 | **Suricata -> Wazuh log drop** | 0 messages processed in Wazuh | Check Tailscale connectivity and UDP 514 |
 | 8 | **OPNsense Web GUI is HTTP** | Credentials sent in cleartext | Change to HTTPS (Port 443) |
@@ -375,7 +377,7 @@ Recon (Suricata), Initial Access (WAF), Execution (Sysmon 1), Persistence (Sysmo
 
 | # | Question | Status |
 |---|---|---|
-| 1 | RPP & VLAN Renumbering | ✅ Resolved |
+| 1 | RPP & penomoran ulang zona subnet | ✅ Resolved |
 | 2 | OPNsense Disk Expand | ⚠️ Delete snapshots, Expand to 40 GB |
 | 3 | Yudha SOC disk remediation | ✅ Mitigated with 15-day retention |
 | 4 | Pasha VM Specs | ✅ Resolved |
@@ -406,7 +408,7 @@ Recon (Suricata), Initial Access (WAF), Execution (Sysmon 1), Persistence (Sysmo
 |---|---|
 | 2026-12-10 (a) | Initial merge |
 | 2026-12-10 (b) | Merge VM inventory; add §A warnings |
-| 2026-12-10 (c) | PBL context, 15-day retention, VLAN renumbering approved |
+| 2026-12-10 (c) | PBL context, 15-day retention, penomoran ulang zona subnet disetujui |
 | 2026-12-10 (d) | Pasha VM Specs |
 | 2026-12-10 (e) | RPP Data (Section 16) |
 | 2026-12-10 (f) | Pedro VM Specs |
