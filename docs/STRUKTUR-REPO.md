@@ -33,3 +33,5 @@ tests/      test aplikasi
 3. Secret tidak masuk repo. Contoh konfigurasi memakai nilai dummy.
 4. Pindah aplikasi web perlu test penuh sebelum merge.
 5. Bukti harus hasil nyata. Rencana bukan bukti.
+
+English version: [REPO-STRUCTURE.md](REPO-STRUCTURE.md)
