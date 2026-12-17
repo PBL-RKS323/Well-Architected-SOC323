@@ -43,3 +43,9 @@ Lesson: change one option, verify from a new session, do not close the old sessi
 - The Pasha OpenVPN user still has all ports to the DC and Client zones.
 - Suricata is IDS pcap mode, not inline IPS. Detection only, no blocking.
 - The WAN port forward to the DMZ web server is active, the DMZ host is not yet verified up.
+
+## Firmware mirror update, evening of 17 December 2026
+
+The default mirror pkg.opnsense.org timed out from r1. Fourteen official mirrors from the OPNsense firmware list were tested from r1 with the same packagesite file. Fastest was ServerBase Zurich, mirror-opnsense.serverbase.ch, 308,603 bytes in 2.07 seconds. The mirror was switched to ServerBase, a config backup was saved on r1 first, the pkg repository was verified pointing at the new mirror, and the 922-package catalogue downloaded cleanly.
+
+The 26.7.11p2 update was run through the official firmware launcher, 105 packages to upgrade, 192 MiB to download. The first fetch failed on the icu package, pkg timeout was raised to 120 seconds with 5 retries, the update was rerun and icu passed. During the second fetch, r1 went offline from Tailscale at 21:58 WIB and had not returned by 22:14 WIB, while other peers on the same tailnet stayed reachable. The update is therefore not finished and pkg audit cannot yet be verified clean. Downloaded packages remain in the r1 cache, so the update only needs resuming once r1 is back, then version, pkg audit, and services must be verified.

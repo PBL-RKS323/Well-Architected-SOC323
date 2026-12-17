@@ -43,3 +43,9 @@ Pelajaran: ubah satu opsi, verifikasi dari sesi baru, jangan tutup sesi lama seb
 - OpenVPN pengguna Pasha masih semua port ke zona DC dan Client.
 - Suricata mode IDS pcap, bukan IPS inline. Deteksi saja, tidak memblokir.
 - Port forward WAN ke web server DMZ aktif, host DMZ belum terverifikasi hidup.
+
+## Update mirror firmware, 17 Desember 2026 malam
+
+Mirror default pkg.opnsense.org timeout dari r1. Empat belas mirror resmi dari daftar firmware OPNsense diuji dari r1 dengan file packagesite yang sama. Tercepat ServerBase Zurich, mirror-opnsense.serverbase.ch, 308.603 byte dalam 2,07 detik. Mirror diganti ke ServerBase, backup config tersimpan di r1 sebelum perubahan, repo pkg terverifikasi menunjuk mirror baru, katalog 922 paket terunduh bersih.
+
+Update 26.7.11p2 dijalankan lewat launcher firmware resmi, 105 paket upgrade, 192 MiB unduhan. Fetch pertama gagal di paket icu, timeout pkg dinaikkan ke 120 detik dan retry ke 5, update diulang dan icu lolos. Di tengah fetch kedua, r1 offline dari Tailscale mulai 21.58 WIB dan belum kembali sampai 22.14 WIB, padahal peer lain di tailnet yang sama tetap terjangkau. Jadi update belum selesai dan pkg audit belum bisa diverifikasi bersih. Paket yang sudah terunduh tersimpan di cache r1, update tinggal dilanjutkan sesudah r1 hidup lagi, lalu verifikasi versi, pkg audit, dan layanan.
