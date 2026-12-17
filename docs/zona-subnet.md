@@ -32,3 +32,5 @@ Nama zona: kode urut, lalu fungsi.
 Dokumen konteks lama masih memakai subnet 99, 77, 80, 84, 85. Desain lab terakhir memakai 30, 40, 50, 60, 70. Tim perlu memilih satu, lalu memperbarui dokumen, aturan OPNsense, dan bukti uji sekaligus.
 
 Istilah VLAN di RPP, materi kuliah, dan menu OPNsense tetap. Itu nama sumber dan fitur, bukan nama zona lab.
+
+English version: [subnet-zones.md](subnet-zones.md)
