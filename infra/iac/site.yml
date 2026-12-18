@@ -1,0 +1,5 @@
+---
+# SOC 323, 18 Desember 2026. Cek dulu: --check --diff.
+# OPNsense dan Windows memakai skrip di scripts/, bukan playbook ini.
+- import_playbook: playbooks/s1-wazuh-shuffle.yml
+- import_playbook: playbooks/s2-misp-thehive.yml

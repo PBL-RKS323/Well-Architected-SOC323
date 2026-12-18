@@ -1,0 +1,27 @@
+# Contoh variabel. Salin menjadi all.yml. Tanpa secret di file ini:
+# password dan token diambil dari password manager tim atau Vault.
+soc_zones:
+  - { name: Z01-DMZ, cidr: 192.168.10.0/27, gateway: 192.168.10.1 }
+  - { name: Z02-Client, cidr: 192.168.20.0/25, gateway: 192.168.20.1 }
+  - { name: Z03-SOC, cidr: 192.168.30.0/26, gateway: 192.168.30.1 }
+  - { name: Z04-Analyst, cidr: 192.168.40.0/28, gateway: 192.168.40.1 }
+  - { name: Z05-DC, cidr: 192.168.50.0/27, gateway: 192.168.50.1 }
+  - { name: Z06-DB-Primary, cidr: 192.168.60.0/28, gateway: 192.168.60.1 }
+  - { name: Z07-DB-Backup, cidr: 192.168.70.0/28, gateway: 192.168.70.1 }
+
+# Kunci publik operator, aman dibagikan. Kunci privat jangan pernah.
+operator_ssh_public_key: "ssh-ed25519 GANTI_DENGAN_KUNCI_PUBLIK_OPERATOR"
+
+wazuh_manager_host: 192.168.30.10
+wazuh_agent_port: 1514
+wazuh_enrollment_port: 1515
+
+# Jaringan yang boleh ke port manajemen. Sesuaikan dengan tailnet tim.
+management_cidrs:
+  - 192.168.30.0/26
+  - 192.168.40.0/28
+  - 100.64.0.0/10
+
+backup_hour: 2
+backup_minute: 30
+backup_retention_days: 7
