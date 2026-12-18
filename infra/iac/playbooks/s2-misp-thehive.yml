@@ -1,0 +1,87 @@
+---
+# s2 SOC Analyst, Z04-Analyst: MISP dan TheHive di Docker.
+# Idempotent. Port Docker melewati UFW, jadi port publik di compose
+# wajib diikat ke IP zona dan Tailscale, bukan 0.0.0.0.
+- name: s2 MISP dan TheHive
+  hosts: s2
+  become: true
+  vars:
+    secret_files:
+      - "{{ ansible_user_dir }}/misp-docker/.env"
+      - "{{ ansible_user_dir }}/thehive/docker-compose.yml"
+  tasks:
+    - name: Pastikan kunci publik operator sudah terdaftar
+      ansible.builtin.lineinfile:
+        path: "{{ ansible_user_dir }}/.ssh/authorized_keys"
+        line: "{{ operator_ssh_public_key }}"
+        create: true
+        mode: "0600"
+      when: "'GANTI_DENGAN' not in operator_ssh_public_key"
+
+    - name: SSH key-only
+      ansible.builtin.copy:
+        dest: /etc/ssh/sshd_config.d/99-soc323.conf
+        mode: "0644"
+        content: |
+          PasswordAuthentication no
+          PermitRootLogin no
+          X11Forwarding no
+          PubkeyAuthentication yes
+        validate: /usr/sbin/sshd -t -f %s
+      notify: Restart sshd
+
+    - name: UFW default deny
+      community.general.ufw:
+        state: enabled
+        policy: deny
+        direction: incoming
+
+    - name: UFW izinkan SSH, MISP, TheHive dari manajemen
+      community.general.ufw:
+        rule: allow
+        port: "{{ item.1 }}"
+        proto: tcp
+        from_ip: "{{ item.0 }}"
+      loop: "{{ management_cidrs | product(['22', '80', '443', '9443']) | list }}"
+
+    - name: Permission file secret 600
+      ansible.builtin.file:
+        path: "{{ item }}"
+        mode: "0600"
+      loop: "{{ secret_files }}"
+      when: item is exists
+
+    - name: Container MISP dan TheHive jalan
+      ansible.builtin.command: docker ps --format '{{ "{{" }}.Names{{ "}}" }} {{ "{{" }}.Status{{ "}}" }}'
+      register: docker_ps
+      changed_when: false
+      check_mode: false
+
+    - name: Tampilkan status container untuk verifikasi
+      ansible.builtin.debug:
+        var: docker_ps.stdout_lines
+
+    - name: Skrip backup harian
+      ansible.builtin.copy:
+        dest: /usr/local/sbin/soc323-backup-s2.sh
+        mode: "0750"
+        content: |
+          #!/bin/sh
+          set -eu
+          dest="$HOME/backups/$(date +%Y%m%d)"
+          mkdir -p "$dest"
+          tar -czf "$dest/config.tar.gz" -C "$HOME" misp-docker thehive 2>/dev/null || true
+          find "$HOME/backups" -maxdepth 1 -mtime +{{ backup_retention_days }} -exec rm -rf {} +
+
+    - name: Cron backup harian
+      ansible.builtin.cron:
+        name: soc323 backup s2
+        hour: "{{ backup_hour }}"
+        minute: "{{ backup_minute }}"
+        job: /usr/local/sbin/soc323-backup-s2.sh
+
+  handlers:
+    - name: Restart sshd
+      ansible.builtin.service:
+        name: ssh
+        state: restarted

@@ -1,0 +1,4 @@
+inventory.ini
+group_vars/all.yml
+*.retry
+.vault_pass
