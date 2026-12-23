@@ -51,9 +51,41 @@ Backup lab selesai dibangun dengan 12 VM di dua PC lab, mon6 dan mon3. Semua VM 
 
 - db-primary-backup sempat hang dengan pesan kernel task blocked. VM di-reboot dan pulih. SSH, IP zona, dan Tailscale terbukti kembali.
 
+## Snapshot per tahap
+
+Snapshot dipakai seperti version control untuk VM. Ambil snapshot sesudah satu tahap terbukti jalan, sebelum perubahan besar berikutnya. Kalau konfigurasi berikutnya rusak, kembali ke snapshot tahap terakhir yang terbukti.
+
+Aturan nama: `vm-tahap`, contoh `r1-backup-syslog-suricata`, `s1-backup-wazuh-awal`, dan `s2-backup-misp-thehive-awal`.
+
+| VM | Snapshot | Tahap yang terbukti |
+|---|---|---|
+| Semua 12 VM | `*-awal` | OS terinstall, jaringan awal, snapshot awal |
+| bastion-backup | `bastion-backup-awal` | Bastion awal |
+| linux-client-backup | `linux-client-backup-awal` | Linux client awal |
+| s1-backup | `s1-backup-wazuh-awal` | Wazuh terinstall |
+| s2-backup | `s2-backup-misp-thehive-awal` | MISP dan TheHive terinstall |
+| r1-backup | `r1-backup-zona-beres` | IP zona OPNsense selesai |
+| r1-backup | `r1-backup-syslog-suricata` | Syslog ke Wazuh dan Suricata IDS terbukti |
+
+Ambil snapshot di VMware:
+
+1. Pilih VM, pastikan tahapnya sudah terbukti.
+2. Menu VM, Snapshot, Take Snapshot.
+3. Isi nama pola `vm-tahap`, lalu Take Snapshot.
+4. Catat nama snapshot di dokumen ini.
+
+Kembali ke snapshot:
+
+1. Matikan atau pause VM kalau VMware memintanya.
+2. Menu VM, Snapshot, Snapshot Manager.
+3. Pilih snapshot tahap terakhir yang terbukti, lalu Go To atau Revert.
+4. Nyalakan VM dan verifikasi layanannya lagi.
+
+Snapshot memakai disk host. Contohnya disk mon6 turun dari 84,4 GB ke 78,4 GB sesudah snapshot `r1-backup-syslog-suricata`. Snapshot lama dirapikan sesudah Milestone 5. Jangan hapus snapshot tahap terakhir yang terbukti.
+
 ## Belum selesai
 
-- Syslog r1-backup ke Wazuh belum dibuat.
+- Syslog r1-backup ke Wazuh dan Suricata IDS sudah terbukti.
 - Integrasi MISP dan TheHive belum diuji dengan Test dan Add.
 - TheHive masih HTTP, HTTPS belum dibuat.
 - dc-backup belum dipromosikan menjadi domain controller.
