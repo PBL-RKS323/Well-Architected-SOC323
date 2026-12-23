@@ -86,6 +86,7 @@ CI GitHub Actions di `.github/workflows/ci.yml` menjalankan test dan memeriksa k
 | --- | --- |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Alur branch, commit, review, dan syarat selesai. |
 | [docs/context/README.md](docs/context/README.md) | Indeks konteks proyek dan urutan baca. |
+| [docs/zona-subnet.md](docs/zona-subnet.md) | Nama resmi zona subnet Z01-DMZ sampai Z07-DB-Backup. |
 | [docs/ARSITEKTUR.md](docs/ARSITEKTUR.md) | Arsitektur aplikasi dan SOC. |
 | [docs/API.md](docs/API.md) | Dokumentasi REST API. |
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Panduan deployment. |
