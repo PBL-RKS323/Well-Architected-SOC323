@@ -6,7 +6,7 @@ Indonesian version: [README.md](README.md)
 
 ## Summary
 
-The backup lab is built with 12 VMs across two lab PCs, mon6 and mon3. Every VM has an initial snapshot. Wazuh, MISP, TheHive, Shuffle, Telegram notifications, and AbuseIPDB are installed. Ten Wazuh agents are Active. The Wazuh alert chain to Shuffle, TheHive, and Telegram is proven.
+The backup lab is built with 12 VMs across two lab PCs, mon6 and mon3. Every VM has an initial snapshot. Wazuh, MISP, TheHive, Shuffle, Telegram notifications, AbuseIPDB, nginx, PostgreSQL, Cowrie, and Active Directory are installed. Ten Wazuh agents are Active. The Wazuh alert chain to Shuffle, TheHive, and Telegram is proven, and the MISP to TheHive integration is proven.
 
 ## VMs on mon6
 
@@ -16,18 +16,18 @@ The backup lab is built with 12 VMs across two lab PCs, mon6 and mon3. Every VM 
 | s1-backup | Wazuh and Shuffle | Online, post-Wazuh snapshot taken |
 | s2-backup | MISP and TheHive on Docker | Online, post-MISP and TheHive snapshot taken |
 | bastion-backup | Bastion | Online, initial snapshot taken |
-| honeypot-backup | Honeypot | Online, initial snapshot taken |
+| honeypot-backup | Cowrie honeypot | Online, Cowrie and isolation proven, stage snapshot taken |
 | linux-client-backup | Linux client | Online, initial snapshot taken |
 
 ## VMs on mon3
 
 | VM | Hostname | Role | Status |
 |---|---|---|---|
-| dc-backup | WS1-DC-BACK | Windows Server, future domain controller | Online, initial snapshot taken |
-| wc-backup | SOC-CLIENT-BACK | Windows 11 Pro client | Online, initial snapshot taken |
-| db-primary-backup | db-primary-backup | Primary database | Online, initial snapshot taken |
-| db-backup-backup | db-backup-backup | Backup database | Online, initial snapshot taken |
-| web-backup | web-backup | Web server | Online, initial snapshot taken |
+| dc-backup | WS1-DC-BACK | soc323.local domain controller | Online, AD and GPO proven, stage snapshot taken |
+| wc-backup | SOC-CLIENT-BACK | Windows 11 Pro domain client | Online, domain join and client GPO proven, stage snapshot taken |
+| db-primary-backup | db-primary-backup | PostgreSQL primary | Online, streaming replication proven, stage snapshot taken |
+| db-backup-backup | db-backup-backup | PostgreSQL standby | Online, replication and pg_dump proven, stage snapshot taken |
+| web-backup | web-backup | nginx web server | Online, HTTP 200 and Wazuh logs proven, stage snapshot taken |
 | attacker-backup | attacker-backup | Kali Linux, user hacker, outside Tailscale | Desktop verified, initial snapshot taken |
 
 ## OPNsense r1-backup
@@ -54,6 +54,7 @@ The backup lab is built with 12 VMs across two lab PCs, mon6 and mon3. Every VM 
 - Image versions are pinned, no floating latest.
 - GUI ports bind only to the Tailscale and zone IPs.
 - Admin passwords are stored outside this repository and are not recorded here.
+- The MISP to TheHive integration is proven. The connection test succeeded, the `MISP-SOC323` server is saved, the sync interval is 5 minutes, and MISP test event ID 1 was imported as a TheHive alert.
 
 ## Shuffle and alert automation
 
@@ -63,6 +64,22 @@ The backup lab is built with 12 VMs across two lab PCs, mon6 and mon3. Every VM 
 - Telegram notifications through the @soc323_bot bot to the group are proven. Wazuh alert messages reached the group.
 - AbuseIPDB is installed as an action after Telegram and the action runs. Note: on a rule 2502 alert the follow-up message said srcip was empty or invalid, so the srcip field extraction needs fixing before public IP scores are really checked.
 - All passwords, tokens, and API keys are stored outside this repository and are not recorded here.
+
+## Web, database, and honeypot
+
+- Nginx on web-backup is healthy, HTTP 200 locally and from s1-backup. Nginx logs reach Wazuh, and a 404 test triggered rule 31101. Snapshot `web-backup-nginx-awal`.
+- PostgreSQL 18.7 runs on db-primary-backup and db-backup-backup. Streaming replication from primary to standby over Tailscale is proven: a test row on the primary appeared on the backup, inserts on the backup are rejected as read-only, and a daily pg_dump is scheduled with one dump proven. Replication does not use the zone path yet because VMnet does not span PCs. Snapshots `db-primary-backup-postgres-awal` and `db-backup-backup-postgres-awal`.
+- The Cowrie honeypot on honeypot-backup runs on port 2222 SSH and 2223 Telnet, while the VM's real SSH stays on port 22. A test from bastion-backup was recorded and Wazuh rule 100101 fired. nftables isolation is proven: input defaults to drop, only management SSH over Tailscale and the honeypot ports are open. Snapshot `honeypot-backup-cowrie-awal`.
+
+## Active Directory and GPO
+
+- The backup lab domain is `soc323.local`, different from the main lab `ws1.local` so the forests do not collide. dc-backup is the first domain controller with DNS.
+- The `SOC323` OU contains `Users`, `Workstations`, and `Servers`. User `analyst1@soc323.local` is enabled and in the `SOC Analysts` group.
+- Domain password policy: complexity on, minimum 12 characters, history 5, lockout after 5 attempts for 15 minutes.
+- GPO `SOC323-Baseline` is linked to the domain root: logon, logoff, account lockout, and special logon auditing, 600-second screen lock with password, and a 1 GB Security log. The GPO is proven Applied on the DC, and wc-backup computer policy updated successfully after the `.soc323.local` NRPT rule was pointed at the DC.
+- wc-backup joined the `soc323.local` domain. Client SSH returned after the OpenSSH firewall rule was given the Domain profile.
+- The domain, DSRM, and analyst1 passwords are stored only on the DC in `C:\ProgramData\SOC323`; their values are not recorded here.
+- Snapshots `dc-backup-ad-awal` and `wc-backup-domain-awal`.
 
 ## Status checklist
 
@@ -74,13 +91,14 @@ The backup lab is built with 12 VMs across two lab PCs, mon6 and mon3. Every VM 
 - [x] TheHive alert created from Shuffle
 - [x] Telegram group notification proven
 - [x] AbuseIPDB installed and its action runs
-- [ ] MISP and TheHive Test/Add integration
+- [x] MISP and TheHive Test/Add integration, test event imported
 - [ ] AbuseIPDB srcip field fix
-- [ ] Nginx on web-backup
-- [ ] PostgreSQL and backup database replication
-- [ ] dc-backup AD promotion, wc-backup domain join, and GPO
-- [ ] Honeypot service
+- [x] Nginx on web-backup HTTP 200, logs reach Wazuh
+- [x] PostgreSQL and backup database streaming replication
+- [x] dc-backup AD promotion, wc-backup domain join, and GPO
+- [x] Cowrie honeypot service and isolation
 - [ ] TheHive HTTPS
+- [ ] Analyst accounts per member
 - [ ] UC-01 to UC-04 evidence
 - [ ] Backup lab IaC
 - [ ] SIAP, logbook, and backlog updated
@@ -104,6 +122,12 @@ Naming rule: `vm-stage`, for example `r1-backup-syslog-suricata`, `s1-backup-waz
 | s2-backup | `s2-backup-misp-thehive-awal` | MISP and TheHive installed |
 | r1-backup | `r1-backup-zona-beres` | OPNsense zone IPs done |
 | r1-backup | `r1-backup-syslog-suricata` | Syslog to Wazuh and Suricata IDS proven |
+| web-backup | `web-backup-nginx-awal` | Nginx HTTP 200 and Wazuh logs proven |
+| db-primary-backup | `db-primary-backup-postgres-awal` | PostgreSQL primary and replication proven |
+| db-backup-backup | `db-backup-backup-postgres-awal` | PostgreSQL standby and pg_dump proven |
+| honeypot-backup | `honeypot-backup-cowrie-awal` | Cowrie and isolation proven |
+| dc-backup | `dc-backup-ad-awal` | soc323.local AD domain and GPO proven |
+| wc-backup | `wc-backup-domain-awal` | Domain join, client GPO, and SSH proven |
 
 Take a snapshot in VMware:
 
@@ -123,14 +147,10 @@ Snapshots use host disk. For example, mon6 free disk dropped from 84.4 GB to 78.
 
 ## Not done yet
 
-- MISP and TheHive integration has not been tested with Test and Add.
-- The AbuseIPDB srcip field needs fixing, empty on rule 2502 for example.
-- Nginx on web-backup is not set up yet.
-- PostgreSQL and replication on the backup databases are not set up yet.
-- dc-backup is not promoted to domain controller yet, wc-backup has not joined a domain yet, and GPO is not set up yet.
-- The honeypot service is not set up yet.
-- TheHive is still HTTP, HTTPS is not set up.
-- The OPNsense firmware update is not done yet.
 - UC-01 to UC-04 evidence is not produced yet.
+- The AbuseIPDB srcip field needs fixing, empty on rule 2502 for example.
+- TheHive is still HTTP, HTTPS is not set up.
+- Analyst accounts per member are not created yet.
+- The OPNsense firmware update is not done yet.
 - Backup lab IaC is not created yet.
 - SIAP, logbook, and backlog are not updated yet.
