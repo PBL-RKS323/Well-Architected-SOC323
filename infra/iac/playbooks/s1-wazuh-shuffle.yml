@@ -1,0 +1,86 @@
+---
+# s1 SIEM, Z03-SOC: Wazuh manager, indexer, dashboard, Filebeat, Shuffle.
+# Idempotent. Instalasi awal Wazuh dan Shuffle tetap manual, playbook ini
+# membekukan hardening yang terbukti 17 Desember 2026.
+- name: s1 Wazuh dan Shuffle
+  hosts: s1
+  become: true
+  vars:
+    wazuh_services:
+      - wazuh-manager
+      - wazuh-indexer
+      - wazuh-dashboard
+      - filebeat
+    shuffle_env: "{{ ansible_user_dir }}/shuffle/.env"
+  tasks:
+    - name: Pastikan kunci publik operator sudah terdaftar
+      ansible.builtin.lineinfile:
+        path: "{{ ansible_user_dir }}/.ssh/authorized_keys"
+        line: "{{ operator_ssh_public_key }}"
+        create: true
+        mode: "0600"
+      when: "'GANTI_DENGAN' not in operator_ssh_public_key"
+
+    - name: SSH key-only
+      ansible.builtin.copy:
+        dest: /etc/ssh/sshd_config.d/99-soc323.conf
+        mode: "0644"
+        content: |
+          PasswordAuthentication no
+          PermitRootLogin no
+          X11Forwarding no
+          PubkeyAuthentication yes
+        validate: /usr/sbin/sshd -t -f %s
+      notify: Restart sshd
+
+    - name: UFW default deny
+      community.general.ufw:
+        state: enabled
+        policy: deny
+        direction: incoming
+
+    - name: UFW izinkan manajemen dari zona SOC, Analyst, dan tailnet
+      community.general.ufw:
+        rule: allow
+        port: "{{ item.1 }}"
+        proto: tcp
+        from_ip: "{{ item.0 }}"
+      loop: "{{ management_cidrs | product(['22', '443', '3443', '1514', '1515']) | list }}"
+
+    - name: Layanan Wazuh aktif
+      ansible.builtin.service:
+        name: "{{ item }}"
+        state: started
+        enabled: true
+      loop: "{{ wazuh_services }}"
+
+    - name: Permission file secret Shuffle 600 bila ada
+      ansible.builtin.file:
+        path: "{{ shuffle_env }}"
+        mode: "0600"
+      when: shuffle_env is exists
+
+    - name: Skrip backup harian
+      ansible.builtin.copy:
+        dest: /usr/local/sbin/soc323-backup-s1.sh
+        mode: "0750"
+        content: |
+          #!/bin/sh
+          set -eu
+          dest="$HOME/backups/$(date +%Y%m%d)"
+          mkdir -p "$dest"
+          tar -czf "$dest/wazuh-config.tar.gz" /var/ossec/etc /var/ossec/ruleset 2>/dev/null || true
+          find "$HOME/backups" -maxdepth 1 -mtime +{{ backup_retention_days }} -exec rm -rf {} +
+
+    - name: Cron backup harian
+      ansible.builtin.cron:
+        name: soc323 backup s1
+        hour: "{{ backup_hour }}"
+        minute: "{{ backup_minute }}"
+        job: /usr/local/sbin/soc323-backup-s1.sh
+
+  handlers:
+    - name: Restart sshd
+      ansible.builtin.service:
+        name: ssh
+        state: restarted
