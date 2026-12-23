@@ -6,14 +6,14 @@ English version: [README.en.md](README.en.md)
 
 ## Ringkasan
 
-Backup lab selesai dibangun dengan 12 VM di dua PC lab, mon6 dan mon3. Semua VM mempunyai snapshot awal. Wazuh, MISP, dan TheHive sudah terpasang. Sepuluh agen Wazuh berstatus Active.
+Backup lab selesai dibangun dengan 12 VM di dua PC lab, mon6 dan mon3. Semua VM mempunyai snapshot awal. Wazuh, MISP, TheHive, Shuffle, notifikasi Telegram, dan AbuseIPDB sudah terpasang. Sepuluh agen Wazuh berstatus Active. Rantai alert Wazuh ke Shuffle, TheHive, dan Telegram sudah terbukti.
 
 ## VM di mon6
 
 | VM | Peran | Status |
 |---|---|---|
-| r1-backup | OPNsense, gateway zona | Online, snapshot awal ada |
-| s1-backup | Wazuh manager, indexer, dashboard | Online, snapshot sesudah Wazuh ada |
+| r1-backup | OPNsense, gateway zona | Online, syslog dan Suricata terbukti, snapshot tahap ada |
+| s1-backup | Wazuh dan Shuffle | Online, snapshot sesudah Wazuh ada |
 | s2-backup | MISP dan TheHive dengan Docker | Online, snapshot sesudah MISP dan TheHive ada |
 | bastion-backup | Bastion | Online, snapshot awal ada |
 | honeypot-backup | Honeypot | Online, snapshot awal ada |
@@ -29,6 +29,14 @@ Backup lab selesai dibangun dengan 12 VM di dua PC lab, mon6 dan mon3. Semua VM 
 | db-backup-backup | db-backup-backup | Database backup | Online, snapshot awal ada |
 | web-backup | web-backup | Web server | Online, snapshot awal ada |
 | attacker-backup | attacker-backup | Kali Linux, user hacker, di luar Tailscale | Desktop terbukti, snapshot awal ada |
+
+## OPNsense r1-backup
+
+- Aturan Floating Pass dari jaringan Tailscale `100.64.0.0/10` ke This Firewall untuk port 443 dan 22. GUI dan SSH lewat Tailscale tetap bisa sesudah firewall dinyalakan lagi.
+- Syslog ke Wazuh s1-backup terbukti. Event rule 5715 dari r1-backup masuk ke Wazuh.
+- Suricata 8.0.6 jalan mode IDS di interface WAN dan LAN, 38.261 rule ET Open aktif. Mode IPS dan drop belum dipakai.
+- Snapshot tahap: `r1-backup-syslog-suricata`.
+- Catatan: template engine OPNsense rusak karena mismatch python dan expat di firmware ini, jadi update rules lewat GUI kemungkinan gagal. Rules kemarin diunduh manual dan terbukti jalan. Update firmware belum dikerjakan.
 
 ## Wazuh
 
@@ -46,6 +54,36 @@ Backup lab selesai dibangun dengan 12 VM di dua PC lab, mon6 dan mon3. Semua VM 
 - Versi image dikunci, tidak memakai latest yang berubah sendiri.
 - Port GUI hanya terikat ke IP Tailscale dan IP zona.
 - Password admin disimpan di luar repository dan tidak dicatat di dokumen ini.
+
+## Shuffle dan otomasi alert
+
+- Shuffle 2.3.0 di s1-backup dengan Docker, GUI https://100.110.21.41:3443
+- Workflow `Wazuh Alert Receiver` menerima alert Wazuh level 10 ke atas. Eksekusi workflow terbukti FINISHED, bukan hanya webhook diterima.
+- Alert TheHive tercipta dari Shuffle. Organisasi TheHive `SOC323`, user service `shuffle@soc323.local`. Alert contoh dari rule 5712 di web-backup, status New, belum dipromosi jadi case.
+- Notifikasi Telegram lewat bot @soc323_bot ke grup terbukti. Pesan alert Wazuh masuk ke grup.
+- AbuseIPDB terpasang sebagai action sesudah Telegram dan action-nya jalan. Catatan: pada alert rule 2502 pesan lanjutan menyebut srcip kosong atau tidak valid, jadi pengambilan field srcip perlu diperbaiki supaya skor IP publik benar-benar dicek.
+- Semua password, token, dan API key disimpan di luar repository dan tidak dicatat di dokumen ini.
+
+## Checklist status
+
+- [x] 12 VM terinstall dan snapshot awal diambil
+- [x] Wazuh 4.14.12 dan 10 agen Active
+- [x] MISP dan TheHive Docker
+- [x] OPNsense syslog ke Wazuh dan Suricata IDS
+- [x] Shuffle menerima alert Wazuh level 10 ke atas, eksekusi FINISHED
+- [x] Alert TheHive tercipta dari Shuffle
+- [x] Notifikasi Telegram grup terbukti
+- [x] AbuseIPDB terpasang dan action jalan
+- [ ] Integrasi MISP dan TheHive Test/Add
+- [ ] Perbaikan field srcip AbuseIPDB
+- [ ] Nginx web-backup
+- [ ] PostgreSQL dan replikasi database backup
+- [ ] AD promotion dc-backup, domain join wc-backup, dan GPO
+- [ ] Layanan honeypot
+- [ ] TheHive HTTPS
+- [ ] Bukti UC-01 sampai UC-04
+- [ ] IaC backup lab
+- [ ] SIAP, logbook, dan backlog diperbarui
 
 ## Catatan kejadian
 
@@ -85,10 +123,14 @@ Snapshot memakai disk host. Contohnya disk mon6 turun dari 84,4 GB ke 78,4 GB se
 
 ## Belum selesai
 
-- Syslog r1-backup ke Wazuh dan Suricata IDS sudah terbukti.
 - Integrasi MISP dan TheHive belum diuji dengan Test dan Add.
-- TheHive masih HTTP, HTTPS belum dibuat.
-- dc-backup belum dipromosikan menjadi domain controller.
-- wc-backup belum join domain.
+- Field srcip AbuseIPDB perlu diperbaiki, contoh kosong pada rule 2502.
+- Nginx di web-backup belum dibuat.
 - PostgreSQL dan replikasi di database backup belum dibuat.
+- dc-backup belum dipromosikan menjadi domain controller, wc-backup belum join domain, GPO belum dibuat.
+- Layanan honeypot belum dibuat.
+- TheHive masih HTTP, HTTPS belum dibuat.
+- Update firmware OPNsense belum dikerjakan.
 - Bukti UC-01 sampai UC-04 belum dibuat.
+- IaC backup lab belum dibuat.
+- SIAP, logbook, dan backlog belum diperbarui.

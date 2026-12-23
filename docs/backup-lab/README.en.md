@@ -6,14 +6,14 @@ Indonesian version: [README.md](README.md)
 
 ## Summary
 
-The backup lab is built with 12 VMs across two lab PCs, mon6 and mon3. Every VM has an initial snapshot. Wazuh, MISP, and TheHive are installed. Ten Wazuh agents are Active.
+The backup lab is built with 12 VMs across two lab PCs, mon6 and mon3. Every VM has an initial snapshot. Wazuh, MISP, TheHive, Shuffle, Telegram notifications, and AbuseIPDB are installed. Ten Wazuh agents are Active. The Wazuh alert chain to Shuffle, TheHive, and Telegram is proven.
 
 ## VMs on mon6
 
 | VM | Role | Status |
 |---|---|---|
-| r1-backup | OPNsense, zone gateway | Online, initial snapshot taken |
-| s1-backup | Wazuh manager, indexer, dashboard | Online, post-Wazuh snapshot taken |
+| r1-backup | OPNsense, zone gateway | Online, syslog and Suricata proven, stage snapshot taken |
+| s1-backup | Wazuh and Shuffle | Online, post-Wazuh snapshot taken |
 | s2-backup | MISP and TheHive on Docker | Online, post-MISP and TheHive snapshot taken |
 | bastion-backup | Bastion | Online, initial snapshot taken |
 | honeypot-backup | Honeypot | Online, initial snapshot taken |
@@ -29,6 +29,14 @@ The backup lab is built with 12 VMs across two lab PCs, mon6 and mon3. Every VM 
 | db-backup-backup | db-backup-backup | Backup database | Online, initial snapshot taken |
 | web-backup | web-backup | Web server | Online, initial snapshot taken |
 | attacker-backup | attacker-backup | Kali Linux, user hacker, outside Tailscale | Desktop verified, initial snapshot taken |
+
+## OPNsense r1-backup
+
+- Floating Pass rules from the Tailscale network `100.64.0.0/10` to This Firewall on ports 443 and 22. GUI and SSH over Tailscale still work after the firewall is enabled again.
+- Syslog forwarding to Wazuh on s1-backup is proven. A rule 5715 event from r1-backup reached Wazuh.
+- Suricata 8.0.6 runs in IDS mode on the WAN and LAN interfaces with 38,261 active ET Open rules. IPS mode and dropping are not used yet.
+- Stage snapshot: `r1-backup-syslog-suricata`.
+- Note: the OPNsense template engine is broken by a python and expat mismatch in this firmware, so GUI rule updates will likely fail. Rules were downloaded manually and proven working. Firmware update is not done yet.
 
 ## Wazuh
 
@@ -46,6 +54,36 @@ The backup lab is built with 12 VMs across two lab PCs, mon6 and mon3. Every VM 
 - Image versions are pinned, no floating latest.
 - GUI ports bind only to the Tailscale and zone IPs.
 - Admin passwords are stored outside this repository and are not recorded here.
+
+## Shuffle and alert automation
+
+- Shuffle 2.3.0 on s1-backup with Docker, GUI https://100.110.21.41:3443
+- The `Wazuh Alert Receiver` workflow receives Wazuh alerts at level 10 and above. Workflow execution is proven FINISHED, not only webhook receipt.
+- A TheHive alert was created from Shuffle. TheHive organization `SOC323`, service user `shuffle@soc323.local`. The example alert came from rule 5712 on web-backup, status New, not promoted to a case yet.
+- Telegram notifications through the @soc323_bot bot to the group are proven. Wazuh alert messages reached the group.
+- AbuseIPDB is installed as an action after Telegram and the action runs. Note: on a rule 2502 alert the follow-up message said srcip was empty or invalid, so the srcip field extraction needs fixing before public IP scores are really checked.
+- All passwords, tokens, and API keys are stored outside this repository and are not recorded here.
+
+## Status checklist
+
+- [x] 12 VMs installed with initial snapshots
+- [x] Wazuh 4.14.12 and 10 Active agents
+- [x] MISP and TheHive on Docker
+- [x] OPNsense syslog to Wazuh and Suricata IDS
+- [x] Shuffle receives Wazuh level 10+ alerts, execution FINISHED
+- [x] TheHive alert created from Shuffle
+- [x] Telegram group notification proven
+- [x] AbuseIPDB installed and its action runs
+- [ ] MISP and TheHive Test/Add integration
+- [ ] AbuseIPDB srcip field fix
+- [ ] Nginx on web-backup
+- [ ] PostgreSQL and backup database replication
+- [ ] dc-backup AD promotion, wc-backup domain join, and GPO
+- [ ] Honeypot service
+- [ ] TheHive HTTPS
+- [ ] UC-01 to UC-04 evidence
+- [ ] Backup lab IaC
+- [ ] SIAP, logbook, and backlog updated
 
 ## Incident note
 
@@ -85,10 +123,14 @@ Snapshots use host disk. For example, mon6 free disk dropped from 84.4 GB to 78.
 
 ## Not done yet
 
-- r1-backup syslog forwarding to Wazuh and Suricata IDS are proven.
 - MISP and TheHive integration has not been tested with Test and Add.
-- TheHive is still HTTP, HTTPS is not set up.
-- dc-backup is not promoted to domain controller yet.
-- wc-backup has not joined a domain yet.
+- The AbuseIPDB srcip field needs fixing, empty on rule 2502 for example.
+- Nginx on web-backup is not set up yet.
 - PostgreSQL and replication on the backup databases are not set up yet.
+- dc-backup is not promoted to domain controller yet, wc-backup has not joined a domain yet, and GPO is not set up yet.
+- The honeypot service is not set up yet.
+- TheHive is still HTTP, HTTPS is not set up.
+- The OPNsense firmware update is not done yet.
 - UC-01 to UC-04 evidence is not produced yet.
+- Backup lab IaC is not created yet.
+- SIAP, logbook, and backlog are not updated yet.
