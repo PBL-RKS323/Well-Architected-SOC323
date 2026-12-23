@@ -44,8 +44,7 @@ build/
 .DS_Store
 Thumbs.db
 .idea/
-.vscode/*
-!.vscode/settings.json
+.vscode/
 
 # Alat agent lokal
 .agents/

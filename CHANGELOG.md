@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased] - Kerapian repo, 2026-12-23
+
+- PR dokumentasi lama di-merge ke `development`: konteks DC, zona subnet,
+  topologi, panduan tim, mata kuliah, SSH r1, tracker, audit s1 dan s2,
+  OPNsense, setup DC dan client, IaC, audit MISP, dan backup lab.
+- `ceklisttugas.md` dipindah ke `docs/ceklist-tugas.md`.
+- `.vscode/` dikeluarkan dari repo dan masuk `.gitignore`.
+- `LICENSE` MIT ditambahkan.
+- CI ditambah pemeriksaan dokumen.
+
 ## [Unreleased] - Remediasi audit repository
 
 - Branch `fix/audit-remediation` mengintegrasikan context docs dan validasi client, lalu memperbaiki manajemen repo, kategori, REST API, keamanan, logging, CI, Docker, dan dokumentasi DevOps.
