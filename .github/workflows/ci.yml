@@ -48,3 +48,31 @@ jobs:
           POSTGRES_PASSWORD: ci-only-password
           SECRET_KEY: ci-test-secret
         run: docker compose -f docker-compose.yml config --quiet
+
+  docs:
+    name: docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Periksa dokumen
+        run: |
+          python3 - << 'PY'
+          import pathlib, re, sys
+          root = pathlib.Path('.')
+          wajib = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'LICENSE']
+          hilang = [f for f in wajib if not (root / f).exists()]
+          kosong = [str(p) for p in root.glob('docs/**/*.md') if p.stat().st_size == 0]
+          rusak = []
+          for p in root.glob('docs/**/*.md'):
+              for target in re.findall(r'\]\(([^)#]+\.md)(?:#[^)]*)?\)', p.read_text(errors='ignore')):
+                  if target.startswith('http'):
+                      continue
+                  if not (p.parent / target).resolve().exists():
+                      rusak.append(f'{p} -> {target}')
+          for label, items in [('file wajib hilang', hilang), ('dokumen kosong', kosong), ('tautan rusak', rusak)]:
+              if items:
+                  print(label, items)
+          sys.exit(1 if (hilang or kosong or rusak) else 0)
+          PY
