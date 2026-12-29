@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Pusat Bantuan & Dukungan - RKSWATCH{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="breadcrumb">
+    <a href="{{ url_for('home') }}">Beranda</a>
+    <i data-lucide="chevron-right"></i>
+    <span class="current">Bantuan</span>
+  </div>
+
+  <div class="card support-hero">
+    <span class="pill-badge blue">Layanan Pelanggan RKSWATCH</span>
+    <h1>Pusat Bantuan &amp; Dukungan RKSWATCH</h1>
+    <p>Temukan jawaban seputar garansi resmi 24 bulan, pelacakan pengiriman, atau panduan pairing smartwatch Anda.</p>
+    <div class="input-group">
+      <i data-lucide="search" class="input-icon"></i>
+      <input type="text" id="faqSearchInput" class="form-control with-icon" placeholder="Cari topik bantuan (misal: garansi, GPS, baterai)...">
+    </div>
+  </div>
+
+  <div class="stats-grid-3" style="margin-top:0;">
+    <div class="card stat-card">
+      <span class="option-icon-box" style="margin-bottom:12px;"><i data-lucide="shield-check"></i></span>
+      <strong>Garansi &amp; Perbaikan</strong>
+      <p>Prosedur klaim garansi resmi RKSWATCH 24 bulan, cek status servis, dan daftar lokasi service center resmi.</p>
+    </div>
+    <div class="card stat-card">
+      <span class="option-icon-box" style="margin-bottom:12px;"><i data-lucide="truck"></i></span>
+      <strong>Pengiriman &amp; Pelacakan</strong>
+      <p>Pantau nomor resi pesanan Anda, estimasi pengiriman ke seluruh Indonesia, dan syarat retur 7 hari.</p>
+    </div>
+    <div class="card stat-card">
+      <span class="option-icon-box" style="margin-bottom:12px;"><i data-lucide="bluetooth"></i></span>
+      <strong>Panduan Perangkat</strong>
+      <p>Cara menghubungkan smartwatch ke aplikasi RKSWATCH Health, kalibrasi Dual-Band GPS, dan pembaruan firmware.</p>
+    </div>
+  </div>
+
+  <div class="support-grid">
+    <div class="card" style="padding:24px;">
+      <h2 style="margin:0 0 4px;font-size:18px;font-weight:800;">Pertanyaan yang Sering Diajukan</h2>
+      <p style="margin:0 0 10px;font-size:13px;color:var(--text-muted);">Klik pertanyaan di bawah ini untuk melihat penjelasan lengkap.</p>
+      <div>
+        {% for f in faqs %}
+          <div class="faq-item {% if f.open %}open{% endif %}">
+            <button type="button" class="faq-trigger">
+              <span>{{ f.q }}</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-content">{{ f.a }}</div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div>
+      <div class="card" style="padding:24px;margin-bottom:14px;">
+        <h2 style="margin:0 0 4px;font-size:18px;font-weight:800;">Hubungi Tim Dukungan</h2>
+        <p style="margin:0 0 16px;font-size:12.5px;color:var(--text-muted);">Balasan rata-rata dalam waktu kurang dari 2 jam kerja.</p>
+        <form data-toast-submit="Pesan Anda telah terkirim ke tim dukungan RKSWATCH." data-reset-on-submit="false">
+          <div style="margin-bottom:12px;">
+            <label class="form-label">Nama Lengkap</label>
+            <input type="text" class="form-control" value="Bima Pratama" required>
+          </div>
+          <div style="margin-bottom:12px;">
+            <label class="form-label">Alamat Email</label>
+            <input type="email" class="form-control" value="bima.pratama@gmail.com" required>
+          </div>
+          <div style="margin-bottom:12px;">
+            <label class="form-label">Topik Bantuan</label>
+            <select class="form-control">
+              <option>Klaim Garansi &amp; Servis</option>
+              <option>Pengiriman &amp; Pelacakan</option>
+              <option>Panduan Perangkat</option>
+              <option>Lainnya</option>
+            </select>
+          </div>
+          <div style="margin-bottom:16px;">
+            <label class="form-label">Pesan Anda</label>
+            <textarea class="form-control" placeholder="Jelaskan kendala atau nomor pesanan Anda..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-dark btn-block">
+            <i data-lucide="send"></i>
+            <span>Kirim Pesan</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="card" style="padding:18px;display:flex;align-items:center;gap:12px;">
+        <span class="option-icon-box" style="width:42px;height:42px;border-radius:999px;"><i data-lucide="phone"></i></span>
+        <div>
+          <strong style="display:block;font-size:13.5px;">Hotline Resmi RKSWATCH</strong>
+          <a href="tel:08001762788" style="color:var(--accent-blue);font-size:13px;font-weight:600;">{{ hotline }}</a>
+          <div style="font-size:12px;color:var(--text-muted);">Senin–Minggu, 08.00–21.00 WIB</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

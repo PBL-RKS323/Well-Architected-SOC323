@@ -1,0 +1,109 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Laporan Transaksi - Admin RKSWATCH{% endblock %}
+
+{% block content %}
+<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px;flex-wrap:wrap;">
+  <div>
+    <h1 class="page-title" style="font-size:24px;">Laporan Transaksi</h1>
+    <p class="page-subtitle">Analisis pendapatan, performa kategori, dan daftar transaksi toko RKSWATCH.</p>
+  </div>
+  <button type="button" class="btn btn-dark" id="downloadCsvBtn">
+    <i data-lucide="download"></i> Unduh CSV
+  </button>
+</div>
+
+<div class="card" style="padding:14px 18px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+  <div class="filter-pills-row">
+    <button type="button" class="filter-pill" onclick="showToast('Rentang: 7 hari terakhir')">7 hari terakhir</button>
+    <button type="button" class="filter-pill active" style="background:var(--accent-blue-soft);color:var(--accent-blue);border-color:var(--accent-blue-border);">30 hari terakhir</button>
+    <button type="button" class="filter-pill" onclick="showToast('Rentang: Bulan ini')">Bulan ini</button>
+    <button type="button" class="filter-pill" onclick="showToast('Rentang: Bulan lalu')">Bulan lalu</button>
+    <button type="button" class="filter-pill" onclick="showToast('Rentang: Tahun ini')">Tahun ini</button>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+    <input type="text" class="form-control" style="width:128px;height:36px;" value="11/24/2026">
+    <span style="color:var(--text-muted);">–</span>
+    <input type="text" class="form-control" style="width:128px;height:36px;" value="12/24/2026">
+    <button type="button" class="btn btn-dark btn-sm" onclick="showToast('Filter tanggal diterapkan.')">Terapkan</button>
+  </div>
+</div>
+
+<div class="kpi-grid-4">
+  <div class="card kpi-card" style="min-height:98px;">
+    <span style="font-size:12.5px;color:var(--text-muted);">Total Penjualan</span>
+    <div class="kpi-value" style="margin-bottom:0;font-size:22px;">Rp 42.850.000</div>
+  </div>
+  <div class="card kpi-card" style="min-height:98px;">
+    <span style="font-size:12.5px;color:var(--text-muted);">Pesanan Selesai</span>
+    <div class="kpi-value" style="margin-bottom:0;font-size:22px;">31</div>
+  </div>
+  <div class="card kpi-card" style="min-height:98px;">
+    <span style="font-size:12.5px;color:var(--text-muted);">Rata-rata Order</span>
+    <div class="kpi-value" style="margin-bottom:0;font-size:22px;">Rp 1.382.258</div>
+  </div>
+  <div class="card kpi-card" style="min-height:98px;">
+    <span style="font-size:12.5px;color:var(--text-muted);">Produk Terjual</span>
+    <div class="kpi-value" style="margin-bottom:0;font-size:22px;">37 unit</div>
+  </div>
+</div>
+
+<div class="reports-charts-grid">
+  <section class="card" style="padding:22px;">
+    <h2 style="margin:0 0 10px;font-size:16px;font-weight:800;">Pendapatan Harian (7 Hari Terakhir)</h2>
+    <div class="bar-chart">
+      {% for d in daily_revenue %}
+        <div class="bar-col" title="{{ d.day }}: {{ d.val }}">
+          <div class="bar-fill {{ d.tone }}" style="height:{{ d.pct }}%;"></div>
+          <span class="bar-label">{{ d.day }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="card" style="padding:22px;">
+    <h2 style="margin:0 0 18px;font-size:16px;font-weight:800;">Penjualan per Kategori</h2>
+    {% for c in category_share %}
+      <div class="cat-share-row">
+        <div class="cat-share-head">
+          <span>{{ c.name }}</span>
+          <span>{{ c.pct }}%</span>
+        </div>
+        <div class="cat-share-track">
+          <div class="cat-share-fill" style="width:{{ c.pct }}%;background:{{ c.color }};"></div>
+        </div>
+      </div>
+    {% endfor %}
+  </section>
+</div>
+
+<section class="card" style="overflow:hidden;">
+  <div style="padding:18px 22px;border-bottom:1px solid var(--border);">
+    <h2 style="margin:0;font-size:16px;font-weight:800;">Daftar Transaksi</h2>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID Transaksi</th>
+          <th>Tanggal</th>
+          <th>Pelanggan</th>
+          <th>Metode</th>
+          <th>Nominal</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in transactions %}
+          <tr data-searchable>
+            <td><strong>{{ t.id }}</strong></td>
+            <td style="color:var(--text-muted);">{{ t.date }}</td>
+            <td>{{ t.customer }}</td>
+            <td style="color:var(--text-secondary);">{{ t.method }}</td>
+            <td><strong>{{ t.amount }}</strong></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

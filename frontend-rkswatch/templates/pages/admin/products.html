@@ -1,0 +1,126 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Manajemen Produk - Admin RKSWATCH{% endblock %}
+
+{% block content %}
+<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px;flex-wrap:wrap;">
+  <div>
+    <h1 class="page-title" style="font-size:24px;">Manajemen Produk</h1>
+    <p class="page-subtitle">Kelola katalog smartwatch, kategori, harga, dan ketersediaan stok RKSWATCH.</p>
+  </div>
+  <button type="button" class="btn btn-dark" id="openAddProductBtn" data-open-modal="addProductModal">
+    <i data-lucide="plus"></i> Tambah Produk
+  </button>
+</div>
+
+<div class="filter-pills-row" style="margin-bottom:16px;" data-filter-group="adminProductsTable">
+  <button type="button" class="filter-pill active" data-filter="all">Semua Produk ({{ products|length }})</button>
+  <button type="button" class="filter-pill" data-filter="Smartwatch Harian">Smartwatch Harian</button>
+  <button type="button" class="filter-pill" data-filter="Smartwatch Olahraga">Smartwatch Olahraga</button>
+  <button type="button" class="filter-pill" data-filter="Smartwatch Premium">Smartwatch Premium</button>
+  <button type="button" class="filter-pill" data-filter="Smartband">Smartband</button>
+</div>
+
+<div class="card" style="overflow:hidden;">
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Produk</th>
+          <th>Kategori</th>
+          <th>Harga</th>
+          <th>Stok</th>
+          <th style="text-align:right;">Aksi</th>
+        </tr>
+      </thead>
+      <tbody id="adminProductsTable">
+        {% for p in products %}
+          <tr data-filter-item="{{ p.category }}"
+              data-searchable
+              data-prod-name="{{ p.name }}"
+              data-prod-sku="{{ p.sku }}"
+              data-prod-category="{{ p.category }}"
+              data-prod-price="{{ p.price }}"
+              data-prod-stock="{{ p.stock }}"
+              data-prod-image="{{ url_for('static', filename='images/' + p.image) }}">
+            <td>
+              <div class="table-prod-cell">
+                <img class="table-thumb" src="{{ url_for('static', filename='images/' + p.image) }}" alt="{{ p.name }}">
+                <div>
+                  <strong>{{ p.name }}</strong>
+                  <span>SKU: {{ p.sku }}</span>
+                </div>
+              </div>
+            </td>
+            <td style="color:var(--text-secondary);">{{ p.category }}</td>
+            <td><strong>{{ p.price }}</strong></td>
+            <td><span class="pill-badge {{ p.tone }}">{{ p.stock }} unit</span></td>
+            <td style="text-align:right;white-space:nowrap;">
+              <button type="button" class="btn btn-outline btn-sm admin-edit-product-btn" style="margin-right:6px;">Edit</button>
+              <button type="button" class="btn btn-outline btn-sm" style="color:var(--danger);" onclick="this.closest('tr').remove(); showToast('Produk dihapus (demo frontend).');">Hapus</button>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Add / Edit Product Modal -->
+<div class="modal-backdrop" id="addProductModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="productModalTitle">Tambah / Edit Produk</h3>
+      <button type="button" class="icon-trash-btn" data-close-modal aria-label="Tutup"><i data-lucide="x"></i></button>
+    </div>
+    <form id="adminProductForm">
+      <div style="margin-bottom:12px;">
+        <label class="form-label" for="prodPhotoInput">Foto Produk</label>
+        <div class="upload-dropzone" id="prodUploadZone" tabindex="0" role="button" aria-label="Unggah foto produk">
+          <input type="file" id="prodPhotoInput" name="photos" accept="image/png,image/jpeg,image/webp" multiple hidden>
+          <div class="upload-dropzone-content">
+            <span class="upload-icon-wrap"><i data-lucide="image-plus"></i></span>
+            <strong>Klik atau seret foto ke sini</strong>
+            <span>PNG, JPG, atau WEBP · Maks. 5 MB per foto (bisa multi-angle)</span>
+          </div>
+        </div>
+        <div class="upload-preview-grid" id="prodPhotoPreview" hidden></div>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <label class="form-label" for="prodNameInput">Nama Produk</label>
+        <input type="text" id="prodNameInput" class="form-control" placeholder="RKSWATCH Active S2" required>
+      </div>
+      <div class="form-grid-2" style="margin-bottom:12px;">
+        <div>
+          <label class="form-label" for="prodSkuInput">SKU</label>
+          <input type="text" id="prodSkuInput" class="form-control" placeholder="RKS-ACT-S2" required>
+        </div>
+        <div>
+          <label class="form-label" for="prodCategoryInput">Kategori</label>
+          <select id="prodCategoryInput" class="form-control">
+            <option>Smartwatch Harian</option>
+            <option>Smartwatch Olahraga</option>
+            <option>Smartwatch Premium</option>
+            <option>Smartband</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid-2" style="margin-bottom:16px;">
+        <div>
+          <label class="form-label" for="prodPriceInput">Harga (Rp)</label>
+          <input type="number" id="prodPriceInput" class="form-control" placeholder="1499000" min="0" required>
+        </div>
+        <div>
+          <label class="form-label" for="prodStockInput">Stok</label>
+          <input type="number" id="prodStockInput" class="form-control" placeholder="20" min="0" required>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button type="button" class="btn btn-outline" data-close-modal>Batal</button>
+        <button type="submit" class="btn btn-dark">Simpan Produk</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
