@@ -1,8 +1,8 @@
 import os
 
 from flask_wtf import FlaskForm
-from wtforms import StringField, DecimalField, IntegerField, TextAreaField, FileField, SelectField, SubmitField
-from wtforms.validators import DataRequired, InputRequired, Length, NumberRange, Optional, ValidationError
+from wtforms import StringField, DecimalField, IntegerField, TextAreaField, FileField, SelectField, SubmitField, BooleanField
+from wtforms.validators import DataRequired, InputRequired, Length, NumberRange, Optional, ValidationError, Regexp
 
 from forms.auth_form import KLIEN_MAKS_2MB
 from models.kategori import Kategori
@@ -50,6 +50,32 @@ class FormProduk(FlaskForm):
     garansi = StringField("Garansi (opsional)", validators=[
         Optional(),
         Length(max=100, message="Keterangan garansi maksimal 100 karakter."),
+    ])
+    # --- Kolom katalog RKSWATCH (opsional) ---
+    slug = StringField("Slug URL (opsional)", validators=[
+        Optional(),
+        Length(max=120, message="Slug maksimal 120 karakter."),
+        Regexp(r"^[a-z0-9]+(?:-[a-z0-9]+)*$",
+               message="Slug hanya huruf kecil, angka, dan tanda hubung (mis. rkswatch-active-s1)."),
+    ])
+    sku = StringField("SKU (opsional)", validators=[
+        Optional(),
+        Length(max=50, message="SKU maksimal 50 karakter."),
+        Regexp(r"^[A-Za-z0-9_-]+$", message="SKU hanya huruf, angka, tanda hubung, dan garis bawah."),
+    ])
+    badge = StringField("Badge (opsional)", validators=[
+        Optional(),
+        Length(max=40, message="Badge maksimal 40 karakter."),
+    ])
+    spec_short = StringField("Ringkasan singkat (opsional)", validators=[
+        Optional(),
+        Length(max=255, message="Ringkasan singkat maksimal 255 karakter."),
+    ])
+    is_featured = BooleanField("Produk unggulan (tampil di hero beranda)")
+    is_new = BooleanField("Produk baru")
+    best_seller_rank = IntegerField("Peringkat terlaris (opsional)", validators=[
+        Optional(),
+        NumberRange(min=1, max=1000, message="Peringkat terlaris harus antara 1 dan 1000."),
     ])
     gambar = FileField("Foto Produk (JPG/PNG, maks. 2 MB)", render_kw=KLIEN_MAKS_2MB)
     submit = SubmitField("Simpan")
