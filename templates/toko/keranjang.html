@@ -52,6 +52,11 @@
                     </form>
                 </div>
                 <p class="text-xs text-muted">{{ p.merek }} &middot; {{ p.kategori }}</p>
+                {% if item.warna or item.ukuran %}
+                <p class="text-xs text-muted">
+                    {% if item.warna %}Warna: {{ item.warna.nama }}{% endif %}{% if item.warna and item.ukuran %} &middot; {% endif %}{% if item.ukuran %}Ukuran: {{ item.ukuran.nama }}{% endif %}
+                </p>
+                {% endif %}
 
                 {% if p.stok == 0 %}
                     <p class="text-xs font-semibold text-coral mt-1">Stok habis, hapus dari keranjang untuk lanjut.</p>

@@ -123,6 +123,11 @@
                     {% if item.produk %}<a href="{{ url_for('toko.produk_detail', produk_id=item.produk_id) }}">{{ foto_item(item, 'w-16 h-16') }}</a>{% else %}{{ foto_item(item, 'w-16 h-16') }}{% endif %}
                     <div class="flex-1 min-w-0">
                         <p class="font-semibold leading-snug line-clamp-2">{{ item.nama_produk }}</p>
+                        {% if item.warna or item.ukuran %}
+                        <p class="text-xs text-muted">
+                            {% if item.warna %}Warna: {{ item.warna }}{% endif %}{% if item.warna and item.ukuran %} &middot; {% endif %}{% if item.ukuran %}Ukuran: {{ item.ukuran }}{% endif %}
+                        </p>
+                        {% endif %}
                         <p class="text-sm text-muted">{{ item.jumlah }} &times; <span class="whitespace-nowrap">{{ item.harga | rupiah }}</span></p>
                         {% if pesanan.status == 'selesai' and item.produk %}
                         <a href="{{ url_for('toko.produk_detail', produk_id=item.produk_id, _anchor='form-ulasan' if item.produk_id not in sudah_diulas else 'ulasan') }}"
