@@ -1,0 +1,3309 @@
+{
+ "kategori": [
+  {
+   "slug": "smartwatch-harian",
+   "nama": "Smartwatch Harian",
+   "ikon": "watch",
+   "deskripsi": "Koleksi smartwatch harian RKSWATCH dengan pilihan desain kotak minimalis, bulat sporty, klasik, hingga pastel ringan.",
+   "deskripsi_singkat": "Ringan & serbaguna",
+   "gambar": "images/rkswatch/smartwatch-harian/deep-navy/angle-right.jpg",
+   "urutan": 1
+  },
+  {
+   "slug": "smartwatch-olahraga",
+   "nama": "Smartwatch Olahraga",
+   "ikon": "watch",
+   "deskripsi": "Koleksi smartwatch olahraga RKSWATCH dengan strap silikon berventilasi, tombol fisik tegas, dan tampilan layar aktivitas yang mudah dibaca.",
+   "deskripsi_singkat": "Sporty, breathable & tangguh",
+   "gambar": "images/rkswatch/smartwatch-olahraga/apex-x1/arctic-lime/angle-left.jpg",
+   "urutan": 2
+  },
+  {
+   "slug": "smartwatch-premium",
+   "nama": "Smartwatch Premium",
+   "ikon": "watch",
+   "deskripsi": "Koleksi premium RKSWATCH dengan pilihan rantai metalik, strap kulit berjahit, casing cushion architectural, hingga kaca kubah minimalis.",
+   "deskripsi_singkat": "Metalik, kulit & kaca lengkung",
+   "gambar": "images/rkswatch/smartwatch-premium/elite-x/saddle-brown/angle-right.jpg",
+   "urutan": 3
+  },
+  {
+   "slug": "smartband",
+   "nama": "Smartband",
+   "ikon": "watch",
+   "deskripsi": "Koleksi smartband ramping RKSWATCH dengan pilihan desain kapsul hingga persegi panjang ringan untuk menemani aktivitas harian.",
+   "deskripsi_singkat": "Ramping, ringan & minimalis",
+   "gambar": "images/rkswatch/smartband/slimfit-s1/cloud-gray/angle-right.jpg",
+   "urutan": 4
+  }
+ ],
+ "produk": [
+  {
+   "slug": "smartvyn-active-s1",
+   "sku": "RKS-ACT-S1",
+   "nama_produk": "RKSWATCH Active S1",
+   "merek": "RKSWATCH",
+   "kategori": "Smartwatch Harian",
+   "kategori_slug": "smartwatch-harian",
+   "harga": 1899000,
+   "stok": 24,
+   "badge": "Terlaris",
+   "spec_short": "Bodi kotak membulat · Crown samping · Strap silikon matte",
+   "deskripsi": "Smartwatch harian berdesain kotak membulat dengan tepi kaca melengkung dan satu crown bertekstur di sisi kanan. Dipadukan dengan strap silikon matte yang polos serta tampilan jam digital besar yang mudah dibaca untuk aktivitas sehari-hari.",
+   "spesifikasi": [
+    "Bentuk Case: Kotak membulat (Rounded Square)",
+    "Finishing Bodi: Metalik satin senada strap",
+    "Model Strap: Silikon matte polos dengan pin buckle",
+    "Kontrol Samping: 1 crown bertekstur di kanan",
+    "Gaya Watch Face: Digital angka besar & tanggal",
+    "Pilihan Warna: Silver Mist, Matte Graphite Black, Deep Navy"
+   ],
+   "garansi": null,
+   "foto": "images/rkswatch/smartwatch-harian/silver-mist/front.jpg",
+   "is_featured": true,
+   "is_new": false,
+   "best_seller_rank": 1,
+   "galeri": [
+    {
+     "src": "images/rkswatch/smartwatch-harian/silver-mist/front.jpg",
+     "label": "Depan",
+     "urutan": 1
+    },
+    {
+     "src": "images/rkswatch/smartwatch-harian/silver-mist/angle-right.jpg",
+     "label": "3/4 Kanan",
+     "urutan": 2
+    },
+    {
+     "src": "images/rkswatch/smartwatch-harian/silver-mist/angle-left.jpg",
+     "label": "3/4 Kiri",
+     "urutan": 3
+    },
+    {
+     "src": "images/rkswatch/smartwatch-harian/silver-mist/side.jpg",
+     "label": "Samping",
+     "urutan": 4
+    }
+   ],
+   "warna": [
+    {
+     "nama": "Silver Mist",
+     "kode_warna": "#C7CBCF",
+     "gambar": "images/rkswatch/smartwatch-harian/silver-mist/front.jpg",
+     "urutan": 1,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-harian/silver-mist/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/silver-mist/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/silver-mist/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/silver-mist/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      }
+     ]
+    },
+    {
+     "nama": "Matte Graphite Black",
+     "kode_warna": "#2B2D30",
+     "gambar": "images/rkswatch/smartwatch-harian/matte-graphite-black/front.jpg",
+     "urutan": 2,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-harian/matte-graphite-black/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/matte-graphite-black/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/matte-graphite-black/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/matte-graphite-black/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      }
+     ]
+    },
+    {
+     "nama": "Deep Navy",
+     "kode_warna": "#1F3047",
+     "gambar": "images/rkswatch/smartwatch-harian/deep-navy/front.jpg",
+     "urutan": 3,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-harian/deep-navy/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/deep-navy/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/deep-navy/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/deep-navy/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      }
+     ]
+    }
+   ],
+   "ukuran": [
+    "Standar"
+   ],
+   "highlight": [
+    "Desain bodi kotak membulat dengan tepi kaca melengkung",
+    "Satu crown putar bertekstur (knurled) di sisi kanan",
+    "Strap silikon matte polos dengan pengait pin buckle senada",
+    "Tampilan jam digital angka besar kontras tinggi dengan tanggal"
+   ]
+  },
+  {
+   "slug": "smartvyn-fit-pro",
+   "sku": "RKS-FIT-A1",
+   "nama_produk": "RKSWATCH Fit Pro",
+   "merek": "RKSWATCH",
+   "kategori": "Smartwatch Olahraga",
+   "kategori_slug": "smartwatch-olahraga",
+   "harga": 2499000,
+   "stok": 18,
+   "badge": "Terlaris",
+   "spec_short": "Bulat atletik · Strap dua warna berventilasi · 2 tombol",
+   "deskripsi": "Smartwatch olahraga berbentuk bulat atletik dengan dua tombol samping datar dan strap silikon dua warna berlubang ventilasi. Tampilan belakang menampilkan panel sensor melingkar rapi serta tampilan layar digital beraksen terang yang mudah dibaca saat bergerak.",
+   "spesifikasi": [
+    "Bentuk Case: Bulat atletik (Athletic Round)",
+    "Finishing Bodi: Metalik satin matte",
+    "Model Strap: Silikon dua warna berventilasi",
+    "Kontrol Samping: 2 tombol pipih samping kanan",
+    "Gaya Watch Face: Digital angka vertikal & panel ringkasan",
+    "Pilihan Warna: Arctic Lime, Glacier Blue, Midnight Green"
+   ],
+   "garansi": null,
+   "foto": "images/rkswatch/smartwatch-olahraga/apex-x1/arctic-lime/front.jpg",
+   "is_featured": true,
+   "is_new": false,
+   "best_seller_rank": 3,
+   "galeri": [
+    {
+     "src": "images/rkswatch/smartwatch-olahraga/apex-x1/arctic-lime/front.jpg",
+     "label": "Depan",
+     "urutan": 1
+    },
+    {
+     "src": "images/rkswatch/smartwatch-olahraga/apex-x1/arctic-lime/angle-left.jpg",
+     "label": "3/4 Kiri",
+     "urutan": 2
+    },
+    {
+     "src": "images/rkswatch/smartwatch-olahraga/apex-x1/arctic-lime/side.jpg",
+     "label": "Samping",
+     "urutan": 3
+    },
+    {
+     "src": "images/rkswatch/smartwatch-olahraga/apex-x1/arctic-lime/flatlay.jpg",
+     "label": "Tampak Penuh",
+     "urutan": 4
+    },
+    {
+     "src": "images/rkswatch/smartwatch-olahraga/apex-x1/arctic-lime/back.jpg",
+     "label": "Belakang",
+     "urutan": 5
+    }
+   ],
+   "warna": [
+    {
+     "nama": "Arctic Lime",
+     "kode_warna": "#C2D94D",
+     "gambar": "images/rkswatch/smartwatch-olahraga/apex-x1/arctic-lime/front.jpg",
+     "urutan": 1,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/apex-x1/arctic-lime/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/apex-x1/arctic-lime/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/apex-x1/arctic-lime/side.jpg",
+       "label": "Samping",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/apex-x1/arctic-lime/flatlay.jpg",
+       "label": "Tampak Penuh",
+       "urutan": 4
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/apex-x1/arctic-lime/back.jpg",
+       "label": "Belakang",
+       "urutan": 5
+      }
+     ]
+    },
+    {
+     "nama": "Glacier Blue",
+     "kode_warna": "#8AC4E2",
+     "gambar": "images/rkswatch/smartwatch-olahraga/apex-x1/glacier-blue/front.jpg",
+     "urutan": 2,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/apex-x1/glacier-blue/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/apex-x1/glacier-blue/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/apex-x1/glacier-blue/side.jpg",
+       "label": "Samping",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/apex-x1/glacier-blue/flatlay.jpg",
+       "label": "Tampak Penuh",
+       "urutan": 4
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/apex-x1/glacier-blue/back.jpg",
+       "label": "Belakang",
+       "urutan": 5
+      }
+     ]
+    },
+    {
+     "nama": "Midnight Green",
+     "kode_warna": "#2F3B33",
+     "gambar": "images/rkswatch/smartwatch-olahraga/apex-x1/midnight-green/front.jpg",
+     "urutan": 3,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/apex-x1/midnight-green/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/apex-x1/midnight-green/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/apex-x1/midnight-green/side.jpg",
+       "label": "Samping",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/apex-x1/midnight-green/flatlay.jpg",
+       "label": "Tampak Penuh",
+       "urutan": 4
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/apex-x1/midnight-green/back.jpg",
+       "label": "Belakang",
+       "urutan": 5
+      }
+     ]
+    }
+   ],
+   "ukuran": [
+    "Standar"
+   ],
+   "highlight": [
+    "Desain bulat atletik ringan dengan dua tombol fisik datar di kanan",
+    "Strap silikon dua warna (dual-tone) dengan lubang ventilasi udara",
+    "Tampilan belakang berpanel sensor melingkar dan pin pengisian daya",
+    "Layar jam digital angka vertikal besar dengan aksen warna sporty"
+   ]
+  },
+  {
+   "slug": "smartvyn-elite-x",
+   "sku": "RKS-ELX-P1",
+   "nama_produk": "RKSWATCH Elite X",
+   "merek": "RKSWATCH",
+   "kategori": "Smartwatch Premium",
+   "kategori_slug": "smartwatch-premium",
+   "harga": 4299000,
+   "stok": 14,
+   "badge": "Unggulan",
+   "spec_short": "Bezel tegas · Crown aksen oranye · Strap gaya kulit",
+   "deskripsi": "Smartwatch premium berdesain tegas dengan bezel datar yang menonjol, pelindung crown beraksen oranye di sisi kanan, serta tombol tambahan di sisi kiri. Dipadukan strap bergaya kulit berjahit rapi dan panel belakang berdesain melingkar untuk tampilan mewah yang tangguh.",
+   "spesifikasi": [
+    "Bentuk Case: Persegi panjang kokoh dengan bezel datar",
+    "Finishing Bodi: Metalik satin gelap / titanium-look",
+    "Model Strap: Gaya kulit berjahit dengan pin buckle",
+    "Kontrol Samping: Crown dengan aksen oranye + tombol kiri",
+    "Gaya Watch Face: Digital angka vertikal berbingkai oranye",
+    "Pilihan Warna: Saddle Brown, Olive Green, Espresso Black"
+   ],
+   "garansi": null,
+   "foto": "images/rkswatch/smartwatch-premium/elite-x/saddle-brown/front.jpg",
+   "is_featured": true,
+   "is_new": false,
+   "best_seller_rank": null,
+   "galeri": [
+    {
+     "src": "images/rkswatch/smartwatch-premium/elite-x/saddle-brown/front.jpg",
+     "label": "Depan",
+     "urutan": 1
+    },
+    {
+     "src": "images/rkswatch/smartwatch-premium/elite-x/saddle-brown/angle-right.jpg",
+     "label": "3/4 Kanan",
+     "urutan": 2
+    },
+    {
+     "src": "images/rkswatch/smartwatch-premium/elite-x/saddle-brown/angle-left.jpg",
+     "label": "3/4 Kiri",
+     "urutan": 3
+    },
+    {
+     "src": "images/rkswatch/smartwatch-premium/elite-x/saddle-brown/side.jpg",
+     "label": "Samping",
+     "urutan": 4
+    },
+    {
+     "src": "images/rkswatch/smartwatch-premium/elite-x/saddle-brown/back.jpg",
+     "label": "Belakang",
+     "urutan": 5
+    }
+   ],
+   "warna": [
+    {
+     "nama": "Saddle Brown",
+     "kode_warna": "#8F4C28",
+     "gambar": "images/rkswatch/smartwatch-premium/elite-x/saddle-brown/front.jpg",
+     "urutan": 1,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-premium/elite-x/saddle-brown/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/elite-x/saddle-brown/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/elite-x/saddle-brown/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/elite-x/saddle-brown/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/elite-x/saddle-brown/back.jpg",
+       "label": "Belakang",
+       "urutan": 5
+      }
+     ]
+    },
+    {
+     "nama": "Olive Green",
+     "kode_warna": "#4E593D",
+     "gambar": "images/rkswatch/smartwatch-premium/elite-x/olive-green/front.jpg",
+     "urutan": 2,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-premium/elite-x/olive-green/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/elite-x/olive-green/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/elite-x/olive-green/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/elite-x/olive-green/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/elite-x/olive-green/back.jpg",
+       "label": "Belakang",
+       "urutan": 5
+      }
+     ]
+    },
+    {
+     "nama": "Espresso Black",
+     "kode_warna": "#3B3530",
+     "gambar": "images/rkswatch/smartwatch-premium/elite-x/espresso-black/front.jpg",
+     "urutan": 3,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-premium/elite-x/espresso-black/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/elite-x/espresso-black/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/elite-x/espresso-black/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/elite-x/espresso-black/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/elite-x/espresso-black/back.jpg",
+       "label": "Belakang",
+       "urutan": 5
+      }
+     ]
+    }
+   ],
+   "ukuran": [
+    "Standar"
+   ],
+   "highlight": [
+    "Casing persegi panjang kokoh dengan bezel datar presisi",
+    "Pelindung crown samping dengan aksen cincin oranye khas",
+    "Strap bergaya kulit berjahit tepi dengan pin buckle metalik",
+    "Tampilan belakang berpanel sensor melingkar rapi dan tampilan jam angka besar"
+   ]
+  },
+  {
+   "slug": "smartvyn-band-lite",
+   "sku": "RKS-BND-LT",
+   "nama_produk": "RKSWATCH Band Lite",
+   "merek": "RKSWATCH",
+   "kategori": "Smartband",
+   "kategori_slug": "smartband",
+   "harga": 699000,
+   "stok": 36,
+   "badge": "Terlaris",
+   "spec_short": "Persegi panjang ramping · Tanpa tombol · Strap matte",
+   "deskripsi": "Smartband persegi panjang ramping dengan tepi kaca membulat halus dan bodi tanpa tombol samping untuk tampilan yang sangat bersih. Dipadukan strap silikon matte berpengait pin buckle serta layar jam digital angka besar yang mudah dilihat.",
+   "spesifikasi": [
+    "Bentuk Case: Persegi panjang ramping (Slim Band)",
+    "Finishing Bodi: Metalik satin senada warna strap",
+    "Model Strap: Silikon matte dengan pin buckle",
+    "Kontrol Samping: Tanpa tombol fisik samping",
+    "Gaya Watch Face: Digital angka vertikal besar",
+    "Pilihan Warna: Cloud Gray, Coral Peach, Midnight Black"
+   ],
+   "garansi": null,
+   "foto": "images/rkswatch/smartband/slimfit-s1/cloud-gray/front.jpg",
+   "is_featured": true,
+   "is_new": false,
+   "best_seller_rank": 2,
+   "galeri": [
+    {
+     "src": "images/rkswatch/smartband/slimfit-s1/cloud-gray/front.jpg",
+     "label": "Depan",
+     "urutan": 1
+    },
+    {
+     "src": "images/rkswatch/smartband/slimfit-s1/cloud-gray/angle-right.jpg",
+     "label": "3/4 Kanan",
+     "urutan": 2
+    },
+    {
+     "src": "images/rkswatch/smartband/slimfit-s1/cloud-gray/angle-left.jpg",
+     "label": "3/4 Kiri",
+     "urutan": 3
+    },
+    {
+     "src": "images/rkswatch/smartband/slimfit-s1/cloud-gray/side.jpg",
+     "label": "Samping",
+     "urutan": 4
+    },
+    {
+     "src": "images/rkswatch/smartband/slimfit-s1/cloud-gray/flatlay.jpg",
+     "label": "Tampak Penuh",
+     "urutan": 5
+    },
+    {
+     "src": "images/rkswatch/smartband/slimfit-s1/cloud-gray/back.jpg",
+     "label": "Belakang",
+     "urutan": 6
+    }
+   ],
+   "warna": [
+    {
+     "nama": "Cloud Gray",
+     "kode_warna": "#CDD2D6",
+     "gambar": "images/rkswatch/smartband/slimfit-s1/cloud-gray/front.jpg",
+     "urutan": 1,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartband/slimfit-s1/cloud-gray/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartband/slimfit-s1/cloud-gray/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartband/slimfit-s1/cloud-gray/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartband/slimfit-s1/cloud-gray/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      },
+      {
+       "src": "images/rkswatch/smartband/slimfit-s1/cloud-gray/flatlay.jpg",
+       "label": "Tampak Penuh",
+       "urutan": 5
+      },
+      {
+       "src": "images/rkswatch/smartband/slimfit-s1/cloud-gray/back.jpg",
+       "label": "Belakang",
+       "urutan": 6
+      }
+     ]
+    },
+    {
+     "nama": "Coral Peach",
+     "kode_warna": "#E9A082",
+     "gambar": "images/rkswatch/smartband/slimfit-s1/coral-peach/front.jpg",
+     "urutan": 2,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartband/slimfit-s1/coral-peach/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartband/slimfit-s1/coral-peach/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartband/slimfit-s1/coral-peach/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartband/slimfit-s1/coral-peach/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      },
+      {
+       "src": "images/rkswatch/smartband/slimfit-s1/coral-peach/flatlay.jpg",
+       "label": "Tampak Penuh",
+       "urutan": 5
+      },
+      {
+       "src": "images/rkswatch/smartband/slimfit-s1/coral-peach/back.jpg",
+       "label": "Belakang",
+       "urutan": 6
+      }
+     ]
+    },
+    {
+     "nama": "Midnight Black",
+     "kode_warna": "#242628",
+     "gambar": "images/rkswatch/smartband/slimfit-s1/midnight-black/front.jpg",
+     "urutan": 3,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartband/slimfit-s1/midnight-black/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartband/slimfit-s1/midnight-black/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartband/slimfit-s1/midnight-black/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartband/slimfit-s1/midnight-black/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      },
+      {
+       "src": "images/rkswatch/smartband/slimfit-s1/midnight-black/flatlay.jpg",
+       "label": "Tampak Penuh",
+       "urutan": 5
+      },
+      {
+       "src": "images/rkswatch/smartband/slimfit-s1/midnight-black/back.jpg",
+       "label": "Belakang",
+       "urutan": 6
+      }
+     ]
+    }
+   ],
+   "ukuran": [
+    "Standar"
+   ],
+   "highlight": [
+    "Desain ramping tanpa tombol samping yang bersih dan minimal",
+    "Strap silikon matte lembut dengan pengait pin buckle senada",
+    "Panel belakang berdesain sensor melingkar dan pin pengisian daya",
+    "Dilengkapi 6 sudut pandang termasuk tampak penuh dan bagian belakang"
+   ]
+  },
+  {
+   "slug": "rkswatch-urban-metal-m1",
+   "sku": "RKS-URB-M1",
+   "nama_produk": "RKSWATCH Urban Metal M1",
+   "merek": "RKSWATCH",
+   "kategori": "Smartwatch Premium",
+   "kategori_slug": "smartwatch-premium",
+   "harga": 3899000,
+   "stok": 9,
+   "badge": "Terbaru",
+   "spec_short": "Rantai metalik link · Crown + tombol pipih · Elegan",
+   "deskripsi": "Smartwatch premium bergaya arloji urban dengan casing kotak metalik mengilap dan rantai link senada. Dilengkapi satu crown putar plus tombol pipih di sisi kanan, serta tampilan jam digital gelap yang rapi untuk acara formal maupun keseharian.",
+   "spesifikasi": [
+    "Bentuk Case: Kotak membulat (Rounded Square)",
+    "Finishing Bodi: Metalik mengilap satin",
+    "Model Strap: Rantai link metalik dengan pengait lipat",
+    "Kontrol Samping: 1 crown putar + 1 tombol pipih",
+    "Gaya Watch Face: Digital gelap dengan indikator ring minimal",
+    "Pilihan Warna: Champagne Gold, Silver"
+   ],
+   "garansi": null,
+   "foto": "images/rkswatch/smartwatch-premium/urban-metal-m1/champagne-gold/front.jpg",
+   "is_featured": false,
+   "is_new": true,
+   "best_seller_rank": null,
+   "galeri": [
+    {
+     "src": "images/rkswatch/smartwatch-premium/urban-metal-m1/champagne-gold/front.jpg",
+     "label": "Depan",
+     "urutan": 1
+    },
+    {
+     "src": "images/rkswatch/smartwatch-premium/urban-metal-m1/champagne-gold/angle-right.jpg",
+     "label": "3/4 Kanan",
+     "urutan": 2
+    },
+    {
+     "src": "images/rkswatch/smartwatch-premium/urban-metal-m1/champagne-gold/angle-left.jpg",
+     "label": "3/4 Kiri",
+     "urutan": 3
+    },
+    {
+     "src": "images/rkswatch/smartwatch-premium/urban-metal-m1/champagne-gold/side.jpg",
+     "label": "Samping",
+     "urutan": 4
+    },
+    {
+     "src": "images/rkswatch/smartwatch-premium/urban-metal-m1/champagne-gold/flatlay.jpg",
+     "label": "Tampak Penuh",
+     "urutan": 5
+    }
+   ],
+   "warna": [
+    {
+     "nama": "Champagne Gold",
+     "kode_warna": "#C9BC9F",
+     "gambar": "images/rkswatch/smartwatch-premium/urban-metal-m1/champagne-gold/front.jpg",
+     "urutan": 1,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-premium/urban-metal-m1/champagne-gold/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/urban-metal-m1/champagne-gold/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/urban-metal-m1/champagne-gold/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/urban-metal-m1/champagne-gold/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/urban-metal-m1/champagne-gold/flatlay.jpg",
+       "label": "Tampak Penuh",
+       "urutan": 5
+      }
+     ]
+    },
+    {
+     "nama": "Silver",
+     "kode_warna": "#C6C9CC",
+     "gambar": "images/rkswatch/smartwatch-premium/urban-metal-m1/silver/front.jpg",
+     "urutan": 2,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-premium/urban-metal-m1/silver/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/urban-metal-m1/silver/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/urban-metal-m1/silver/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/urban-metal-m1/silver/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/urban-metal-m1/silver/flatlay.jpg",
+       "label": "Tampak Penuh",
+       "urutan": 5
+      }
+     ]
+    }
+   ],
+   "ukuran": [
+    "Standar"
+   ],
+   "highlight": [
+    "Rantai link metalik senada bodi untuk kesan formal elegan",
+    "Casing kotak membulat dengan finishing satin & tepi halus",
+    "Satu crown putar dan satu tombol pipih di sisi kanan",
+    "Tersedia tampilan penuh rantai (flatlay) untuk detail tautan"
+   ]
+  },
+  {
+   "slug": "rkswatch-sovereign-s1",
+   "sku": "RKS-SVR-S1",
+   "nama_produk": "RKSWATCH Sovereign S1",
+   "merek": "RKSWATCH",
+   "kategori": "Smartwatch Premium",
+   "kategori_slug": "smartwatch-premium",
+   "harga": 3699000,
+   "stok": 12,
+   "badge": "Premium",
+   "spec_short": "Casing cushion bulat · Strap menyatu · Dial analog",
+   "deskripsi": "Menonjolkan siluet arsitektural cushion-round dengan bingkai logam tebal yang modern dan strap silikon matte yang menyatu rapi ke lug. Dua tombol samping datar beraksen oranye tipis berpadu dengan tampilan jam analog minimalis berjarum detik merah.",
+   "spesifikasi": [
+    "Bentuk Case: Cushion-round arsitektural",
+    "Finishing Bodi: Metalik satin senada warna strap",
+    "Model Strap: Silikon matte terintegrasi dengan pin buckle",
+    "Kontrol Samping: 2 tombol samping datar (aksen oranye tipis)",
+    "Gaya Watch Face: Analog gelap minimalis dengan jarum detik merah",
+    "Pilihan Warna: Graphite Black, Midnight Navy, Silver Mist"
+   ],
+   "garansi": null,
+   "foto": "images/rkswatch/smartwatch-premium/sovereign-s1/graphite-black/front.jpg",
+   "is_featured": false,
+   "is_new": false,
+   "best_seller_rank": null,
+   "galeri": [
+    {
+     "src": "images/rkswatch/smartwatch-premium/sovereign-s1/graphite-black/front.jpg",
+     "label": "Depan",
+     "urutan": 1
+    },
+    {
+     "src": "images/rkswatch/smartwatch-premium/sovereign-s1/graphite-black/angle-right.jpg",
+     "label": "3/4 Kanan",
+     "urutan": 2
+    },
+    {
+     "src": "images/rkswatch/smartwatch-premium/sovereign-s1/graphite-black/angle-left.jpg",
+     "label": "3/4 Kiri",
+     "urutan": 3
+    },
+    {
+     "src": "images/rkswatch/smartwatch-premium/sovereign-s1/graphite-black/side.jpg",
+     "label": "Samping",
+     "urutan": 4
+    },
+    {
+     "src": "images/rkswatch/smartwatch-premium/sovereign-s1/graphite-black/back.jpg",
+     "label": "Belakang",
+     "urutan": 5
+    }
+   ],
+   "warna": [
+    {
+     "nama": "Graphite Black",
+     "kode_warna": "#2D3136",
+     "gambar": "images/rkswatch/smartwatch-premium/sovereign-s1/graphite-black/front.jpg",
+     "urutan": 1,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-premium/sovereign-s1/graphite-black/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/sovereign-s1/graphite-black/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/sovereign-s1/graphite-black/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/sovereign-s1/graphite-black/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/sovereign-s1/graphite-black/back.jpg",
+       "label": "Belakang",
+       "urutan": 5
+      }
+     ]
+    },
+    {
+     "nama": "Midnight Navy",
+     "kode_warna": "#26364D",
+     "gambar": "images/rkswatch/smartwatch-premium/sovereign-s1/midnight-navy/front.jpg",
+     "urutan": 2,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-premium/sovereign-s1/midnight-navy/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/sovereign-s1/midnight-navy/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/sovereign-s1/midnight-navy/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/sovereign-s1/midnight-navy/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/sovereign-s1/midnight-navy/back.jpg",
+       "label": "Belakang",
+       "urutan": 5
+      }
+     ]
+    },
+    {
+     "nama": "Silver Mist",
+     "kode_warna": "#C8CDD1",
+     "gambar": "images/rkswatch/smartwatch-premium/sovereign-s1/silver-mist/front.jpg",
+     "urutan": 3,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-premium/sovereign-s1/silver-mist/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/sovereign-s1/silver-mist/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/sovereign-s1/silver-mist/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/sovereign-s1/silver-mist/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/sovereign-s1/silver-mist/back.jpg",
+       "label": "Belakang",
+       "urutan": 5
+      }
+     ]
+    }
+   ],
+   "ukuran": [
+    "Standar"
+   ],
+   "highlight": [
+    "Desain casing cushion-round tegas dengan bezel membulat",
+    "Strap silikon matte berdesain menyatu (integrated look)",
+    "Dua tombol datar samping dengan aksen oranye tipis",
+    "Tampilan jam analog gelap minimalis dengan tanggal di posisi bawah"
+   ]
+  },
+  {
+   "slug": "rkswatch-atelier-q1",
+   "sku": "RKS-ATL-Q1",
+   "nama_produk": "RKSWATCH Atelier Q1",
+   "merek": "RKSWATCH",
+   "kategori": "Smartwatch Premium",
+   "kategori_slug": "smartwatch-premium",
+   "harga": 3499000,
+   "stok": 15,
+   "badge": null,
+   "spec_short": "Kotak mengilap · Dial sunburst · Strap beralur tengah",
+   "deskripsi": "Smartwatch premium berbentuk kotak ramping dengan casing metalik mengilap dan dial analog berefek sunburst radial yang elegan. Strap silikon matte dilengkapi garis alur di bagian tengah untuk sentuhan modern yang bersih.",
+   "spesifikasi": [
+    "Bentuk Case: Kotak ramping (Slim Square)",
+    "Finishing Bodi: Metalik mengilap gelap / silver",
+    "Model Strap: Silikon matte dengan alur garis tengah",
+    "Kontrol Samping: 1 crown putar + 1 tombol memanjang",
+    "Gaya Watch Face: Analog radial sunburst gelap",
+    "Pilihan Warna: Graphite Steel, Obsidian Black, Titanium Silver"
+   ],
+   "garansi": null,
+   "foto": "images/rkswatch/smartwatch-premium/atelier-q1/graphite-steel/front.jpg",
+   "is_featured": false,
+   "is_new": false,
+   "best_seller_rank": null,
+   "galeri": [
+    {
+     "src": "images/rkswatch/smartwatch-premium/atelier-q1/graphite-steel/front.jpg",
+     "label": "Depan",
+     "urutan": 1
+    },
+    {
+     "src": "images/rkswatch/smartwatch-premium/atelier-q1/graphite-steel/angle-right.jpg",
+     "label": "3/4 Kanan",
+     "urutan": 2
+    },
+    {
+     "src": "images/rkswatch/smartwatch-premium/atelier-q1/graphite-steel/side.jpg",
+     "label": "Samping",
+     "urutan": 3
+    },
+    {
+     "src": "images/rkswatch/smartwatch-premium/atelier-q1/graphite-steel/flatlay.jpg",
+     "label": "Tampak Penuh",
+     "urutan": 4
+    }
+   ],
+   "warna": [
+    {
+     "nama": "Graphite Steel",
+     "kode_warna": "#474D52",
+     "gambar": "images/rkswatch/smartwatch-premium/atelier-q1/graphite-steel/front.jpg",
+     "urutan": 1,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-premium/atelier-q1/graphite-steel/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/atelier-q1/graphite-steel/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/atelier-q1/graphite-steel/side.jpg",
+       "label": "Samping",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/atelier-q1/graphite-steel/flatlay.jpg",
+       "label": "Tampak Penuh",
+       "urutan": 4
+      }
+     ]
+    },
+    {
+     "nama": "Obsidian Black",
+     "kode_warna": "#232527",
+     "gambar": "images/rkswatch/smartwatch-premium/atelier-q1/obsidian-black/front.jpg",
+     "urutan": 2,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-premium/atelier-q1/obsidian-black/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/atelier-q1/obsidian-black/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/atelier-q1/obsidian-black/side.jpg",
+       "label": "Samping",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/atelier-q1/obsidian-black/flatlay.jpg",
+       "label": "Tampak Penuh",
+       "urutan": 4
+      }
+     ]
+    },
+    {
+     "nama": "Titanium Silver",
+     "kode_warna": "#D5D7D9",
+     "gambar": "images/rkswatch/smartwatch-premium/atelier-q1/titanium-silver/front.jpg",
+     "urutan": 3,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-premium/atelier-q1/titanium-silver/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/atelier-q1/titanium-silver/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/atelier-q1/titanium-silver/side.jpg",
+       "label": "Samping",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/atelier-q1/titanium-silver/flatlay.jpg",
+       "label": "Tampak Penuh",
+       "urutan": 4
+      }
+     ]
+    }
+   ],
+   "ukuran": [
+    "Standar"
+   ],
+   "highlight": [
+    "Casing kotak ramping dengan tepi kaca melengkung halus",
+    "Dial analog bernuansa sunburst radial gelap yang elegan",
+    "Strap silikon matte berdetail garis alur tengah",
+    "Satu crown putar dan tombol samping memanjang di sisi kanan"
+   ]
+  },
+  {
+   "slug": "rkswatch-lumina-d1",
+   "sku": "RKS-LUM-D1",
+   "nama_produk": "RKSWATCH Lumina D1",
+   "merek": "RKSWATCH",
+   "kategori": "Smartwatch Premium",
+   "kategori_slug": "smartwatch-premium",
+   "harga": 3199000,
+   "stok": 19,
+   "badge": null,
+   "spec_short": "Kaca kubah bulat · Bezel minimal · Strap lembut",
+   "deskripsi": "Hadir dengan estetika minimalis melalui layar bulat berkaca kubah (dome glass) yang menyatu mulus ke bodi metalik halus. Crown kecil di sisi kanan berpadu dengan strap silikon lembut yang ringan dan tampilan jam analog bersih.",
+   "spesifikasi": [
+    "Bentuk Case: Bulat kaca kubah (Dome Round)",
+    "Finishing Bodi: Metalik halus mengilap",
+    "Model Strap: Silikon matte lembut model seamless",
+    "Kontrol Samping: 1 crown samping kompak",
+    "Gaya Watch Face: Analog gelap ultra-minimal",
+    "Pilihan Warna: Cloud Silver, Mist Lavender, Obsidian Black"
+   ],
+   "garansi": null,
+   "foto": "images/rkswatch/smartwatch-premium/lumina-d1/cloud-silver/front.jpg",
+   "is_featured": false,
+   "is_new": false,
+   "best_seller_rank": null,
+   "galeri": [
+    {
+     "src": "images/rkswatch/smartwatch-premium/lumina-d1/cloud-silver/front.jpg",
+     "label": "Depan",
+     "urutan": 1
+    },
+    {
+     "src": "images/rkswatch/smartwatch-premium/lumina-d1/cloud-silver/angle-right.jpg",
+     "label": "3/4 Kanan",
+     "urutan": 2
+    },
+    {
+     "src": "images/rkswatch/smartwatch-premium/lumina-d1/cloud-silver/angle-left.jpg",
+     "label": "3/4 Kiri",
+     "urutan": 3
+    },
+    {
+     "src": "images/rkswatch/smartwatch-premium/lumina-d1/cloud-silver/side.jpg",
+     "label": "Samping",
+     "urutan": 4
+    },
+    {
+     "src": "images/rkswatch/smartwatch-premium/lumina-d1/cloud-silver/flatlay.jpg",
+     "label": "Tampak Penuh",
+     "urutan": 5
+    }
+   ],
+   "warna": [
+    {
+     "nama": "Cloud Silver",
+     "kode_warna": "#C9CDD0",
+     "gambar": "images/rkswatch/smartwatch-premium/lumina-d1/cloud-silver/front.jpg",
+     "urutan": 1,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-premium/lumina-d1/cloud-silver/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/lumina-d1/cloud-silver/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/lumina-d1/cloud-silver/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/lumina-d1/cloud-silver/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/lumina-d1/cloud-silver/flatlay.jpg",
+       "label": "Tampak Penuh",
+       "urutan": 5
+      }
+     ]
+    },
+    {
+     "nama": "Mist Lavender",
+     "kode_warna": "#B8AFCE",
+     "gambar": "images/rkswatch/smartwatch-premium/lumina-d1/mist-lavender/front.jpg",
+     "urutan": 2,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-premium/lumina-d1/mist-lavender/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/lumina-d1/mist-lavender/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/lumina-d1/mist-lavender/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/lumina-d1/mist-lavender/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/lumina-d1/mist-lavender/flatlay.jpg",
+       "label": "Tampak Penuh",
+       "urutan": 5
+      }
+     ]
+    },
+    {
+     "nama": "Obsidian Black",
+     "kode_warna": "#242527",
+     "gambar": "images/rkswatch/smartwatch-premium/lumina-d1/obsidian-black/front.jpg",
+     "urutan": 3,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-premium/lumina-d1/obsidian-black/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/lumina-d1/obsidian-black/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/lumina-d1/obsidian-black/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/lumina-d1/obsidian-black/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      },
+      {
+       "src": "images/rkswatch/smartwatch-premium/lumina-d1/obsidian-black/flatlay.jpg",
+       "label": "Tampak Penuh",
+       "urutan": 5
+      }
+     ]
+    }
+   ],
+   "ukuran": [
+    "Standar"
+   ],
+   "highlight": [
+    "Desain bulat minimalis dengan profil kaca kubah melengkung",
+    "Bodi metalik halus dengan satu crown kompak di sisi kanan",
+    "Strap silikon matte lembut dengan pengait rapi",
+    "Tampilan jam analog ultra-minimal dengan indikator hari"
+   ]
+  },
+  {
+   "slug": "smartvyn-fit-pro-trail",
+   "sku": "RKS-TAC-T1",
+   "nama_produk": "RKSWATCH Tactical Trail",
+   "merek": "RKSWATCH",
+   "kategori": "Smartwatch Olahraga",
+   "kategori_slug": "smartwatch-olahraga",
+   "harga": 2899000,
+   "stok": 15,
+   "badge": "Terbaru",
+   "spec_short": "Bezel taktikal · Crown + tombol · Strap dual-keeper",
+   "deskripsi": "Jam olahraga bernuansa taktikal outdoor dengan bezel bulat tegas bergaris penanda menit, crown samping plus tombol datar, serta strap silikon kokoh berpengait dua ring (dual keeper). Tampilan jam gelap bergaya kronograf dengan jarum aksen merah.",
+   "spesifikasi": [
+    "Bentuk Case: Bulat taktikal berbezel tegas",
+    "Finishing Bodi: Metalik matte gelap / titanium-look",
+    "Model Strap: Silikon taktikal matte dengan dual keeper",
+    "Kontrol Samping: 1 crown putar + 1 tombol datar",
+    "Gaya Watch Face: Kronograf multi-dial gelap aksen merah",
+    "Pilihan Warna: Matte Graphite Black, Olive Tactical, Titanium Silver · Stone Gray"
+   ],
+   "garansi": null,
+   "foto": "images/rkswatch/smartwatch-olahraga/tactical/matte-graphite-black/front.jpg",
+   "is_featured": false,
+   "is_new": true,
+   "best_seller_rank": null,
+   "galeri": [
+    {
+     "src": "images/rkswatch/smartwatch-olahraga/tactical/matte-graphite-black/front.jpg",
+     "label": "Depan",
+     "urutan": 1
+    },
+    {
+     "src": "images/rkswatch/smartwatch-olahraga/tactical/matte-graphite-black/angle-right.jpg",
+     "label": "3/4 Kanan",
+     "urutan": 2
+    },
+    {
+     "src": "images/rkswatch/smartwatch-olahraga/tactical/matte-graphite-black/angle-left.jpg",
+     "label": "3/4 Kiri",
+     "urutan": 3
+    },
+    {
+     "src": "images/rkswatch/smartwatch-olahraga/tactical/matte-graphite-black/side.jpg",
+     "label": "Samping",
+     "urutan": 4
+    },
+    {
+     "src": "images/rkswatch/smartwatch-olahraga/tactical/matte-graphite-black/flatlay.jpg",
+     "label": "Tampak Penuh",
+     "urutan": 5
+    }
+   ],
+   "warna": [
+    {
+     "nama": "Matte Graphite Black",
+     "kode_warna": "#282B2E",
+     "gambar": "images/rkswatch/smartwatch-olahraga/tactical/matte-graphite-black/front.jpg",
+     "urutan": 1,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/tactical/matte-graphite-black/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/tactical/matte-graphite-black/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/tactical/matte-graphite-black/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/tactical/matte-graphite-black/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/tactical/matte-graphite-black/flatlay.jpg",
+       "label": "Tampak Penuh",
+       "urutan": 5
+      }
+     ]
+    },
+    {
+     "nama": "Olive Tactical",
+     "kode_warna": "#4E5840",
+     "gambar": "images/rkswatch/smartwatch-olahraga/tactical/olive-tactical/front.jpg",
+     "urutan": 2,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/tactical/olive-tactical/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/tactical/olive-tactical/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/tactical/olive-tactical/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/tactical/olive-tactical/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/tactical/olive-tactical/flatlay.jpg",
+       "label": "Tampak Penuh",
+       "urutan": 5
+      }
+     ]
+    },
+    {
+     "nama": "Titanium Silver · Stone Gray",
+     "kode_warna": "#8F9AA3",
+     "gambar": "images/rkswatch/smartwatch-olahraga/tactical/stone-gray/front.jpg",
+     "urutan": 3,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/tactical/stone-gray/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/tactical/stone-gray/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/tactical/stone-gray/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/tactical/stone-gray/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/tactical/stone-gray/flatlay.jpg",
+       "label": "Tampak Penuh",
+       "urutan": 5
+      }
+     ]
+    }
+   ],
+   "ukuran": [
+    "Standar"
+   ],
+   "highlight": [
+    "Bezel bulat tebal bergaris penanda menit bernuansa taktikal",
+    "Kombinasi crown putar dan tombol datar di sisi kanan",
+    "Strap silikon solid dengan dua pengunci ring (dual keeper)",
+    "Tampilan jam multi-dial gelap bergaya kronograf beraksen merah"
+   ]
+  },
+  {
+   "slug": "rkswatch-stride-x1",
+   "sku": "RKS-STR-X1",
+   "nama_produk": "RKSWATCH Stride X1",
+   "merek": "RKSWATCH",
+   "kategori": "Smartwatch Olahraga",
+   "kategori_slug": "smartwatch-olahraga",
+   "harga": 2699000,
+   "stok": 20,
+   "badge": "Populer",
+   "spec_short": "Kotak sporty · Strap berlubang · Aksen oranye",
+   "deskripsi": "Smartwatch olahraga berbentuk kotak dengan bingkai metalik brushed, dua tombol datar di kanan (tombol atas beraksen oranye), dan strap silikon penuh lubang ventilasi (perforated). Bagian belakang menampilkan panel sensor melingkar rapi serta tampilan layar metrik digital beraksen oranye.",
+   "spesifikasi": [
+    "Bentuk Case: Kotak membulat sporty",
+    "Finishing Bodi: Metalik brushed satin",
+    "Model Strap: Silikon perforated berventilasi penuh",
+    "Kontrol Samping: 2 tombol pipih samping (aksen oranye)",
+    "Gaya Watch Face: Digital metrik kontras tinggi aksen oranye",
+    "Pilihan Warna: Performance Orange, Midnight Black, Ice Gray"
+   ],
+   "garansi": null,
+   "foto": "images/rkswatch/smartwatch-olahraga/stride-x1/performance-orange/front.jpg",
+   "is_featured": false,
+   "is_new": false,
+   "best_seller_rank": null,
+   "galeri": [
+    {
+     "src": "images/rkswatch/smartwatch-olahraga/stride-x1/performance-orange/front.jpg",
+     "label": "Depan",
+     "urutan": 1
+    },
+    {
+     "src": "images/rkswatch/smartwatch-olahraga/stride-x1/performance-orange/angle-right.jpg",
+     "label": "3/4 Kanan",
+     "urutan": 2
+    },
+    {
+     "src": "images/rkswatch/smartwatch-olahraga/stride-x1/performance-orange/angle-left.jpg",
+     "label": "3/4 Kiri",
+     "urutan": 3
+    },
+    {
+     "src": "images/rkswatch/smartwatch-olahraga/stride-x1/performance-orange/side.jpg",
+     "label": "Samping",
+     "urutan": 4
+    },
+    {
+     "src": "images/rkswatch/smartwatch-olahraga/stride-x1/performance-orange/flatlay.jpg",
+     "label": "Tampak Penuh",
+     "urutan": 5
+    },
+    {
+     "src": "images/rkswatch/smartwatch-olahraga/stride-x1/performance-orange/back.jpg",
+     "label": "Belakang",
+     "urutan": 6
+    }
+   ],
+   "warna": [
+    {
+     "nama": "Performance Orange",
+     "kode_warna": "#D16A39",
+     "gambar": "images/rkswatch/smartwatch-olahraga/stride-x1/performance-orange/front.jpg",
+     "urutan": 1,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/stride-x1/performance-orange/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/stride-x1/performance-orange/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/stride-x1/performance-orange/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/stride-x1/performance-orange/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/stride-x1/performance-orange/flatlay.jpg",
+       "label": "Tampak Penuh",
+       "urutan": 5
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/stride-x1/performance-orange/back.jpg",
+       "label": "Belakang",
+       "urutan": 6
+      }
+     ]
+    },
+    {
+     "nama": "Midnight Black",
+     "kode_warna": "#26282B",
+     "gambar": "images/rkswatch/smartwatch-olahraga/stride-x1/midnight-black/front.jpg",
+     "urutan": 2,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/stride-x1/midnight-black/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/stride-x1/midnight-black/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/stride-x1/midnight-black/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/stride-x1/midnight-black/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/stride-x1/midnight-black/flatlay.jpg",
+       "label": "Tampak Penuh",
+       "urutan": 5
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/stride-x1/midnight-black/back.jpg",
+       "label": "Belakang",
+       "urutan": 6
+      }
+     ]
+    },
+    {
+     "nama": "Ice Gray",
+     "kode_warna": "#BFC6CC",
+     "gambar": "images/rkswatch/smartwatch-olahraga/stride-x1/ice-gray/front.jpg",
+     "urutan": 3,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/stride-x1/ice-gray/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/stride-x1/ice-gray/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/stride-x1/ice-gray/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/stride-x1/ice-gray/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/stride-x1/ice-gray/flatlay.jpg",
+       "label": "Tampak Penuh",
+       "urutan": 5
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/stride-x1/ice-gray/back.jpg",
+       "label": "Belakang",
+       "urutan": 6
+      }
+     ]
+    }
+   ],
+   "ukuran": [
+    "Standar"
+   ],
+   "highlight": [
+    "Desain kotak sporty dengan bingkai metalik satin",
+    "Strap silikon berlubang ventilasi penuh (perforated sport band)",
+    "Dua tombol pipih samping dengan aksen oranye pada tombol atas",
+    "Dilengkapi 6 sudut pandang termasuk tampak penuh dan bagian belakang"
+   ]
+  },
+  {
+   "slug": "rkswatch-pulse-s1",
+   "sku": "RKS-PLS-S1",
+   "nama_produk": "RKSWATCH Pulse S1",
+   "merek": "RKSWATCH",
+   "kategori": "Smartwatch Olahraga",
+   "kategori_slug": "smartwatch-olahraga",
+   "harga": 2199000,
+   "stok": 22,
+   "badge": null,
+   "spec_short": "Bulat aktif · Menu latihan · Strap dual-keeper",
+   "deskripsi": "Smartwatch olahraga bergaya bersih dengan casing bulat halus, satu crown plus tombol pipih kanan, serta strap silikon matte dengan dua ring pengait. Galeri menampilkan contoh layar menu aktivitas (Running, Treadmill, Walking, Cycling, Hiking, dan Workout).",
+   "spesifikasi": [
+    "Bentuk Case: Bulat aktif minimalis",
+    "Finishing Bodi: Metalik matte / titanium-look",
+    "Model Strap: Silikon matte dengan dual keeper",
+    "Kontrol Samping: 1 crown + 1 tombol datar",
+    "Tampilan Layar: Analog ring warna-warni & menu aktivitas",
+    "Pilihan Warna: Midnight Black, Ocean Blue, Titanium Silver"
+   ],
+   "garansi": null,
+   "foto": "images/rkswatch/smartwatch-olahraga/pulse-s1/midnight-black/front.jpg",
+   "is_featured": false,
+   "is_new": false,
+   "best_seller_rank": null,
+   "galeri": [
+    {
+     "src": "images/rkswatch/smartwatch-olahraga/pulse-s1/midnight-black/front.jpg",
+     "label": "Depan",
+     "urutan": 1
+    },
+    {
+     "src": "images/rkswatch/smartwatch-olahraga/pulse-s1/midnight-black/angle-right.jpg",
+     "label": "3/4 Kanan",
+     "urutan": 2
+    },
+    {
+     "src": "images/rkswatch/smartwatch-olahraga/pulse-s1/midnight-black/angle-left.jpg",
+     "label": "3/4 Kiri",
+     "urutan": 3
+    },
+    {
+     "src": "images/rkswatch/smartwatch-olahraga/pulse-s1/midnight-black/side.jpg",
+     "label": "Samping",
+     "urutan": 4
+    },
+    {
+     "src": "images/rkswatch/smartwatch-olahraga/pulse-s1/midnight-black/menu.jpg",
+     "label": "Menu Aktivitas",
+     "urutan": 5
+    }
+   ],
+   "warna": [
+    {
+     "nama": "Midnight Black",
+     "kode_warna": "#242629",
+     "gambar": "images/rkswatch/smartwatch-olahraga/pulse-s1/midnight-black/front.jpg",
+     "urutan": 1,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/pulse-s1/midnight-black/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/pulse-s1/midnight-black/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/pulse-s1/midnight-black/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/pulse-s1/midnight-black/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/pulse-s1/midnight-black/menu.jpg",
+       "label": "Menu Aktivitas",
+       "urutan": 5
+      }
+     ]
+    },
+    {
+     "nama": "Ocean Blue",
+     "kode_warna": "#28456A",
+     "gambar": "images/rkswatch/smartwatch-olahraga/pulse-s1/ocean-blue/front.jpg",
+     "urutan": 2,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/pulse-s1/ocean-blue/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/pulse-s1/ocean-blue/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/pulse-s1/ocean-blue/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/pulse-s1/ocean-blue/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/pulse-s1/ocean-blue/menu.jpg",
+       "label": "Menu Aktivitas",
+       "urutan": 5
+      }
+     ]
+    },
+    {
+     "nama": "Titanium Silver",
+     "kode_warna": "#CBCFD3",
+     "gambar": "images/rkswatch/smartwatch-olahraga/pulse-s1/titanium-silver/front.jpg",
+     "urutan": 3,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/pulse-s1/titanium-silver/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/pulse-s1/titanium-silver/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/pulse-s1/titanium-silver/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/pulse-s1/titanium-silver/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/pulse-s1/titanium-silver/menu.jpg",
+       "label": "Menu Aktivitas",
+       "urutan": 5
+      }
+     ]
+    }
+   ],
+   "ukuran": [
+    "Standar"
+   ],
+   "highlight": [
+    "Casing bulat sleek dengan profil tepi bersih untuk latihan & harian",
+    "Crown samping kompak dan satu tombol pipih di sisi kanan",
+    "Strap silikon matte nyaman dengan pengunci dua ring (dual keeper)",
+    "Menampilkan pratinjau layar menu aktivitas olahraga pada galeri"
+   ]
+  },
+  {
+   "slug": "rkswatch-vertex-s1",
+   "sku": "RKS-VTX-S1",
+   "nama_produk": "RKSWATCH Vertex S1",
+   "merek": "RKSWATCH",
+   "kategori": "Smartwatch Olahraga",
+   "kategori_slug": "smartwatch-olahraga",
+   "harga": 1999000,
+   "stok": 26,
+   "badge": null,
+   "spec_short": "Bulat ramping · Aksen lime · 6 sudut pandang",
+   "deskripsi": "Pilihan jam olahraga ramping dengan casing bulat melengkung halus, satu tombol datar memanjang di sisi kanan, dan strap silikon matte yang ringan. Dilengkapi tampilan jam digital kontras tinggi beraksen neon-lime serta panel sensor belakang melingkar.",
+   "spesifikasi": [
+    "Bentuk Case: Bulat ramping (Slim Active)",
+    "Finishing Bodi: Metalik satin halus",
+    "Model Strap: Silikon matte polos dengan pin buckle",
+    "Kontrol Samping: 1 tombol pipih memanjang",
+    "Gaya Watch Face: Digital besar beraksen neon-lime",
+    "Pilihan Warna: Forest Green, Graphite Black, Titanium Silver"
+   ],
+   "garansi": null,
+   "foto": "images/rkswatch/smartwatch-olahraga/vertex-s1/forest-green/front.jpg",
+   "is_featured": false,
+   "is_new": false,
+   "best_seller_rank": null,
+   "galeri": [
+    {
+     "src": "images/rkswatch/smartwatch-olahraga/vertex-s1/forest-green/front.jpg",
+     "label": "Depan",
+     "urutan": 1
+    },
+    {
+     "src": "images/rkswatch/smartwatch-olahraga/vertex-s1/forest-green/angle-right.jpg",
+     "label": "3/4 Kanan",
+     "urutan": 2
+    },
+    {
+     "src": "images/rkswatch/smartwatch-olahraga/vertex-s1/forest-green/angle-left.jpg",
+     "label": "3/4 Kiri",
+     "urutan": 3
+    },
+    {
+     "src": "images/rkswatch/smartwatch-olahraga/vertex-s1/forest-green/side.jpg",
+     "label": "Samping",
+     "urutan": 4
+    },
+    {
+     "src": "images/rkswatch/smartwatch-olahraga/vertex-s1/forest-green/flatlay.jpg",
+     "label": "Tampak Penuh",
+     "urutan": 5
+    },
+    {
+     "src": "images/rkswatch/smartwatch-olahraga/vertex-s1/forest-green/back.jpg",
+     "label": "Belakang",
+     "urutan": 6
+    }
+   ],
+   "warna": [
+    {
+     "nama": "Forest Green",
+     "kode_warna": "#2C4B3B",
+     "gambar": "images/rkswatch/smartwatch-olahraga/vertex-s1/forest-green/front.jpg",
+     "urutan": 1,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/vertex-s1/forest-green/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/vertex-s1/forest-green/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/vertex-s1/forest-green/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/vertex-s1/forest-green/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/vertex-s1/forest-green/flatlay.jpg",
+       "label": "Tampak Penuh",
+       "urutan": 5
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/vertex-s1/forest-green/back.jpg",
+       "label": "Belakang",
+       "urutan": 6
+      }
+     ]
+    },
+    {
+     "nama": "Graphite Black",
+     "kode_warna": "#2A2C2E",
+     "gambar": "images/rkswatch/smartwatch-olahraga/vertex-s1/graphite-black/front.jpg",
+     "urutan": 2,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/vertex-s1/graphite-black/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/vertex-s1/graphite-black/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/vertex-s1/graphite-black/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/vertex-s1/graphite-black/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/vertex-s1/graphite-black/flatlay.jpg",
+       "label": "Tampak Penuh",
+       "urutan": 5
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/vertex-s1/graphite-black/back.jpg",
+       "label": "Belakang",
+       "urutan": 6
+      }
+     ]
+    },
+    {
+     "nama": "Titanium Silver",
+     "kode_warna": "#5C6268",
+     "gambar": "images/rkswatch/smartwatch-olahraga/vertex-s1/titanium-silver/front.jpg",
+     "urutan": 3,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/vertex-s1/titanium-silver/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/vertex-s1/titanium-silver/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/vertex-s1/titanium-silver/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/vertex-s1/titanium-silver/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/vertex-s1/titanium-silver/flatlay.jpg",
+       "label": "Tampak Penuh",
+       "urutan": 5
+      },
+      {
+       "src": "images/rkswatch/smartwatch-olahraga/vertex-s1/titanium-silver/back.jpg",
+       "label": "Belakang",
+       "urutan": 6
+      }
+     ]
+    }
+   ],
+   "ukuran": [
+    "Standar"
+   ],
+   "highlight": [
+    "Profil bulat ramping yang ringan untuk penggunaan aktif sehari-hari",
+    "Satu tombol samping memanjang yang menyatu rata dengan bodi",
+    "Strap silikon matte polos dengan pengait pin buckle",
+    "Dilengkapi 6 sudut pandang termasuk tampak penuh dan bagian belakang"
+   ]
+  },
+  {
+   "slug": "rkswatch-core-s1",
+   "sku": "RKS-COR-S1",
+   "nama_produk": "RKSWATCH Core S1",
+   "merek": "RKSWATCH",
+   "kategori": "Smartwatch Harian",
+   "kategori_slug": "smartwatch-harian",
+   "harga": 1299000,
+   "stok": 30,
+   "badge": null,
+   "spec_short": "Kotak minimalis ramping · Tombol samping · Strap silikon polos",
+   "deskripsi": "Model harian minimalis dengan bodi kotak ramping bersudut halus dan satu tombol bulat di sisi kanan. Dilengkapi strap silikon polos yang lentur serta tampilan jam digital sederhana dengan aksen indikator busur di bagian atas layar.",
+   "spesifikasi": [
+    "Bentuk Case: Kotak ramping (Slim Square)",
+    "Finishing Bodi: Metalik gelap / silver matte",
+    "Model Strap: Silikon polos dengan pin buckle",
+    "Kontrol Samping: 1 tombol bulat di kanan",
+    "Gaya Watch Face: Digital minimalis & aksen indikator busur",
+    "Pilihan Warna: Obsidian Black, Terracotta Orange, Silver Gray"
+   ],
+   "garansi": null,
+   "foto": "images/rkswatch/smartwatch-harian/core-s1/obsidian-black/front.jpg",
+   "is_featured": false,
+   "is_new": false,
+   "best_seller_rank": null,
+   "galeri": [
+    {
+     "src": "images/rkswatch/smartwatch-harian/core-s1/obsidian-black/front.jpg",
+     "label": "Depan",
+     "urutan": 1
+    },
+    {
+     "src": "images/rkswatch/smartwatch-harian/core-s1/obsidian-black/angle-right.jpg",
+     "label": "3/4 Kanan",
+     "urutan": 2
+    },
+    {
+     "src": "images/rkswatch/smartwatch-harian/core-s1/obsidian-black/angle-left.jpg",
+     "label": "3/4 Kiri",
+     "urutan": 3
+    },
+    {
+     "src": "images/rkswatch/smartwatch-harian/core-s1/obsidian-black/side.jpg",
+     "label": "Samping",
+     "urutan": 4
+    }
+   ],
+   "warna": [
+    {
+     "nama": "Obsidian Black",
+     "kode_warna": "#262729",
+     "gambar": "images/rkswatch/smartwatch-harian/core-s1/obsidian-black/front.jpg",
+     "urutan": 1,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-harian/core-s1/obsidian-black/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/core-s1/obsidian-black/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/core-s1/obsidian-black/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/core-s1/obsidian-black/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      }
+     ]
+    },
+    {
+     "nama": "Terracotta Orange",
+     "kode_warna": "#C96D4B",
+     "gambar": "images/rkswatch/smartwatch-harian/core-s1/terracotta-orange/front.jpg",
+     "urutan": 2,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-harian/core-s1/terracotta-orange/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/core-s1/terracotta-orange/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/core-s1/terracotta-orange/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/core-s1/terracotta-orange/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      }
+     ]
+    },
+    {
+     "nama": "Silver Gray",
+     "kode_warna": "#B9BCC0",
+     "gambar": "images/rkswatch/smartwatch-harian/core-s1/silver-gray/front.jpg",
+     "urutan": 3,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-harian/core-s1/silver-gray/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/core-s1/silver-gray/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/core-s1/silver-gray/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/core-s1/silver-gray/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      }
+     ]
+    }
+   ],
+   "ukuran": [
+    "Standar"
+   ],
+   "highlight": [
+    "Profil kotak ramping dan bersih untuk gaya harian kasual",
+    "Satu tombol crown bulat di sisi kanan casing",
+    "Strap silikon polos dengan pengait pin buckle",
+    "Tampilan jam digital ringkas dengan tanggal dan aksen busur"
+   ]
+  },
+  {
+   "slug": "rkswatch-round-r1",
+   "sku": "RKS-RND-R1",
+   "nama_produk": "RKSWATCH Round R1",
+   "merek": "RKSWATCH",
+   "kategori": "Smartwatch Harian",
+   "kategori_slug": "smartwatch-harian",
+   "harga": 1699000,
+   "stok": 21,
+   "badge": "Terbaru",
+   "spec_short": "Bulat sporty · Bezel tegas · Strap bertekstur garis",
+   "deskripsi": "Smartwatch harian berbentuk bulat dengan siluet sporty yang tegas. Mengusung casing metalik berbezel bersih, satu crown atas plus tombol pipih bawah di sisi kanan, serta strap silikon bertekstur garis di bagian lug yang terasa kokoh dan modern.",
+   "spesifikasi": [
+    "Bentuk Case: Bulat sporty (Round)",
+    "Finishing Bodi: Metalik satin senada strap",
+    "Model Strap: Silikon bertekstur garis dengan pin buckle",
+    "Kontrol Samping: 1 crown putar + 1 tombol pipih",
+    "Gaya Watch Face: Digital modern kontras tinggi",
+    "Pilihan Warna: Juniper Green, Matte Black, Brushed Silver"
+   ],
+   "garansi": null,
+   "foto": "images/rkswatch/smartwatch-harian/round-r1/juniper-green/front.jpg",
+   "is_featured": false,
+   "is_new": false,
+   "best_seller_rank": null,
+   "galeri": [
+    {
+     "src": "images/rkswatch/smartwatch-harian/round-r1/juniper-green/front.jpg",
+     "label": "Depan",
+     "urutan": 1
+    },
+    {
+     "src": "images/rkswatch/smartwatch-harian/round-r1/juniper-green/angle-right.jpg",
+     "label": "3/4 Kanan",
+     "urutan": 2
+    },
+    {
+     "src": "images/rkswatch/smartwatch-harian/round-r1/juniper-green/angle-left.jpg",
+     "label": "3/4 Kiri",
+     "urutan": 3
+    },
+    {
+     "src": "images/rkswatch/smartwatch-harian/round-r1/juniper-green/side.jpg",
+     "label": "Samping",
+     "urutan": 4
+    }
+   ],
+   "warna": [
+    {
+     "nama": "Juniper Green",
+     "kode_warna": "#5E6F59",
+     "gambar": "images/rkswatch/smartwatch-harian/round-r1/juniper-green/front.jpg",
+     "urutan": 1,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-harian/round-r1/juniper-green/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/round-r1/juniper-green/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/round-r1/juniper-green/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/round-r1/juniper-green/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      }
+     ]
+    },
+    {
+     "nama": "Matte Black",
+     "kode_warna": "#2A2C2E",
+     "gambar": "images/rkswatch/smartwatch-harian/round-r1/matte-black/front.jpg",
+     "urutan": 2,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-harian/round-r1/matte-black/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/round-r1/matte-black/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/round-r1/matte-black/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/round-r1/matte-black/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      }
+     ]
+    },
+    {
+     "nama": "Brushed Silver",
+     "kode_warna": "#BEBFC2",
+     "gambar": "images/rkswatch/smartwatch-harian/round-r1/brushed-silver/front.jpg",
+     "urutan": 3,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-harian/round-r1/brushed-silver/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/round-r1/brushed-silver/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/round-r1/brushed-silver/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/round-r1/brushed-silver/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      }
+     ]
+    }
+   ],
+   "ukuran": [
+    "Standar"
+   ],
+   "highlight": [
+    "Desain bodi bulat sporty dengan bezel tipis dan lug tegas",
+    "Dua kontrol samping: crown putar atas dan tombol datar bawah",
+    "Strap silikon bertekstur alur garis senada warna bodi",
+    "Tampilan jam digital kontras tinggi dengan tata letak modern"
+   ]
+  },
+  {
+   "slug": "rkswatch-classic-c1",
+   "sku": "RKS-CLS-C1",
+   "nama_produk": "RKSWATCH Classic C1",
+   "merek": "RKSWATCH",
+   "kategori": "Smartwatch Harian",
+   "kategori_slug": "smartwatch-harian",
+   "harga": 2199000,
+   "stok": 16,
+   "badge": "Klasik",
+   "spec_short": "Bulat klasik · Casing brushed · Strap jahit bergaya kulit",
+   "deskripsi": "Hadir dengan nuansa arloji klasik yang serasi untuk pakaian kerja maupun santai. Casing bulat bertekstur brushed dipadukan lug bertingkat, crown putar serta tombol samping pipih, dan strap bergaya kulit berjahit rapi dengan tampilan jam dot-matrix bernuansa hangat.",
+   "spesifikasi": [
+    "Bentuk Case: Bulat klasik dengan lug bertingkat",
+    "Finishing Bodi: Metalik brushed (Silver / Hitam)",
+    "Model Strap: Gaya kulit berjahit dengan pin buckle metalik",
+    "Kontrol Samping: 1 crown bulat + 1 tombol datar",
+    "Gaya Watch Face: Digital dot-matrix bernuansa hangat",
+    "Pilihan Warna: Classic Silver (Strap Cokelat Tua), Obsidian Black, Terracotta Orange"
+   ],
+   "garansi": null,
+   "foto": "images/rkswatch/smartwatch-harian/classic-c1/classic-silver/front.jpg",
+   "is_featured": false,
+   "is_new": false,
+   "best_seller_rank": null,
+   "galeri": [
+    {
+     "src": "images/rkswatch/smartwatch-harian/classic-c1/classic-silver/front.jpg",
+     "label": "Depan",
+     "urutan": 1
+    },
+    {
+     "src": "images/rkswatch/smartwatch-harian/classic-c1/classic-silver/angle-right.jpg",
+     "label": "3/4 Kanan",
+     "urutan": 2
+    },
+    {
+     "src": "images/rkswatch/smartwatch-harian/classic-c1/classic-silver/angle-left.jpg",
+     "label": "3/4 Kiri",
+     "urutan": 3
+    },
+    {
+     "src": "images/rkswatch/smartwatch-harian/classic-c1/classic-silver/side.jpg",
+     "label": "Samping",
+     "urutan": 4
+    }
+   ],
+   "warna": [
+    {
+     "nama": "Classic Silver · Strap Cokelat Tua",
+     "kode_warna": "#6B422D",
+     "gambar": "images/rkswatch/smartwatch-harian/classic-c1/classic-silver/front.jpg",
+     "urutan": 1,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-harian/classic-c1/classic-silver/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/classic-c1/classic-silver/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/classic-c1/classic-silver/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/classic-c1/classic-silver/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      }
+     ]
+    },
+    {
+     "nama": "Obsidian Black",
+     "kode_warna": "#242527",
+     "gambar": "images/rkswatch/smartwatch-harian/classic-c1/obsidian-black/front.jpg",
+     "urutan": 2,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-harian/classic-c1/obsidian-black/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/classic-c1/obsidian-black/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/classic-c1/obsidian-black/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/classic-c1/obsidian-black/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      }
+     ]
+    },
+    {
+     "nama": "Terracotta Orange",
+     "kode_warna": "#C26D43",
+     "gambar": "images/rkswatch/smartwatch-harian/classic-c1/terracotta-orange/front.jpg",
+     "urutan": 3,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-harian/classic-c1/terracotta-orange/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/classic-c1/terracotta-orange/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/classic-c1/terracotta-orange/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/classic-c1/terracotta-orange/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      }
+     ]
+    }
+   ],
+   "ukuran": [
+    "Standar"
+   ],
+   "highlight": [
+    "Casing bulat klasik bertekstur brushed dengan lug bertingkat",
+    "Strap bergaya kulit dengan aksen jahitan tepi yang rapi",
+    "Dua kontrol samping: crown bulat dan tombol datar",
+    "Tampilan jam dot-matrix artistik bernuansa gradien hangat"
+   ]
+  },
+  {
+   "slug": "rkswatch-lite-a1",
+   "sku": "RKS-LTE-A1",
+   "nama_produk": "RKSWATCH Lite A1",
+   "merek": "RKSWATCH",
+   "kategori": "Smartwatch Harian",
+   "kategori_slug": "smartwatch-harian",
+   "harga": 1499000,
+   "stok": 28,
+   "badge": null,
+   "spec_short": "Bulat ramping · Bezel minimal · Pilihan warna pastel",
+   "deskripsi": "Pilihan smartwatch harian yang ramping dan cerah dengan casing bulat berwarna silver halus serta bezel melengkung minimal. Dipasangkan dengan strap silikon lembut bernuansa pastel dan tampilan jam analog artistik untuk melengkapi gaya kasual Anda.",
+   "spesifikasi": [
+    "Bentuk Case: Bulat ramping (Slim Round)",
+    "Finishing Bodi: Silver satin halus",
+    "Model Strap: Silikon lembut matte warna pastel",
+    "Kontrol Samping: 2 tombol samping berprofil rendah",
+    "Gaya Watch Face: Analog minimalis grafis pastel",
+    "Pilihan Warna: Mint Sage, Pastel Lavender, Sky Blue"
+   ],
+   "garansi": null,
+   "foto": "images/rkswatch/smartwatch-harian/lite-a1/mint-sage/front.jpg",
+   "is_featured": false,
+   "is_new": false,
+   "best_seller_rank": null,
+   "galeri": [
+    {
+     "src": "images/rkswatch/smartwatch-harian/lite-a1/mint-sage/front.jpg",
+     "label": "Depan",
+     "urutan": 1
+    },
+    {
+     "src": "images/rkswatch/smartwatch-harian/lite-a1/mint-sage/angle-right.jpg",
+     "label": "3/4 Kanan",
+     "urutan": 2
+    },
+    {
+     "src": "images/rkswatch/smartwatch-harian/lite-a1/mint-sage/angle-left.jpg",
+     "label": "3/4 Kiri",
+     "urutan": 3
+    },
+    {
+     "src": "images/rkswatch/smartwatch-harian/lite-a1/mint-sage/side.jpg",
+     "label": "Samping",
+     "urutan": 4
+    }
+   ],
+   "warna": [
+    {
+     "nama": "Mint Sage",
+     "kode_warna": "#9EC2B5",
+     "gambar": "images/rkswatch/smartwatch-harian/lite-a1/mint-sage/front.jpg",
+     "urutan": 1,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-harian/lite-a1/mint-sage/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/lite-a1/mint-sage/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/lite-a1/mint-sage/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/lite-a1/mint-sage/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      }
+     ]
+    },
+    {
+     "nama": "Pastel Lavender",
+     "kode_warna": "#C2B2D8",
+     "gambar": "images/rkswatch/smartwatch-harian/lite-a1/pastel-lavender/front.jpg",
+     "urutan": 2,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-harian/lite-a1/pastel-lavender/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/lite-a1/pastel-lavender/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/lite-a1/pastel-lavender/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/lite-a1/pastel-lavender/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      }
+     ]
+    },
+    {
+     "nama": "Sky Blue",
+     "kode_warna": "#98C1E0",
+     "gambar": "images/rkswatch/smartwatch-harian/lite-a1/sky-blue/front.jpg",
+     "urutan": 3,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartwatch-harian/lite-a1/sky-blue/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/lite-a1/sky-blue/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/lite-a1/sky-blue/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartwatch-harian/lite-a1/sky-blue/side.jpg",
+       "label": "Samping",
+       "urutan": 4
+      }
+     ]
+    }
+   ],
+   "ukuran": [
+    "Standar"
+   ],
+   "highlight": [
+    "Casing bulat silver yang ramping dengan kaca bezel melengkung",
+    "Dua tombol samping berprofil rendah yang menyatu rapi",
+    "Strap silikon lembut dalam pilihan warna pastel modern",
+    "Tampilan jam analog bersih dengan latar grafis pastel"
+   ]
+  },
+  {
+   "slug": "smartvyn-band-pro",
+   "sku": "RKS-BND-PR",
+   "nama_produk": "RKSWATCH Band Pro",
+   "merek": "RKSWATCH",
+   "kategori": "Smartband",
+   "kategori_slug": "smartband",
+   "harga": 999000,
+   "stok": 25,
+   "badge": "Populer",
+   "spec_short": "Layar lebar · 1 tombol pipih · Strap silikon matte",
+   "deskripsi": "Smartband berlayar persegi panjang lebih lebar dengan bingkai metalik satin dan satu tombol samping memanjang yang rata di sisi kanan. Dipadukan strap silikon matte dengan pin buckle serta panel sensor melingkar di bagian belakang.",
+   "spesifikasi": [
+    "Bentuk Case: Persegi panjang lebar (Wide Band)",
+    "Finishing Bodi: Metalik satin matte",
+    "Model Strap: Silikon matte dengan pin buckle",
+    "Kontrol Samping: 1 tombol pipih memanjang di kanan",
+    "Gaya Watch Face: Digital besar berlatar gelombang",
+    "Pilihan Warna: Slate Blue, Obsidian Black, Cloud Silver"
+   ],
+   "garansi": null,
+   "foto": "images/rkswatch/smartband/pulse-band/slate-blue/front.jpg",
+   "is_featured": false,
+   "is_new": false,
+   "best_seller_rank": null,
+   "galeri": [
+    {
+     "src": "images/rkswatch/smartband/pulse-band/slate-blue/front.jpg",
+     "label": "Depan",
+     "urutan": 1
+    },
+    {
+     "src": "images/rkswatch/smartband/pulse-band/slate-blue/angle-right.jpg",
+     "label": "3/4 Kanan",
+     "urutan": 2
+    },
+    {
+     "src": "images/rkswatch/smartband/pulse-band/slate-blue/side.jpg",
+     "label": "Samping",
+     "urutan": 3
+    },
+    {
+     "src": "images/rkswatch/smartband/pulse-band/slate-blue/back.jpg",
+     "label": "Belakang",
+     "urutan": 4
+    }
+   ],
+   "warna": [
+    {
+     "nama": "Slate Blue",
+     "kode_warna": "#5C7588",
+     "gambar": "images/rkswatch/smartband/pulse-band/slate-blue/front.jpg",
+     "urutan": 1,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartband/pulse-band/slate-blue/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartband/pulse-band/slate-blue/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartband/pulse-band/slate-blue/side.jpg",
+       "label": "Samping",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartband/pulse-band/slate-blue/back.jpg",
+       "label": "Belakang",
+       "urutan": 4
+      }
+     ]
+    },
+    {
+     "nama": "Obsidian Black",
+     "kode_warna": "#26282B",
+     "gambar": "images/rkswatch/smartband/pulse-band/obsidian-black/front.jpg",
+     "urutan": 2,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartband/pulse-band/obsidian-black/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartband/pulse-band/obsidian-black/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartband/pulse-band/obsidian-black/side.jpg",
+       "label": "Samping",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartband/pulse-band/obsidian-black/back.jpg",
+       "label": "Belakang",
+       "urutan": 4
+      }
+     ]
+    },
+    {
+     "nama": "Cloud Silver",
+     "kode_warna": "#C9CDD0",
+     "gambar": "images/rkswatch/smartband/pulse-band/cloud-silver/front.jpg",
+     "urutan": 3,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartband/pulse-band/cloud-silver/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartband/pulse-band/cloud-silver/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartband/pulse-band/cloud-silver/side.jpg",
+       "label": "Samping",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartband/pulse-band/cloud-silver/back.jpg",
+       "label": "Belakang",
+       "urutan": 4
+      }
+     ]
+    }
+   ],
+   "ukuran": [
+    "Standar"
+   ],
+   "highlight": [
+    "Bidang layar persegi panjang lebar dengan sudut membulat",
+    "Satu tombol samping pipih memanjang yang menyatu rapi",
+    "Strap silikon matte polos dengan pengait pin buckle",
+    "Tampilan jam digital kontras dengan latar gelombang biru"
+   ]
+  },
+  {
+   "slug": "rkswatch-edge-band",
+   "sku": "RKS-EDG-B1",
+   "nama_produk": "RKSWATCH Edge Band",
+   "merek": "RKSWATCH",
+   "kategori": "Smartband",
+   "kategori_slug": "smartband",
+   "harga": 749000,
+   "stok": 27,
+   "badge": "Terbaru",
+   "spec_short": "Kapsul ramping · Strap bagian dalam bertekstur",
+   "deskripsi": "Smartband berprofil sempit dengan layar gelap memanjang yang ringkas di pergelangan tangan. Bagian dalam strap memiliki tekstur titik/garis mikro yang rapi dengan pengait pin buckle dan panel sensor belakang melingkar.",
+   "spesifikasi": [
+    "Bentuk Case: Kapsul persegi panjang ramping",
+    "Finishing Bodi: Gelap matte / silver satin",
+    "Model Strap: Silikon bertekstur dalam dengan pin buckle",
+    "Kontrol Samping: Tanpa tombol fisik menonjol",
+    "Gaya Watch Face: Digital vertikal gelap dengan tanggal",
+    "Pilihan Warna: Midnight Black, Slate Gray, Deep Navy"
+   ],
+   "garansi": null,
+   "foto": "images/rkswatch/smartband/edge-s1/midnight-black/front.jpg",
+   "is_featured": false,
+   "is_new": false,
+   "best_seller_rank": null,
+   "galeri": [
+    {
+     "src": "images/rkswatch/smartband/edge-s1/midnight-black/front.jpg",
+     "label": "Depan",
+     "urutan": 1
+    },
+    {
+     "src": "images/rkswatch/smartband/edge-s1/midnight-black/angle-right.jpg",
+     "label": "3/4 Kanan",
+     "urutan": 2
+    },
+    {
+     "src": "images/rkswatch/smartband/edge-s1/midnight-black/side.jpg",
+     "label": "Samping",
+     "urutan": 3
+    },
+    {
+     "src": "images/rkswatch/smartband/edge-s1/midnight-black/flatlay.jpg",
+     "label": "Tampak Penuh",
+     "urutan": 4
+    },
+    {
+     "src": "images/rkswatch/smartband/edge-s1/midnight-black/back.jpg",
+     "label": "Belakang",
+     "urutan": 5
+    }
+   ],
+   "warna": [
+    {
+     "nama": "Midnight Black",
+     "kode_warna": "#252729",
+     "gambar": "images/rkswatch/smartband/edge-s1/midnight-black/front.jpg",
+     "urutan": 1,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartband/edge-s1/midnight-black/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartband/edge-s1/midnight-black/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartband/edge-s1/midnight-black/side.jpg",
+       "label": "Samping",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartband/edge-s1/midnight-black/flatlay.jpg",
+       "label": "Tampak Penuh",
+       "urutan": 4
+      },
+      {
+       "src": "images/rkswatch/smartband/edge-s1/midnight-black/back.jpg",
+       "label": "Belakang",
+       "urutan": 5
+      }
+     ]
+    },
+    {
+     "nama": "Slate Gray",
+     "kode_warna": "#9EA6AE",
+     "gambar": "images/rkswatch/smartband/edge-s1/slate-gray/front.jpg",
+     "urutan": 2,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartband/edge-s1/slate-gray/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartband/edge-s1/slate-gray/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartband/edge-s1/slate-gray/side.jpg",
+       "label": "Samping",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartband/edge-s1/slate-gray/flatlay.jpg",
+       "label": "Tampak Penuh",
+       "urutan": 4
+      },
+      {
+       "src": "images/rkswatch/smartband/edge-s1/slate-gray/back.jpg",
+       "label": "Belakang",
+       "urutan": 5
+      }
+     ]
+    },
+    {
+     "nama": "Deep Navy",
+     "kode_warna": "#293A52",
+     "gambar": "images/rkswatch/smartband/edge-s1/deep-navy/front.jpg",
+     "urutan": 3,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartband/edge-s1/deep-navy/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartband/edge-s1/deep-navy/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartband/edge-s1/deep-navy/side.jpg",
+       "label": "Samping",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartband/edge-s1/deep-navy/flatlay.jpg",
+       "label": "Tampak Penuh",
+       "urutan": 4
+      },
+      {
+       "src": "images/rkswatch/smartband/edge-s1/deep-navy/back.jpg",
+       "label": "Belakang",
+       "urutan": 5
+      }
+     ]
+    }
+   ],
+   "ukuran": [
+    "Standar"
+   ],
+   "highlight": [
+    "Siluet kapsul sempit yang ringan dan tidak mencolok",
+    "Bagian dalam strap bertekstur mikro untuk tampilan sporty",
+    "Pengait pin buckle senada warna strap dengan ring pengunci",
+    "Dilengkapi 5 sudut pandang termasuk tampak penuh dan bagian belakang"
+   ]
+  },
+  {
+   "slug": "rkswatch-flow-band",
+   "sku": "RKS-FLW-B1",
+   "nama_produk": "RKSWATCH Flow Band",
+   "merek": "RKSWATCH",
+   "kategori": "Smartband",
+   "kategori_slug": "smartband",
+   "harga": 599000,
+   "stok": 32,
+   "badge": null,
+   "spec_short": "Kapsul oval · Frame metalik · Strap snap-pin",
+   "deskripsi": "Smartband bergaya kapsul oval modern dengan bingkai samping metalik mengilap dan strap silikon halus model pengunci pin selip (tuck-in snap pin). Menghadirkan tampilan jam digital vertikal bernuansa hijau segar yang mudah dibaca.",
+   "spesifikasi": [
+    "Bentuk Case: Kapsul oval membulat (Oval Pill)",
+    "Finishing Bodi: Metalik halus mengilap",
+    "Model Strap: Silikon polos pengait tuck-in snap pin",
+    "Kontrol Samping: Tanpa tombol fisik samping",
+    "Gaya Watch Face: Digital vertikal bernuansa hijau",
+    "Pilihan Warna: Sage Green, Cloud White, Graphite Black"
+   ],
+   "garansi": null,
+   "foto": "images/rkswatch/smartband/flow-s1/sage-green/front.jpg",
+   "is_featured": false,
+   "is_new": false,
+   "best_seller_rank": null,
+   "galeri": [
+    {
+     "src": "images/rkswatch/smartband/flow-s1/sage-green/front.jpg",
+     "label": "Depan",
+     "urutan": 1
+    },
+    {
+     "src": "images/rkswatch/smartband/flow-s1/sage-green/angle-right.jpg",
+     "label": "3/4 Kanan",
+     "urutan": 2
+    },
+    {
+     "src": "images/rkswatch/smartband/flow-s1/sage-green/side.jpg",
+     "label": "Samping",
+     "urutan": 3
+    },
+    {
+     "src": "images/rkswatch/smartband/flow-s1/sage-green/back.jpg",
+     "label": "Belakang",
+     "urutan": 4
+    }
+   ],
+   "warna": [
+    {
+     "nama": "Sage Green",
+     "kode_warna": "#8DA487",
+     "gambar": "images/rkswatch/smartband/flow-s1/sage-green/front.jpg",
+     "urutan": 1,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartband/flow-s1/sage-green/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartband/flow-s1/sage-green/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartband/flow-s1/sage-green/side.jpg",
+       "label": "Samping",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartband/flow-s1/sage-green/back.jpg",
+       "label": "Belakang",
+       "urutan": 4
+      }
+     ]
+    },
+    {
+     "nama": "Cloud White",
+     "kode_warna": "#D5D8DC",
+     "gambar": "images/rkswatch/smartband/flow-s1/cloud-white/front.jpg",
+     "urutan": 2,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartband/flow-s1/cloud-white/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartband/flow-s1/cloud-white/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartband/flow-s1/cloud-white/side.jpg",
+       "label": "Samping",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartband/flow-s1/cloud-white/back.jpg",
+       "label": "Belakang",
+       "urutan": 4
+      }
+     ]
+    },
+    {
+     "nama": "Graphite Black",
+     "kode_warna": "#26282B",
+     "gambar": "images/rkswatch/smartband/flow-s1/graphite-black/front.jpg",
+     "urutan": 3,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartband/flow-s1/graphite-black/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartband/flow-s1/graphite-black/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartband/flow-s1/graphite-black/side.jpg",
+       "label": "Samping",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartband/flow-s1/graphite-black/back.jpg",
+       "label": "Belakang",
+       "urutan": 4
+      }
+     ]
+    }
+   ],
+   "ukuran": [
+    "Standar"
+   ],
+   "highlight": [
+    "Desain kapsul oval mulus dengan bingkai metalik samping",
+    "Strap silikon seamless dengan sistem pengait pin selip (tuck-in)",
+    "Panel belakang rapi dengan dua pin pengisian daya",
+    "Pilihan warna lembut dan netral yang cocok untuk pemakaian harian"
+   ]
+  },
+  {
+   "slug": "rkswatch-neo-band",
+   "sku": "RKS-NEO-B1",
+   "nama_produk": "RKSWATCH Neo Band",
+   "merek": "RKSWATCH",
+   "kategori": "Smartband",
+   "kategori_slug": "smartband",
+   "harga": 499000,
+   "stok": 40,
+   "badge": null,
+   "spec_short": "Kapsul esensial · Ringan · Strap snap-pin",
+   "deskripsi": "Pilihan smartband esensial yang simpel dan ringkas dengan bodi kapsul oval melengkung serta strap silikon halus berpengait selip. Menampilkan layar jam digital hitam bersih dengan aksen cincin indikator warna-warni.",
+   "spesifikasi": [
+    "Bentuk Case: Kapsul oval esensial",
+    "Finishing Bodi: Metalik satin / gelap matte",
+    "Model Strap: Silikon polos pengait tuck-in snap pin",
+    "Kontrol Samping: Tanpa tombol fisik samping",
+    "Gaya Watch Face: Digital gelap dengan cincin indikator",
+    "Pilihan Warna: Midnight Black, Silver Mist, Midnight Navy"
+   ],
+   "garansi": null,
+   "foto": "images/rkswatch/smartband/neo-s1/midnight-black/front.jpg",
+   "is_featured": false,
+   "is_new": false,
+   "best_seller_rank": null,
+   "galeri": [
+    {
+     "src": "images/rkswatch/smartband/neo-s1/midnight-black/front.jpg",
+     "label": "Depan",
+     "urutan": 1
+    },
+    {
+     "src": "images/rkswatch/smartband/neo-s1/midnight-black/angle-right.jpg",
+     "label": "3/4 Kanan",
+     "urutan": 2
+    },
+    {
+     "src": "images/rkswatch/smartband/neo-s1/midnight-black/side.jpg",
+     "label": "Samping",
+     "urutan": 3
+    },
+    {
+     "src": "images/rkswatch/smartband/neo-s1/midnight-black/back.jpg",
+     "label": "Belakang",
+     "urutan": 4
+    }
+   ],
+   "warna": [
+    {
+     "nama": "Midnight Black",
+     "kode_warna": "#26282B",
+     "gambar": "images/rkswatch/smartband/neo-s1/midnight-black/front.jpg",
+     "urutan": 1,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartband/neo-s1/midnight-black/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartband/neo-s1/midnight-black/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartband/neo-s1/midnight-black/side.jpg",
+       "label": "Samping",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartband/neo-s1/midnight-black/back.jpg",
+       "label": "Belakang",
+       "urutan": 4
+      }
+     ]
+    },
+    {
+     "nama": "Silver Mist",
+     "kode_warna": "#CDD1D5",
+     "gambar": "images/rkswatch/smartband/neo-s1/silver-mist/front.jpg",
+     "urutan": 2,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartband/neo-s1/silver-mist/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartband/neo-s1/silver-mist/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartband/neo-s1/silver-mist/side.jpg",
+       "label": "Samping",
+       "urutan": 3
+      }
+     ]
+    },
+    {
+     "nama": "Midnight Navy",
+     "kode_warna": "#2A3950",
+     "gambar": "images/rkswatch/smartband/neo-s1/midnight-navy/front.jpg",
+     "urutan": 3,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartband/neo-s1/midnight-navy/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartband/neo-s1/midnight-navy/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartband/neo-s1/midnight-navy/side.jpg",
+       "label": "Samping",
+       "urutan": 3
+      }
+     ]
+    }
+   ],
+   "ukuran": [
+    "Standar"
+   ],
+   "highlight": [
+    "Desain kapsul esensial yang ringkas dan nyaman untuk seharian",
+    "Strap silikon fleksibel dengan sistem pengait tuck-in seamless",
+    "Tampilan jam digital kontras dengan cincin indikator grafis",
+    "Tersedia dalam tiga warna klasik netral"
+   ]
+  },
+  {
+   "slug": "rkswatch-stride-band",
+   "sku": "RKS-STB-B1",
+   "nama_produk": "RKSWATCH Stride Band",
+   "merek": "RKSWATCH",
+   "kategori": "Smartband",
+   "kategori_slug": "smartband",
+   "harga": 799000,
+   "stok": 23,
+   "badge": null,
+   "spec_short": "Persegi panjang sleek · Strap buckle · Layar metrik",
+   "deskripsi": "Smartband bergaya modern dengan bodi persegi panjang bersudut lembut, bingkai metalik tipis gelap/silver, dan strap silikon matte dengan pengait pin buckle. Dilengkapi tampilan layar jam digital gelap dengan bar ringkasan warna-warni.",
+   "spesifikasi": [
+    "Bentuk Case: Persegi panjang ramping (Sleek Band)",
+    "Finishing Bodi: Metalik brushed tipis",
+    "Model Strap: Silikon matte dengan pin buckle",
+    "Kontrol Samping: Tanpa tombol fisik menonjol",
+    "Gaya Watch Face: Digital gelap dengan bar ringkasan warna",
+    "Pilihan Warna: Midnight Black, Ash Gray, Deep Navy"
+   ],
+   "garansi": null,
+   "foto": "images/rkswatch/smartband/stride-band/midnight-black/front.jpg",
+   "is_featured": false,
+   "is_new": false,
+   "best_seller_rank": null,
+   "galeri": [
+    {
+     "src": "images/rkswatch/smartband/stride-band/midnight-black/front.jpg",
+     "label": "Depan",
+     "urutan": 1
+    },
+    {
+     "src": "images/rkswatch/smartband/stride-band/midnight-black/angle-right.jpg",
+     "label": "3/4 Kanan",
+     "urutan": 2
+    },
+    {
+     "src": "images/rkswatch/smartband/stride-band/midnight-black/angle-left.jpg",
+     "label": "3/4 Kiri",
+     "urutan": 3
+    },
+    {
+     "src": "images/rkswatch/smartband/stride-band/midnight-black/flatlay.jpg",
+     "label": "Tampak Penuh",
+     "urutan": 4
+    }
+   ],
+   "warna": [
+    {
+     "nama": "Midnight Black",
+     "kode_warna": "#26282B",
+     "gambar": "images/rkswatch/smartband/stride-band/midnight-black/front.jpg",
+     "urutan": 1,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartband/stride-band/midnight-black/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartband/stride-band/midnight-black/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartband/stride-band/midnight-black/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartband/stride-band/midnight-black/flatlay.jpg",
+       "label": "Tampak Penuh",
+       "urutan": 4
+      }
+     ]
+    },
+    {
+     "nama": "Ash Gray",
+     "kode_warna": "#9EA3A8",
+     "gambar": "images/rkswatch/smartband/stride-band/ash-gray/front.jpg",
+     "urutan": 2,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartband/stride-band/ash-gray/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartband/stride-band/ash-gray/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartband/stride-band/ash-gray/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartband/stride-band/ash-gray/flatlay.jpg",
+       "label": "Tampak Penuh",
+       "urutan": 4
+      }
+     ]
+    },
+    {
+     "nama": "Deep Navy",
+     "kode_warna": "#283A54",
+     "gambar": "images/rkswatch/smartband/stride-band/deep-navy/front.jpg",
+     "urutan": 3,
+     "galeri": [
+      {
+       "src": "images/rkswatch/smartband/stride-band/deep-navy/front.jpg",
+       "label": "Depan",
+       "urutan": 1
+      },
+      {
+       "src": "images/rkswatch/smartband/stride-band/deep-navy/angle-right.jpg",
+       "label": "3/4 Kanan",
+       "urutan": 2
+      },
+      {
+       "src": "images/rkswatch/smartband/stride-band/deep-navy/angle-left.jpg",
+       "label": "3/4 Kiri",
+       "urutan": 3
+      },
+      {
+       "src": "images/rkswatch/smartband/stride-band/deep-navy/flatlay.jpg",
+       "label": "Tampak Penuh",
+       "urutan": 4
+      }
+     ]
+    }
+   ],
+   "ukuran": [
+    "Standar"
+   ],
+   "highlight": [
+    "Casing persegi panjang sleek dengan bezel tipis melengkung",
+    "Strap silikon matte polos berpengait pin buckle kokoh",
+    "Tampilan jam digital kontras dengan bar indikator warna-warni",
+    "Dilengkapi 4 sudut pandang termasuk foto tampak penuh (flatlay)"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "pertanyaan": "Bagaimana cara mengklaim garansi resmi RKSWATCH 24 bulan?",
+   "jawaban": "Siapkan nomor pesanan RKSWATCH atau kartu garansi digital pada halaman Riwayat Pesanan, lalu ajukan tiket klaim melalui formulir di samping. Tim kami akan menjadwalkan penjemputan gratis atau mengarahkan ke service center terdekat.",
+   "urutan": 1
+  },
+  {
+   "pertanyaan": "Apakah smartwatch RKSWATCH kompatibel dengan iPhone dan Android?",
+   "jawaban": "Ya, seluruh lini smartwatch dan smartband RKSWATCH mendukung Android 9.0+ dan iOS 14.0+ melalui aplikasi RKSWATCH Health yang tersedia di Google Play Store dan App Store.",
+   "urutan": 2
+  },
+  {
+   "pertanyaan": "Apakah RKSWATCH Fit Pro dan Elite X aman digunakan berenang?",
+   "jawaban": "Keduanya memiliki sertifikasi ketahanan air 5ATM dan IP68, aman untuk berenang di kolam, kehujanan, dan aktivitas olahraga luar ruangan. Hindari penggunaan di sauna atau menyelam laut dalam.",
+   "urutan": 3
+  },
+  {
+   "pertanyaan": "Berapa lama estimasi pengiriman pesanan dari RKSWATCH?",
+   "jawaban": "Pengiriman standar area Pulau Jawa memakan waktu 2–5 hari kerja, sedangkan luar Jawa 4–9 hari kerja. Tersedia juga opsi Express Same-Day untuk area Jabodetabek.",
+   "urutan": 4
+  },
+  {
+   "pertanyaan": "Bagaimana cara menjaga kesehatan baterai smartwatch?",
+   "jawaban": "Gunakan kabel charger magnetik resmi RKSWATCH, hindari membiarkan baterai habis total dalam waktu lama, dan aktifkan pembaruan firmware berkala di aplikasi RKSWATCH Health.",
+   "urutan": 5
+  }
+ ]
+}
