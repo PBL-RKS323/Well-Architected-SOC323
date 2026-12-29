@@ -221,53 +221,19 @@
         </div>
 
         <div class="max-w-3xl mx-auto space-y-3">
+            {% for item in faq_list %}
             <details class="group bg-soft rounded-2xl p-4 border border-slate-200 open:bg-white open:border-brand/40 transition">
                 <summary class="font-semibold text-sm text-ink cursor-pointer list-none flex items-center justify-between gap-3">
-                    <span>Metode pembayaran apa saja yang diterima?</span>
+                    <span>{{ item.pertanyaan }}</span>
                     <span class="w-7 h-7 rounded-full bg-white border border-slate-200 group-open:bg-brand group-open:border-brand group-open:text-white flex items-center justify-center shrink-0 transition">
                         {{ icon('chevron-down', 'w-4 h-4 group-open:rotate-180 transition') }}
                     </span>
                 </summary>
-                <p class="text-xs sm:text-sm text-muted mt-3 leading-relaxed">
-                    Kami mendukung transfer bank (BCA, Mandiri, BNI, BRI, BSI, CIMB Niaga), pembayaran QRIS, serta pembayaran melalui gerai Indomaret dan Alfamart sesuai metode yang tersedia saat checkout.
-                </p>
+                <p class="text-xs sm:text-sm text-muted mt-3 leading-relaxed">{{ item.jawaban }}</p>
             </details>
-
-            <details class="group bg-soft rounded-2xl p-4 border border-slate-200 open:bg-white open:border-brand/40 transition">
-                <summary class="font-semibold text-sm text-ink cursor-pointer list-none flex items-center justify-between gap-3">
-                    <span>Berapa lama estimasi pengiriman pesanan?</span>
-                    <span class="w-7 h-7 rounded-full bg-white border border-slate-200 group-open:bg-brand group-open:border-brand group-open:text-white flex items-center justify-center shrink-0 transition">
-                        {{ icon('chevron-down', 'w-4 h-4 group-open:rotate-180 transition') }}
-                    </span>
-                </summary>
-                <p class="text-xs sm:text-sm text-muted mt-3 leading-relaxed">
-                    Pesanan diproses setelah pembayaran diverifikasi. Estimasi pengiriman mengikuti layanan kurir yang dipilih (JNE, J&amp;T, SiCepat, SPX Express, Anteraja, atau Pos Indonesia), atau Anda dapat mengambil pesanan langsung di toko tanpa ongkos kirim.
-                </p>
-            </details>
-
-            <details class="group bg-soft rounded-2xl p-4 border border-slate-200 open:bg-white open:border-brand/40 transition">
-                <summary class="font-semibold text-sm text-ink cursor-pointer list-none flex items-center justify-between gap-3">
-                    <span>Apakah produk di {{ app_name }} bergaransi?</span>
-                    <span class="w-7 h-7 rounded-full bg-white border border-slate-200 group-open:bg-brand group-open:border-brand group-open:text-white flex items-center justify-center shrink-0 transition">
-                        {{ icon('chevron-down', 'w-4 h-4 group-open:rotate-180 transition') }}
-                    </span>
-                </summary>
-                <p class="text-xs sm:text-sm text-muted mt-3 leading-relaxed">
-                    Informasi garansi mengikuti keterangan pada masing-masing halaman detail produk. Simpan bukti pesanan dan kemasan produk untuk memudahkan proses klaim.
-                </p>
-            </details>
-
-            <details class="group bg-soft rounded-2xl p-4 border border-slate-200 open:bg-white open:border-brand/40 transition">
-                <summary class="font-semibold text-sm text-ink cursor-pointer list-none flex items-center justify-between gap-3">
-                    <span>Bagaimana cara melacak pesanan saya?</span>
-                    <span class="w-7 h-7 rounded-full bg-white border border-slate-200 group-open:bg-brand group-open:border-brand group-open:text-white flex items-center justify-center shrink-0 transition">
-                        {{ icon('chevron-down', 'w-4 h-4 group-open:rotate-180 transition') }}
-                    </span>
-                </summary>
-                <p class="text-xs sm:text-sm text-muted mt-3 leading-relaxed">
-                    Anda dapat memantau status pesanan kapan saja melalui menu <strong>Pesanan Saya</strong> pada profil akun. Nomor resi pengiriman akan tampil setelah pesanan dikirim oleh toko.
-                </p>
-            </details>
+            {% else %}
+            <p class="text-center text-sm text-muted">Belum ada pertanyaan umum yang ditambahkan.</p>
+            {% endfor %}
         </div>
     </section>
 
