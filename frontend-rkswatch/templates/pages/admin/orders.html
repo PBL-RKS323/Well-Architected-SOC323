@@ -1,0 +1,124 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Daftar Pesanan - Admin RKSWATCH{% endblock %}
+
+{% block content %}
+<div style="margin-bottom:18px;">
+  <h1 class="page-title" style="font-size:24px;">Daftar Pesanan</h1>
+  <p class="page-subtitle">Verifikasi pembayaran masuk dan kelola status pengiriman pesanan RKSWATCH.</p>
+</div>
+
+<div class="filter-pills-row" style="margin-bottom:16px;" data-filter-group="adminOrdersTable">
+  <button type="button" class="filter-pill active" data-filter="all">Semua (38)</button>
+  <button type="button" class="filter-pill" data-filter="verifikasi">Perlu Verifikasi (2)</button>
+  <button type="button" class="filter-pill" data-filter="dikirim_segera">Perlu Dikirim (4)</button>
+  <button type="button" class="filter-pill" data-filter="pengiriman">Dikirim / Siap Diambil (6)</button>
+  <button type="button" class="filter-pill" data-filter="belum_bayar">Belum Bayar (3)</button>
+  <button type="button" class="filter-pill" data-filter="selesai">Selesai (21)</button>
+</div>
+
+<div class="card" style="overflow:hidden;">
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID Pesanan</th>
+          <th>Pelanggan</th>
+          <th>Produk</th>
+          <th>Tanggal</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th style="text-align:right;">Aksi</th>
+        </tr>
+      </thead>
+      <tbody id="adminOrdersTable">
+        {% for o in orders %}
+          <tr data-filter-item="{{ o.filter_key }}"
+              data-searchable
+              data-order-id="{{ o.id }}"
+              data-order-customer="{{ o.customer }}"
+              data-order-product="{{ o.product }}"
+              data-order-date="{{ o.date }}"
+              data-order-total="{{ o.total }}"
+              data-order-status="{{ o.status }}">
+            <td><strong>{{ o.id }}</strong></td>
+            <td>{{ o.customer }}</td>
+            <td style="color:var(--text-secondary);">{{ o.product }}</td>
+            <td style="color:var(--text-muted);">{{ o.date }}</td>
+            <td><strong>{{ o.total }}</strong></td>
+            <td><span class="pill-badge {{ o.status_tone }}" data-order-badge>{{ o.status }}</span></td>
+            <td style="text-align:right;white-space:nowrap;">
+              {% if o.filter_key == 'verifikasi' %}
+                <button type="button" class="btn btn-dark btn-sm admin-verify-order-btn">{{ o.action }}</button>
+              {% else %}
+                <button type="button" class="btn btn-outline btn-sm" onclick="showToast('Aksi {{ o.action }} untuk {{ o.id }} berhasil diproses.')">{{ o.action }}</button>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Payment Proof & Approval Modal -->
+<div class="modal-backdrop" id="verifyPaymentModal">
+  <div class="modal-box" style="max-width:540px;">
+    <div class="modal-head">
+      <h3>Verifikasi Bukti Pembayaran</h3>
+      <button type="button" class="icon-trash-btn" data-close-modal aria-label="Tutup"><i data-lucide="x"></i></button>
+    </div>
+
+    <div class="payment-summary-box">
+      <div class="payment-summary-row">
+        <span>ID Pesanan</span>
+        <strong id="vpOrderId">#SV-2026-0891</strong>
+      </div>
+      <div class="payment-summary-row">
+        <span>Pelanggan</span>
+        <strong id="vpOrderCustomer">Raka Pratama</strong>
+      </div>
+      <div class="payment-summary-row">
+        <span>Produk</span>
+        <strong id="vpOrderProduct">RKSWATCH Active S1 (x1)</strong>
+      </div>
+      <div class="payment-summary-row">
+        <span>Total Transfer</span>
+        <strong id="vpOrderTotal" style="color:var(--price-orange);">Rp 1.199.000</strong>
+      </div>
+    </div>
+
+    <div class="payment-proof-preview" aria-label="Preview bukti pembayaran">
+      <div class="proof-receipt-mock">
+        <div class="proof-receipt-head">
+          <strong>BUKTI TRANSFER BANK</strong>
+          <span class="pill-badge green">Berhasil</span>
+        </div>
+        <div class="proof-receipt-line"><span>Bank Tujuan</span><strong>BCA Virtual Account</strong></div>
+        <div class="proof-receipt-line"><span>Nomor VA</span><strong>8801 0812 3456 7890</strong></div>
+        <div class="proof-receipt-line"><span>Pengirim</span><strong id="vpProofSender">Raka Pratama</strong></div>
+        <div class="proof-receipt-line"><span>Tanggal</span><strong id="vpProofDate">24 Des 2026</strong></div>
+        <div class="proof-receipt-line total"><span>Nominal</span><strong id="vpProofAmount">Rp 1.199.000</strong></div>
+      </div>
+      <span class="payment-proof-caption">Contoh preview bukti transfer pelanggan (demo frontend)</span>
+    </div>
+
+    <div style="margin-bottom:16px;">
+      <label class="form-label" for="vpAdminNote">Catatan Admin (opsional)</label>
+      <input type="text" id="vpAdminNote" class="form-control" placeholder="Tambahkan catatan verifikasi atau alasan penolakan">
+    </div>
+
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+      <button type="button" class="btn btn-outline" id="vpRejectBtn" style="color:var(--danger);border-color:#fecaca;">
+        <i data-lucide="x-circle"></i> Tolak Pembayaran
+      </button>
+      <div style="display:flex;gap:10px;">
+        <button type="button" class="btn btn-outline" data-close-modal>Tutup</button>
+        <button type="button" class="btn btn-dark" id="vpApproveBtn">
+          <i data-lucide="check-circle-2"></i> Setujui Pembayaran
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

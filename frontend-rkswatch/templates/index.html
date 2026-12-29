@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% from "components/product_card.html" import render_product_card %}
+
+{% block title %}RKSWATCH - Presisi Wearable untuk Setiap Ritme Hari Anda{% endblock %}
+
+{% block content %}
+<section class="hero-wrapper">
+  <div class="container">
+    <div class="hero-card">
+      <div class="hero-content">
+        <span class="pill-badge blue" style="align-self:flex-start;">RKSWATCH Series 2026</span>
+        <h1 class="hero-title">Presisi Wearable untuk Setiap Ritme Hari Anda.</h1>
+        <p class="hero-desc">Kenali RKSWATCH Elite X dengan layar Sapphire AMOLED 1.43", bodi titanium ringan, dan daya tahan baterai hingga 14 hari.</p>
+        <div class="hero-actions">
+          <a href="{{ url_for('catalog') }}" class="btn btn-dark">
+            <span>Belanja Sekarang</span>
+            <i data-lucide="arrow-right"></i>
+          </a>
+          <a href="{{ url_for('categories') }}" class="btn btn-outline">Lihat Koleksi</a>
+        </div>
+        <div class="hero-specs">
+          <div class="hero-spec-item">
+            <strong>1.43"</strong>
+            <span>Sapphire AMOLED</span>
+          </div>
+          <div class="hero-spec-item">
+            <strong>14 Hari</strong>
+            <span>Daya Baterai</span>
+          </div>
+          <div class="hero-spec-item">
+            <strong>5ATM</strong>
+            <span>Tahan Air</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="{{ url_for('static', filename='images/smartwatch-premium/elite-x/saddle-brown/angle-right.jpg') }}" alt="RKSWATCH Elite X">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Belanja per Kategori</h2>
+        <p class="section-subtitle">Pilih perangkat wearable yang sesuai dengan aktivitas harian Anda.</p>
+      </div>
+      <a href="{{ url_for('categories') }}" class="section-link">
+        Lihat Semua <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+      </a>
+    </div>
+    <div class="cat-grid-4">
+      {% for cat in categories %}
+        <a href="{{ url_for('catalog', kategori=cat.slug) }}" class="cat-card">
+          <div class="cat-card-img">
+            <img src="{{ url_for('static', filename='images/' + cat.image) }}" alt="{{ cat.name }}">
+          </div>
+          <div class="cat-card-footer">
+            <div>
+              <strong>{{ cat.name }}</strong>
+              <span>{{ cat.short_desc }}</span>
+            </div>
+            <span class="circle-arrow"><i data-lucide="arrow-right"></i></span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Produk Unggulan</h2>
+        <p class="section-subtitle">Lini utama RKSWATCH dengan variasi warna dan spesifikasi lengkap.</p>
+      </div>
+      <a href="{{ url_for('catalog') }}" class="section-link">
+        Semua Produk <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+      </a>
+    </div>
+    <div class="product-grid-4">
+      {% for p in featured_products %}
+        {{ render_product_card(p, show_badge=False) }}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Produk Terbaru</h2>
+        <p class="section-subtitle">Rilisan terbaru minggu ini dengan sensor kesehatan generasi baru.</p>
+      </div>
+    </div>
+    <div class="new-grid-2">
+      {% for p in newest_products %}
+        <div class="card new-card">
+          <a href="{{ url_for('product_detail', slug=p.slug) }}" class="new-card-img">
+            <img src="{{ url_for('static', filename='images/' + p.image) }}" alt="{{ p.name }}">
+          </a>
+          <div>
+            <span class="pill-badge blue">Terbaru</span>
+            <h3><a href="{{ url_for('product_detail', slug=p.slug) }}">{{ p.name }}</a></h3>
+            <p>{{ p.description }}</p>
+            <span class="product-price">{{ p.price_fmt }}</span>
+            <button type="button" class="btn btn-dark" data-add-cart="{{ p.name }}">Tambah ke Keranjang</button>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Produk Terlaris</h2>
+        <p class="section-subtitle">Pilihan terfavorit pelanggan RKSWATCH bulan ini.</p>
+      </div>
+    </div>
+    <div class="best-grid-3">
+      {% for p in bestseller_products %}
+        <a href="{{ url_for('product_detail', slug=p.slug) }}" class="card best-card">
+          <div class="best-card-img">
+            <img src="{{ url_for('static', filename='images/' + p.image) }}" alt="{{ p.name }}">
+          </div>
+          <div>
+            <span class="pill-badge blue">#{{ p.best_seller_rank }} Terlaris</span>
+            <strong>{{ p.name }}</strong>
+            <div class="best-rating">
+              <i data-lucide="star" class="star-icon"></i>
+              <span>{{ p.rating }} ({{ p.reviews_count }} ulasan)</span>
+            </div>
+            <span class="product-price">{{ p.price_fmt }}</span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+
+    <div class="promo-banner">
+      <div class="promo-media">
+        <img src="{{ url_for('static', filename='images/smartwatch-olahraga/stride-x1/performance-orange/angle-right.jpg') }}" alt="RKSWATCH Stride X1">
+      </div>
+      <div class="promo-content">
+        <span class="pill-badge blue">Produk Pilihan · Tersedia</span>
+        <h2>RKSWATCH Stride X1</h2>
+        <p>Smartwatch olahraga berbentuk kotak dengan bingkai metalik brushed, dua tombol datar beraksen oranye, dan strap silikon berlubang ventilasi.</p>
+        <div class="promo-price-row">
+          <span class="current">Rp 2.699.000</span>
+        </div>
+        <a href="{{ url_for('product_detail', slug='rkswatch-stride-x1') }}" class="btn btn-blue">
+          <span>Lihat Detail Produk</span>
+          <i data-lucide="arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

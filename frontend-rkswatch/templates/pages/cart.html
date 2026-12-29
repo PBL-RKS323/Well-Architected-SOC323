@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Keranjang Belanja - RKSWATCH{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="stepper">
+    <div class="step-item active"><span class="step-num">1</span><span class="step-text">Keranjang belanja</span></div>
+    <span class="step-line"></span>
+    <div class="step-item"><span class="step-num">2</span><span class="step-text">Pembayaran</span></div>
+    <span class="step-line"></span>
+    <div class="step-item"><span class="step-num">3</span><span class="step-text">Ulasan</span></div>
+  </div>
+
+  <div class="checkout-layout">
+    <div>
+      <div class="card cart-select-bar">
+        <label class="check-label">
+          <input type="checkbox" id="selectAllCart" class="custom-check" checked>
+          <span id="selectAllLabel">Semua ({{ cart_items|length }})</span>
+        </label>
+        <button type="button" id="clearCartBtn" style="border:none;background:transparent;color:var(--text-muted);font-weight:600;font-size:13px;">Hapus</button>
+      </div>
+
+      <div class="card" style="padding:18px;">
+        <div class="coupon-banner">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="pill-badge outline-blue">Diskon</span>
+            <span>Gunakan kode <strong>RKSWATCH10</strong> untuk hemat Rp 250.000</span>
+          </div>
+          <button type="button" id="applyCouponBtn" class="btn-link-reset" style="display:inline-flex;align-items:center;gap:3px;color:var(--text-primary);">
+            Tambahkan <i data-lucide="chevron-right" style="width:14px;height:14px;"></i>
+          </button>
+        </div>
+
+        <div id="cartItemsList">
+          {% for item in cart_items %}
+            <div class="cart-item-row" data-price="{{ item.price }}">
+              <input type="checkbox" class="custom-check cart-item-check" checked>
+              <a href="{{ url_for('product_detail', slug=item.slug) }}" class="cart-item-thumb">
+                <img src="{{ url_for('static', filename='images/' + item.image) }}" alt="{{ item.name }}">
+              </a>
+              <div class="cart-item-info">
+                <strong><a href="{{ url_for('product_detail', slug=item.slug) }}">{{ item.name }}</a></strong>
+                <span class="product-price">{{ item.price_fmt }}</span>
+              </div>
+              <div class="cart-item-controls">
+                <div class="qty-stepper sm">
+                  <button type="button" class="qty-btn" data-qty-dec>−</button>
+                  <span class="qty-value">{{ item.qty }}</span>
+                  <button type="button" class="qty-btn" data-qty-inc>+</button>
+                </div>
+                {% if item.low_stock %}
+                  <span class="low-stock-note">*Stok terbatas</span>
+                {% endif %}
+                <button type="button" class="icon-trash-btn" data-remove-item aria-label="Hapus item">
+                  <i data-lucide="trash-2" style="width:16px;height:16px;"></i>
+                </button>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div style="text-align:center;margin:26px 0 14px;color:var(--text-muted);font-size:13px;font-weight:600;">Anda mungkin juga suka</div>
+      <div class="product-grid-4">
+        {% for rec in recommendations %}
+          <div class="card" style="padding:10px;display:flex;flex-direction:column;">
+            <a href="{{ url_for('product_detail', slug=rec.slug) }}" class="product-card-media" style="margin-bottom:10px;">
+              <img src="{{ url_for('static', filename='images/' + rec.image) }}" alt="{{ rec.name }}">
+            </a>
+            <strong style="font-size:12.5px;margin-bottom:8px;line-height:1.35;">{{ rec.name }}</strong>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;">
+              <div>
+                <div class="product-price" style="font-size:12.5px;">{{ rec.price_fmt }}</div>
+                {% if rec.old_price %}
+                  <div style="font-size:11px;color:var(--text-muted);text-decoration:line-through;">{{ rec.old_price }}</div>
+                {% endif %}
+              </div>
+              <button type="button" class="icon-btn" style="background:var(--btn-dark);color:#fff;border-color:var(--btn-dark);width:32px;height:32px;" data-add-cart="{{ rec.name }}" aria-label="Tambah">
+                <i data-lucide="shopping-cart" style="width:14px;height:14px;"></i>
+              </button>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <aside>
+      <div class="card summary-card">
+        <div class="summary-total-row">
+          <strong>Total</strong>
+          <span class="total-val" id="cartTotalVal">Rp {{ "{:,.0f}".format(subtotal).replace(",", ".") }}</span>
+        </div>
+        <div class="summary-line">
+          <span>Subtotal (<span id="cartCountLabel">{{ cart_items|length }} produk</span>)</span>
+          <span class="orange" id="cartSubtotalVal">Rp {{ "{:,.0f}".format(subtotal).replace(",", ".") }}</span>
+        </div>
+        <div class="summary-line" id="cartDiscountRow" style="display:none;">
+          <span>Diskon kupon</span>
+          <span style="color:var(--success);font-weight:600;">−Rp 250.000</span>
+        </div>
+        <div class="summary-line">
+          <span>Biaya pengiriman</span>
+          <span class="blue">Gratis</span>
+        </div>
+        <button type="button" class="coupon-input-row" onclick="document.getElementById('applyCouponBtn').click()">
+          <span style="display:inline-flex;align-items:center;gap:6px;"><i data-lucide="ticket" style="width:15px;height:15px;"></i> Kupon</span>
+          <span>Masukkan kode kupon <i data-lucide="chevron-right" style="width:13px;height:13px;vertical-align:middle;"></i></span>
+        </button>
+        <a href="{{ url_for('checkout') }}" class="btn btn-dark btn-block">Pembayaran</a>
+      </div>
+
+      {% include 'components/trust_benefits.html' %}
+    </aside>
+  </div>
+</div>
+{% endblock %}

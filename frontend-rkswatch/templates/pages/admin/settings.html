@@ -1,0 +1,80 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Pengaturan &amp; Keamanan - Admin RKSWATCH{% endblock %}
+
+{% block content %}
+<div class="settings-header">
+  <h1 class="page-title" style="font-size:24px;">Pengaturan &amp; Keamanan</h1>
+  <p class="page-subtitle">Kelola foto profil, nama tampilan, alamat email, dan kata sandi akun admin.</p>
+</div>
+
+<div class="settings-grid">
+  <section class="card settings-card settings-span-2 settings-profile-card">
+    <div class="settings-profile-info">
+      <div class="avatar-circle lg" id="adminAvatarPreview">AS</div>
+      <div>
+        <strong>Foto Profil</strong>
+        <span>Format JPG, PNG, atau WEBP, maksimal 2 MB.</span>
+      </div>
+    </div>
+    <div class="settings-profile-actions">
+      <input type="file" id="adminAvatarInput" accept="image/png,image/jpeg,image/webp" hidden>
+      <button type="button" class="btn btn-outline" id="adminAvatarBtn">Ubah Foto</button>
+    </div>
+  </section>
+
+  <section class="card settings-card">
+    <div class="settings-card-head">
+      <h3>Nama Tampilan</h3>
+      <p>Ditampilkan pada panel admin dan balasan ulasan pelanggan.</p>
+    </div>
+    <form class="settings-form" data-toast-submit="Nama tampilan admin berhasil disimpan.">
+      <div class="settings-field">
+        <label class="form-label" for="adminDisplayName">Nama Admin</label>
+        <input type="text" id="adminDisplayName" class="form-control" value="Admin RKSWATCH" required>
+      </div>
+      <div class="settings-form-footer">
+        <button type="submit" class="btn btn-dark">Simpan Nama</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card settings-card">
+    <div class="settings-card-head">
+      <h3>Ubah Email</h3>
+      <p>Digunakan untuk masuk ke panel admin dan notifikasi pesanan.</p>
+    </div>
+    <form class="settings-form" data-toast-submit="Email admin berhasil diperbarui.">
+      <div class="settings-field">
+        <label class="form-label" for="adminEmailInput">Email Aktif</label>
+        <input type="email" id="adminEmailInput" class="form-control" value="admin@rkswatch.id" required>
+      </div>
+      <div class="settings-form-footer">
+        <button type="submit" class="btn btn-dark">Simpan Email</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card settings-card settings-span-2">
+    <div class="settings-card-head">
+      <h3>Ubah Kata Sandi</h3>
+      <p>Gunakan minimal 8 karakter dengan kombinasi huruf dan angka.</p>
+    </div>
+    <form class="settings-form" data-toast-submit="Kata sandi admin berhasil diperbarui." data-reset-on-submit="true">
+      <div class="form-grid-2 settings-field">
+        <div>
+          <label class="form-label" for="adminNewPw">Kata Sandi Baru</label>
+          <input type="password" id="adminNewPw" class="form-control" placeholder="Minimal 8 karakter" minlength="8" required>
+        </div>
+        <div>
+          <label class="form-label" for="adminConfirmPw">Konfirmasi Kata Sandi</label>
+          <input type="password" id="adminConfirmPw" class="form-control" placeholder="Ulangi kata sandi baru" minlength="8" required>
+        </div>
+      </div>
+      <div class="settings-form-footer">
+        <button type="submit" class="btn btn-dark">Perbarui Kata Sandi</button>
+      </div>
+    </form>
+  </section>
+</div>
+{% endblock %}
