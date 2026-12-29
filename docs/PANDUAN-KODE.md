@@ -133,8 +133,8 @@ Tidak perlu membaca semua file. Cukup pahami bagian sendiri dan alur login di at
 **Intan - Desain UI/UX**
 - `templates/layouts/toko.html` - kerangka halaman toko (header, menu, footer)
 - `templates/_produk.html` - kartu produk; `templates/toko/detail.html` - halaman detail produk
-- `static/js/app.js` - interaksi (carousel, tab)
-- `frontend/` - prototipe UI dari Figma (asal fitur detail produk)
+- `static/js/app.js` - interaksi (carousel, tab); `static/js/rkswatch-gallery.js` - galeri multi-angle opsional
+- `static/images/rkswatch/` - aset logo dan foto sudut pandang produk RKSWATCH
 - Konsep: `{% extends %}`, `{% block %}`, macro, `url_for(...)`, Tailwind CSS
 
 **Yudha - Ketua tim, Frontend, Infrastruktur**

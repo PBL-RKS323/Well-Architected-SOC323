@@ -1,41 +1,45 @@
-# Panduan Komponen Desain Antarmuka
-Disusun oleh: **Intan Sri Diana** (Desain UI/UX)
+# Panduan Komponen Desain Antarmuka RKSWATCH
+
+Disusun oleh: **Intan Sri Diana** (Frontend dan Desain UI/UX)
 Proyek: PBL Rekayasa Keamanan Siber (RKS 323), Politeknik Negeri Batam
 
 ---
 
-## 1. Palet Warna e-shop. & Aksesibilitas
+## 1. Palet Warna RKSWATCH & Aksesibilitas
 
-Seluruh palet warna dikonfigurasikan melalui browser engine **Tailwind CSS v4** (`@theme`) dan telah terverifikasi memenuhi standar rasio kontras **WCAG 2.1 level AA**:
+Seluruh palet warna dikonfigurasikan melalui **Tailwind CSS v4** (`@theme`) di `templates/base.html`:
 
-- **Brand Coral (`#F05537`)**: Warna aksi utama e-shop (tombol CTA, badge diskon, active indicator, logo).
-- **Brand Coral Dark (`#D94426`)**: Keadaan hover dan interaksi aktif untuk memberikan feedback taktil visual.
-- **Brand Soft Peach (`#FFF2EE`)**: Latar belakang chip kategori, highlight kupon, dan badge penawaran.
-- **Ink Primary (`#1A1D20`)**: Warna teks utama berlatar putih dengan tingkat keterbacaan tinggi.
-- **Muted Slate (`#71777D`)**: Warna label form, teks sekunder, spesifikasi, dan metadata tanggal.
-- **Soft Light (`#F8F9FA`)**: Latar belakang halaman untuk kesan modern, bersih, dan meminimalkan silau mata.
+- **Brand Blue (`#0A66C2`)**: Warna aksen utama RKSWATCH (indikator aktif, badge diskon, link aksi, dan fokus input).
+- **Brand Blue Dark (`#084D93`)**: Warna hover untuk aksi beraksen biru.
+- **Brand Soft (`#EBF3FE`)**: Latar belakang chip kategori, badge koleksi, dan menu aktif sidebar admin.
+- **Dark Primary (`#141414`)**: Warna tombol CTA utama (Lihat Produk, Keranjang, Masuk) dengan hover `#27272A`.
+- **Price Amber (`#B45309`)**: Warna penegasan harga produk.
+- **Ink Primary (`#111827`)**: Warna teks utama berlatar putih.
+- **Muted Slate (`#6B7280`)**: Warna label form, teks sekunder, spesifikasi, dan metadata tanggal.
+- **Soft Light (`#F7F8FA`)**: Latar belakang halaman untuk kesan minimalis dan bersih.
+- **Coral Alert (`#DC2626`)**: Warna pesan galat validasi, stok habis, dan tindakan hapus.
 
 ---
 
 ## 2. Tipografi & Skala Hirarki
 
-- **Heading & Logo**: Menggunakan font **Plus Jakarta Sans** (bobot 700 & 800) untuk memberikan kesan modern, dinamis, dan tegas pada judul produk serta header halaman.
-- **Body, Form & Spesifikasi**: Menggunakan font **Inter** (bobot 400, 500, 600) untuk menjamin legibilitas optimal pada deskripsi panjang, checkout, dan rincian transaksi.
+- **Display & Body**: Menggunakan font **Inter** (bobot 400, 500, 600, 700, 800) agar seluruh halaman toko, form, dan panel admin konsisten dan mudah dibaca.
 
 ---
 
-## 3. Komponen Antarmuka e-shop Utama
+## 3. Komponen Antarmuka RKSWATCH Utama
 
-1. **Top Utility Bar & Brand Navbar**:
-   - Menampilkan kontak layanan bantuan, garansi resmi 100%, navigasi cepat, dan pencarian kategori cerdas.
-2. **Kartu Produk Dinamis**:
-   - Rasio gambar `aspect-square` dengan hover zoom halus (`scale-105`).
-   - Tombol wishlist/favorit berbentuk floating heart di pojok kanan atas.
-   - Badge persentase diskon (`-X%`) berlatar coral kontras.
-   - Tombol floating tambah keranjang bulat di pojok kartu.
-3. **Komponen Kupon & Voucher Checkout**:
-   - Input voucher terintegrasi dengan validasi asinkronus (AJAX) dan badge diskon interaktif.
-4. **Halaman Profil Terpadu & Keamanan**:
-   - Layout 4-tab intuitif: Biodata Pengguna, Riwayat Pesanan dengan visual stepper 5 tahap, Alamat Pengiriman, dan Pusat Keamanan Akun (Password Strength Meter real-time + Security Log).
-5. **Footer Partner 16 Badge**:
-   - Grid terstruktur 5 kolom yang menampilkan badge resmi metode pembayaran instan (BCA, Mandiri, BRI, BNI, QRIS, GoPay, OVO, DANA) dan mitra logistik tepercaya (JNE, SiCepat, J&T, Paxel, POS Indonesia, Anteraja, Ninja Xpress, Wahana).
+1. **Navbar Sticky Minimalis (`templates/layouts/toko.html`)**:
+   - Menampilkan logo resmi RKSWATCH (`static/images/rkswatch/logo.png`), navigasi utama, kolom pencarian, tombol favorit, keranjang, dan menu akun.
+2. **Kartu Produk (`templates/_produk.html`)**:
+   - Rasio gambar `aspect-square` dengan `object-contain` di dalam wadah putih `rounded-2xl`.
+   - Badge diskon (`-X%`) atau status `Habis`, tombol favorit, harga berwarna amber (`text-price`), dan tombol tambah keranjang bulat berwarna gelap (`bg-dark`).
+   - Mendukung fallback `produk.swatches` untuk pilihan warna saat backend menyediakannya.
+3. **Halaman Detail Produk (`templates/toko/detail.html`)**:
+   - Layout dua kolom proporsional (*one-screen desktop*) dengan galeri putih di kiri dan informasi produk serta kontrol pembelian di kanan.
+   - Mendukung fallback multi-angle (`produk.gallery`), `produk.swatches`, dan `produk.highlights`. Lihat [docs/FRONTEND-KEBUTUHAN-BACKEND.md](FRONTEND-KEBUTUHAN-BACKEND.md).
+   - Tab `Deskripsi`, `Spesifikasi`, dan `Pengiriman & Garansi` di bawah area utama, diikuti ulasan pembeli dan produk terkait.
+4. **Footer Partner**:
+   - Grid metode pembayaran dan jasa pengiriman menggunakan aset lokal `static/images/footer/`.
+5. **Panel Admin (`templates/layouts/admin.html`)**:
+   - Sidebar bersih dengan logo RKSWATCH tanpa sublabel tambahan, indikator menu aktif biru lembut (`#EBF3FE` / `#0A66C2`), serta navigasi responsif untuk perangkat seluler.
