@@ -23,6 +23,12 @@ from helpers.waktu import format_tanggal, format_hari  # noqa: E402
 from middlewares.auth_middleware import init_auth_middleware  # noqa: E402
 from models import db  # noqa: E402
 from models.produk import Produk  # noqa: E402,F401  (wajib diimpor agar terbaca oleh migrasi)
+from models.produk_galeri import ProdukGaleri  # noqa: E402,F401
+from models.produk_warna import ProdukWarna  # noqa: E402,F401
+from models.produk_warna_galeri import ProdukWarnaGaleri  # noqa: E402,F401
+from models.produk_ukuran import ProdukUkuran  # noqa: E402,F401
+from models.produk_highlight import ProdukHighlight  # noqa: E402,F401
+from models.faq import Faq  # noqa: E402,F401
 from models.keranjang import KeranjangItem  # noqa: E402,F401
 from models.pesanan import Pesanan, PesananItem, PesananRiwayat  # noqa: E402,F401
 from models.alamat import Alamat  # noqa: E402,F401

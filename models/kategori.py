@@ -10,6 +10,8 @@ class Kategori(db.Model):
     slug = db.Column(db.String(60), nullable=False, unique=True, index=True)
     ikon = db.Column(db.String(50), nullable=True, default="grid")
     deskripsi = db.Column(db.String(255), nullable=True)
+    deskripsi_singkat = db.Column(db.String(120), nullable=True)
+    gambar = db.Column(db.String(255), nullable=True)  # path relatif terhadap static/, mis. images/rkswatch/...
     urutan = db.Column(db.Integer, nullable=False, default=0)
     aktif = db.Column(db.Boolean, nullable=False, default=True, server_default=db.true())
     created_at = db.Column(db.DateTime, nullable=False, default=utcnow)
