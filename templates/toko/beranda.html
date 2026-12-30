@@ -18,7 +18,7 @@
 
     <!-- HERO CAROUSEL SECTION: RKSWATCH SPLIT-CIRCLE EDITORIAL -->
     {% if unggulan %}
-    <section class="hero-editorial" id="heroCarousel" aria-label="Produk unggulan" aria-roledescription="carousel"
+    <section class="hero-editorial" id="heroCarousel" data-carousel aria-label="Produk unggulan" aria-roledescription="carousel"
              style="--hero-accent: #28C7D9; --arch-top: #E3ECF3; --arch-bottom: #B9CBD9; --arch-edge: #DCE6EF;">
         <div class="hero-editorial-watermark" aria-hidden="true">{{ app_name }}</div>
 
@@ -81,6 +81,8 @@
             <div class="hero-editorial-copy">
                 {% for p in unggulan %}
                 <div class="hero-copy-slide{% if loop.first %} active{% endif %}"
+                     role="group" aria-roledescription="slide"
+                     aria-label="{{ loop.index }} dari {{ unggulan | length }}"
                      aria-hidden="{{ 'false' if loop.first else 'true' }}">
                     <div class="hero-cat-rail" aria-hidden="true">
                         <span>{{ p.kategori }}</span>
