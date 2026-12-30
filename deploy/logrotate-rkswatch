@@ -1,0 +1,11 @@
+# Salin ke /etc/logrotate.d/rkswatch
+# Ganti `rkswatch rkswatch` dengan user:group yang menjalankan aplikasi di /opt/rkswatch.
+/opt/rkswatch/logs/security.log {
+    daily
+    rotate 14
+    compress
+    missingok
+    notifempty
+    copytruncate
+    su rkswatch rkswatch
+}

@@ -1,0 +1,29 @@
+# Salin ke /etc/systemd/system/rkswatch.service
+# Ganti User/Group dengan akun Linux yang memiliki folder /opt/rkswatch (cek dengan `whoami`).
+# Gunicorn hanya mendengar di 127.0.0.1:8100; akses publik lewat Nginx (port 80/443).
+[Unit]
+Description=RKSWATCH (Flask + Gunicorn)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=rkswatch
+Group=rkswatch
+WorkingDirectory=/opt/rkswatch
+EnvironmentFile=/opt/rkswatch/.env
+ExecStart=/opt/rkswatch/.venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8100 --access-logfile - "app:create_app()"
+Restart=on-failure
+RestartSec=3
+# Pembatasan dasar: proses tidak bisa menulis di luar folder aplikasi & /tmp
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+ReadWritePaths=/opt/rkswatch/logs /opt/rkswatch/instance /opt/rkswatch/static/uploads
+
+[Install]
+WantedBy=multi-user.target
