@@ -36,6 +36,7 @@
         .scrollbar-none::-webkit-scrollbar { display: none; }
     </style>
     <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+    {% block head %}{% endblock %}
 </head>
 <body class="bg-soft text-ink font-sans antialiased min-h-screen {% block body_class %}{% endblock %}">
     {% if config.DEMO_MODE %}

@@ -216,6 +216,9 @@ document.addEventListener("keydown", function (e) { if (e.key === "Tab") { pakai
 document.addEventListener("pointerdown", function () { pakaiKeyboard = false; });
 document.querySelectorAll("[data-carousel]").forEach(function (carousel) {
     const track = carousel.querySelector("[data-carousel-track]");
+    if (!track) {
+        return;
+    }
     const dots = carousel.querySelectorAll("[data-carousel-dot]");
     const posisi = function () { return Math.round(track.scrollLeft / track.clientWidth); };
     let indeks = 0;       // slide tujuan (dipakai selama animasi, saat scrollLeft masih di tengah jalan)
