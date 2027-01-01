@@ -3,105 +3,144 @@
 {% from 'admin/pesanan/_tabel.html' import tabel_pesanan %}
 {% block title %}Dasbor Admin - {{ app_name }}{% endblock %}
 {% block content %}
-<div class="flex flex-wrap items-end justify-between gap-4 mb-8">
-    <div>
-        <h1 class="font-display text-3xl font-extrabold">{{ sapaan }}, {{ admin.nama_panggilan }}</h1>
-        <p class="text-muted mt-1">Dashboard Admin &middot; perkembangan terkini di toko hari ini.</p>
+<!-- HERO BAR PUTIH -->
+<div class="bg-white border border-slate-200 rounded-2xl px-6 py-5 mb-5 flex flex-wrap items-center justify-between gap-4">
+    <div class="min-w-0">
+        <span class="text-[11px] font-bold uppercase tracking-[0.06em] text-brand">Ringkasan Toko</span>
+        <h1 class="font-display text-2xl font-extrabold text-ink mt-1">{{ sapaan }}, {{ admin.nama_panggilan }}</h1>
+        <p class="text-[13px] text-muted mt-0.5">Dashboard Admin &middot; Pantau penjualan, status pesanan, dan stok perangkat {{ app_name }} hari ini.</p>
     </div>
-    <div class="flex flex-wrap gap-3">
+    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
         {% if current_user.punya_izin('lihat_laporan') %}
-        <a href="{{ url_for('admin.laporan') }}" class="inline-flex items-center gap-2 bg-white border border-slate-200 hover:border-brand hover:text-brand font-medium px-5 py-3 rounded-full">
-            {{ icon('chart-column', 'w-5 h-5') }} Laporan Transaksi
+        <a href="{{ url_for('admin.laporan') }}"
+           class="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-white border border-slate-200 hover:bg-soft text-ink text-xs sm:text-sm font-semibold transition">
+            {{ icon('chart-column', 'w-4 h-4') }} Laporan Transaksi
         </a>
         {% endif %}
-        <a href="{{ url_for('admin.produk_tambah') }}" class="inline-flex items-center gap-2 bg-brand hover:bg-brand-dark text-white font-medium px-5 py-3 rounded-full">
-            {{ icon('plus', 'w-5 h-5') }} Tambah Produk
+        <a href="{{ url_for('admin.produk_tambah') }}"
+           class="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-dark hover:bg-dark-hover text-white text-xs sm:text-sm font-semibold transition">
+            {{ icon('plus', 'w-4 h-4') }} Tambah Produk
         </a>
     </div>
 </div>
 
-<div class="grid grid-cols-2 xl:grid-cols-4 gap-4 lg:gap-5 mb-8">
-    {% set kartu_utama = ('Total Pendapatan', stats.pendapatan | rupiah, 'banknote', 'bg-brand-soft text-brand', 'dari ' ~ stats.pesanan_lunas ~ ' pesanan lunas')
+<!-- 4 KARTU KPI -->
+<div class="grid grid-cols-2 xl:grid-cols-4 gap-4 mb-5">
+    {% set kartu_utama = ('Total Pendapatan', stats.pendapatan | rupiah, 'banknote', 'dari ' ~ stats.pesanan_lunas ~ ' pesanan lunas', 'normal')
         if current_user.punya_izin('lihat_laporan')
-        else ('Pesanan Lunas', stats.pesanan_lunas, 'circle-check', 'bg-brand-soft text-brand', 'pembayaran sudah diterima') %}
+        else ('Pesanan Lunas', stats.pesanan_lunas, 'circle-check', 'pembayaran sudah diterima', 'normal') %}
     {% set kartu_stat = [
         kartu_utama,
-        ('Total Pesanan', stats.total_pesanan, 'shopping-bag', 'bg-peach text-coral', 'tidak termasuk yang batal'),
-        ('Customer Terdaftar', stats.total_customer, 'users', 'bg-amber-100 text-amber-700', 'akun pelanggan'),
-        ('Total Produk', stats.total_produk, 'package', 'bg-brand-soft text-brand', 'di katalog'),
+        ('Total Pesanan', stats.total_pesanan, 'shopping-bag', stats.perlu_dikirim ~ ' pesanan perlu diproses', 'green'),
+        ('Customer Terdaftar', stats.total_customer, 'users', 'akun pelanggan aktif', 'normal'),
+        ('Total Produk', stats.total_produk, 'watch', stats.stok_menipis ~ ' produk stok menipis', 'orange'),
     ] %}
-    {# Pendapatan jadi fokus utama (satu kartu biru penuh), kartu lain netral #}
-    {% for label, nilai, ic, warna, ket in kartu_stat %}
-    <div class="rounded-2xl p-5 {{ 'col-span-2 xl:col-span-1 bg-brand text-white' if loop.first else 'bg-white border border-slate-100' }}">
-        <div class="flex items-start justify-between">
-            <p class="text-sm {{ 'text-white' if loop.first else 'text-muted' }}">{{ label }}</p>
-            <span class="w-10 h-10 rounded-xl flex items-center justify-center {{ 'bg-white/15 text-white' if loop.first else warna }}">{{ icon(ic, 'w-5 h-5') }}</span>
+    {% for label, nilai, ic, ket, tone in kartu_stat %}
+    <div class="rounded-2xl p-5 min-h-[128px] flex flex-col justify-between {{ 'col-span-2 xl:col-span-1 bg-brand border border-brand text-white' if loop.first else 'bg-white border border-slate-200' }}">
+        <div class="flex items-center justify-between gap-2">
+            <span class="text-[12.5px] font-medium {{ 'text-white/90' if loop.first else 'text-muted' }}">{{ label }}</span>
+            <span class="w-[34px] h-[34px] rounded-lg flex items-center justify-center shrink-0 {{ 'bg-white/20 text-white' if loop.first else ('bg-brand-soft text-brand' if loop.index == 2 else 'bg-soft text-ink') }}">
+                {{ icon(ic, 'w-[17px] h-[17px]') }}
+            </span>
         </div>
-        <p class="font-display text-2xl xl:text-3xl font-extrabold mt-4 whitespace-nowrap">{{ nilai }}</p>
-        <p class="text-xs mt-1 {{ 'text-white' if loop.first else 'text-muted' }}">{{ ket }}</p>
+        <div class="font-display text-2xl xl:text-[26px] font-extrabold tracking-tight my-2 whitespace-nowrap">{{ nilai }}</div>
+        <div class="text-xs {{ 'text-white/90' if loop.first else ('text-emerald-700 font-semibold' if tone == 'green' and stats.perlu_dikirim else ('text-price font-semibold' if tone == 'orange' and stats.stok_menipis else 'text-muted')) }}">{{ ket }}</div>
     </div>
     {% endfor %}
 </div>
 
-<div class="grid xl:grid-cols-3 gap-5 mb-8">
-    <section class="xl:col-span-2">
-        <h2 class="font-display text-lg font-bold">Status Operasional Toko</h2>
-        <p class="text-sm text-muted mb-4">Pesanan dan stok yang perlu ditindaklanjuti.</p>
-        <div class="grid grid-cols-2 gap-3 sm:gap-4">
-            {% set operasional = [
-                ('wallet', 'bg-brand-soft text-brand', stats.perlu_verifikasi, 'Pesanan', 'Menunggu verifikasi pembayaran', 'Tinjau Bukti', url_for('admin.pesanan', tab='verifikasi'), 'text-brand'),
-                ('truck', 'bg-brand-soft text-brand', stats.perlu_dikirim, 'Pesanan', 'Sudah dibayar, perlu dikemas & dikirim', 'Proses Pesanan', url_for('admin.pesanan', tab='diproses'), 'text-brand'),
-                ('triangle-alert', 'bg-red-50 text-coral', stats.stok_menipis, 'Produk', 'Stok menipis (5 unit atau kurang) / habis', 'Restok Sekarang', url_for('admin.produk'), 'text-coral'),
-                ('message-square', 'bg-amber-100 text-amber-700', stats.ulasan_belum_dibalas, 'Ulasan', 'Ulasan pelanggan yang belum dibalas toko', 'Balas Ulasan', url_for('admin.ulasan', filter='belum_dibalas'), 'text-brand'),
-            ] %}
-            {% for ic, warna, angka, satuan, ket, link_label, link, warna_link in operasional %}
-            <div class="bg-white border border-slate-100 rounded-2xl p-4 sm:p-5 flex flex-col">
-                <span class="w-10 h-10 rounded-xl flex items-center justify-center {{ warna }}">{{ icon(ic, 'w-5 h-5') }}</span>
-                <p class="font-display text-xl sm:text-2xl font-extrabold mt-4">{{ angka }} {{ satuan }}</p>
-                <p class="text-sm text-muted mt-1 flex-1">{{ ket }}</p>
-                <a href="{{ link }}" class="flex items-center min-h-11 mt-3 border-t border-slate-100 text-sm font-semibold {{ warna_link }}">{{ link_label }}</a>
+<!-- STATUS OPERASIONAL + PRODUK TERLARIS & STOK MENIPIS -->
+<div class="grid xl:grid-cols-[1.45fr_1fr] gap-4 mb-5 items-start">
+    <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-[22px]">
+        <div class="flex items-start justify-between gap-3">
+            <div>
+                <h2 class="font-display text-[17px] font-extrabold text-ink">Status Operasional Toko</h2>
+                <p class="text-[12.5px] text-muted mt-0.5">Tindakan cepat yang perlu perhatian hari ini</p>
             </div>
+            <span class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full bg-brand-soft border border-blue-200 text-brand text-[11px] font-semibold">Aktif</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+            {% set operasional = [
+                ('shield-check', 'bg-brand-soft text-brand', 'text-ink', stats.perlu_verifikasi, 'Menunggu verifikasi pembayaran', 'Periksa bukti transfer masuk', url_for('admin.pesanan', tab='verifikasi')),
+                ('truck', 'bg-brand-soft text-brand', 'text-ink', stats.perlu_dikirim, 'Perlu dikemas & dikirim', 'Siapkan resi pengiriman kurir', url_for('admin.pesanan', tab='diproses')),
+                ('triangle-alert', 'bg-amber-50 text-amber-600', 'text-price', stats.stok_menipis, 'Stok menipis', 'Segera lakukan restok unit', url_for('admin.produk')),
+                ('message-square', 'bg-slate-200/70 text-ink', 'text-ink', stats.ulasan_belum_dibalas, 'Ulasan belum dibalas', 'Tanggapi ulasan pembeli', url_for('admin.ulasan', filter='belum_dibalas')),
+            ] %}
+            {% for ic, icon_cls, count_cls, angka, judul, sub, link in operasional %}
+            <a href="{{ link }}" class="bg-soft border border-slate-200 hover:border-brand/50 rounded-xl p-4 flex flex-col gap-2.5 transition group">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="w-[34px] h-[34px] rounded-lg flex items-center justify-center {{ icon_cls }}">
+                        {{ icon(ic, 'w-[17px] h-[17px]') }}
+                    </span>
+                    <span class="font-display text-[22px] font-extrabold {{ count_cls }}">{{ angka }}</span>
+                </div>
+                <div>
+                    <strong class="block text-[13.5px] font-bold text-ink group-hover:text-brand transition">{{ judul }}</strong>
+                    <span class="block text-xs text-muted mt-0.5">{{ sub }}</span>
+                </div>
+            </a>
             {% endfor %}
         </div>
     </section>
 
-    <section class="bg-white border border-slate-100 rounded-2xl p-5">
-        <h2 class="font-display text-lg font-bold">Produk Terlaris</h2>
-        <p class="text-sm text-muted">Pendapatan tertinggi dari pesanan lunas.</p>
-        <ul class="mt-4 divide-y divide-slate-100">
-            {% for t in terlaris %}
-            <li class="flex items-center justify-between gap-3 py-3">
-                <span class="min-w-0">
-                    <span class="block font-semibold truncate">{{ t.nama_produk }}</span>
-                    <span class="block text-xs text-muted">{{ t.terjual }} terjual &middot; {{ t.merek }}</span>
-                </span>
-                {% if current_user.punya_izin('lihat_laporan') %}<span class="font-semibold whitespace-nowrap">{{ t.pendapatan | rupiah }}</span>{% endif %}
-            </li>
-            {% else %}
-            <li class="py-8 text-center text-sm text-muted">Belum ada pesanan lunas.</li>
-            {% endfor %}
-        </ul>
-        {% if stok_menipis %}
-        <div class="mt-3 pt-3 border-t border-slate-100">
-            <p class="text-xs font-bold tracking-wider text-muted mb-2">STOK MENIPIS</p>
-            {% for produk in stok_menipis %}
-            <p class="flex items-center justify-between text-sm py-1">
-                <span class="truncate pr-3">{{ produk.nama_produk }}</span>
-                <span class="shrink-0 text-xs font-semibold px-2 py-0.5 rounded-full {{ 'bg-red-50 text-coral' if produk.stok == 0 else 'bg-amber-50 text-amber-700' }}">{{ 'Habis' if produk.stok == 0 else produk.stok ~ ' unit' }}</span>
-            </p>
-            {% endfor %}
-        </div>
-        {% endif %}
-    </section>
+    <div class="space-y-4">
+        <section class="bg-white border border-slate-200 rounded-2xl p-5">
+            <div class="flex items-center justify-between gap-2 mb-2">
+                <h2 class="font-display text-base font-extrabold text-ink">Produk Terlaris</h2>
+                <a href="{{ url_for('admin.produk') }}" class="text-xs font-semibold text-brand hover:underline">Lihat semua</a>
+            </div>
+            <div class="divide-y divide-slate-100">
+                {% for t in terlaris %}
+                <div class="flex items-center gap-3 py-2.5">
+                    {% if t.gambar is defined and t.gambar %}
+                    <img src="{{ url_for('static', filename='uploads/' ~ t.gambar) }}" alt="{{ t.nama_produk }}"
+                         class="w-11 h-11 rounded-lg bg-soft border border-slate-100 object-contain p-1 shrink-0">
+                    {% else %}
+                    <span class="w-11 h-11 rounded-lg bg-soft border border-slate-100 flex items-center justify-center text-muted shrink-0">
+                        {{ icon('watch', 'w-5 h-5') }}
+                    </span>
+                    {% endif %}
+                    <div class="min-w-0 flex-1">
+                        <strong class="block text-[13px] font-bold text-ink truncate">{{ t.nama_produk }}</strong>
+                        <span class="block text-[11.5px] text-muted">{{ t.terjual }} terjual &middot; {{ t.merek }}</span>
+                    </div>
+                    {% if current_user.punya_izin('lihat_laporan') %}
+                    <span class="text-[13px] font-bold text-ink whitespace-nowrap">{{ t.pendapatan | rupiah }}</span>
+                    {% endif %}
+                </div>
+                {% else %}
+                <p class="py-6 text-center text-xs text-muted">Belum ada pesanan lunas.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="bg-white border border-slate-200 rounded-2xl p-5">
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <h2 class="font-display text-base font-extrabold text-ink">Stok Menipis</h2>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[11px] font-semibold">Perlu Restok</span>
+            </div>
+            <div class="divide-y divide-slate-100 text-[13px]">
+                {% for produk in stok_menipis %}
+                <div class="flex items-center justify-between gap-3 py-2 first:pt-0 last:pb-0">
+                    <strong class="text-ink truncate">{{ produk.nama_produk }}</strong>
+                    <span class="shrink-0 font-bold {{ 'text-coral' if produk.stok == 0 else 'text-price' }}">
+                        {{ 'Habis' if produk.stok == 0 else 'Sisa ' ~ produk.stok ~ ' unit' }}
+                    </span>
+                </div>
+                {% else %}
+                <p class="py-3 text-center text-xs text-muted">Semua stok produk aman.</p>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
 </div>
 
-<section class="bg-white border border-slate-100 rounded-2xl overflow-hidden">
-    <div class="flex flex-wrap items-center justify-between gap-3 p-5">
-        <div>
-            <h2 class="font-display text-lg font-bold">Pesanan Terbaru</h2>
-            <p class="text-sm text-muted">Pembelian terbaru dan status pengirimannya.</p>
-        </div>
-        <a href="{{ url_for('admin.pesanan') }}" class="inline-flex items-center min-h-11 text-sm font-medium text-brand bg-brand-soft px-4 rounded-full">Lihat Semua Pesanan</a>
+<!-- PESANAN TERBARU -->
+<section class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+    <div class="flex items-center justify-between gap-3 px-5 sm:px-[22px] py-[18px] border-b border-slate-200">
+        <h2 class="font-display text-base font-extrabold text-ink">Pesanan Terbaru</h2>
+        <a href="{{ url_for('admin.pesanan') }}" class="text-[12.5px] font-semibold text-brand hover:underline">Lihat semua pesanan</a>
     </div>
     {{ tabel_pesanan(pesanan_terbaru) }}
 </section>
