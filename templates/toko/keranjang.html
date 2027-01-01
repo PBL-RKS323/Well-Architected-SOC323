@@ -125,10 +125,10 @@
             </section>
 
             {% if rekomendasi %}
-            <section class="pt-4 space-y-4">
-                <h2 class="font-display text-lg font-extrabold text-ink">Anda mungkin juga suka</h2>
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                    {% for p in rekomendasi[:3] %}{{ kartu(p) }}{% endfor %}
+            <section class="pt-5 space-y-4">
+                <h2 class="font-display text-lg font-extrabold text-ink text-center">Anda mungkin juga suka</h2>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5">
+                    {% for p in rekomendasi %}{{ kartu(p) }}{% endfor %}
                 </div>
             </section>
             {% endif %}

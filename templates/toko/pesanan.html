@@ -97,26 +97,33 @@
 
         <!-- TOMBOL AKSI -->
         <div class="pt-3 mt-3 border-t border-slate-100 flex flex-wrap items-center justify-end gap-2 text-xs">
-            <a href="{{ url_for('belanja.pesanan_detail', kode=p.kode) }}"
-               class="inline-flex items-center justify-center h-9 px-4 border border-slate-200 hover:bg-soft text-ink font-semibold rounded-xl transition">
-                Detail Pesanan
-            </a>
+            {% if p.status == 'selesai' and p.items and p.items[0].produk %}
+                <a href="{{ url_for('toko.produk_detail', produk_id=p.items[0].produk_id, _anchor='form-ulasan') }}"
+                   class="inline-flex items-center justify-center h-9 px-4 border border-slate-300 hover:bg-soft text-ink font-semibold rounded-full transition">
+                    Beri Ulasan
+                </a>
+            {% else %}
+                <a href="{{ url_for('belanja.pesanan_detail', kode=p.kode) }}"
+                   class="inline-flex items-center justify-center h-9 px-4 border border-slate-300 hover:bg-soft text-ink font-semibold rounded-full transition">
+                    Detail Pesanan
+                </a>
+            {% endif %}
             {% if p.status == 'menunggu_pembayaran' %}
                 <a href="{{ url_for('belanja.pesanan_detail', kode=p.kode) }}#bayar"
-                   class="inline-flex items-center justify-center h-9 px-5 bg-dark hover:bg-dark-hover text-white font-semibold rounded-xl transition">
+                   class="inline-flex items-center justify-center h-9 px-5 bg-dark hover:bg-dark-hover text-white font-semibold rounded-full transition">
                     Bayar Sekarang
                 </a>
             {% elif p.status in ['selesai', 'dibatalkan'] %}
                 <form action="{{ url_for('belanja.pesanan_beli_lagi', kode=p.kode) }}" method="POST">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <button type="submit"
-                            class="inline-flex items-center justify-center h-9 px-5 bg-dark hover:bg-dark-hover text-white font-semibold rounded-xl transition cursor-pointer">
+                            class="inline-flex items-center justify-center h-9 px-5 bg-dark hover:bg-dark-hover text-white font-semibold rounded-full transition cursor-pointer">
                         Beli Lagi
                     </button>
                 </form>
             {% else %}
                 <a href="{{ url_for('belanja.pesanan_detail', kode=p.kode) }}#lacak"
-                   class="inline-flex items-center justify-center h-9 px-5 bg-dark hover:bg-dark-hover text-white font-semibold rounded-xl transition">
+                   class="inline-flex items-center justify-center h-9 px-5 bg-dark hover:bg-dark-hover text-white font-semibold rounded-full transition">
                     Lacak
                 </a>
             {% endif %}
