@@ -620,3 +620,16 @@ document.querySelectorAll("[data-nav-dropdown-wrap]").forEach(function (wrap) {
         });
     }
 })();
+
+// Auto-submit form unggah foto profil (tanpa inline onchange agar patuh CSP)
+document.addEventListener("change", function (event) {
+    const target = event.target;
+    const formId = target && target.dataset ? target.dataset.autoSubmit : "";
+    if (!formId) {
+        return;
+    }
+    const form = document.getElementById(formId);
+    if (form && target.files && target.files.length) {
+        form.submit();
+    }
+});
