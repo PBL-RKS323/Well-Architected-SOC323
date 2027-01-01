@@ -633,3 +633,57 @@ document.addEventListener("change", function (event) {
         form.submit();
     }
 });
+
+// Search bar overlay pada navbar RKSWATCH (buka/tutup + Escape)
+(function () {
+    const toggle = document.getElementById("searchToggleBtn");
+    const overlay = document.getElementById("searchOverlay");
+    if (!toggle || !overlay) {
+        return;
+    }
+    const input = overlay.querySelector('input[type="search"]');
+
+    function setOpen(show) {
+        overlay.classList.toggle("hidden", !show);
+        toggle.setAttribute("aria-expanded", String(show));
+        if (show && input) {
+            input.focus();
+        }
+    }
+
+    toggle.addEventListener("click", function () {
+        setOpen(overlay.classList.contains("hidden"));
+    });
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !overlay.classList.contains("hidden")) {
+            setOpen(false);
+            toggle.focus();
+        }
+    });
+})();
+
+// Auto-submit form saat dropdown Urutkan berubah (CSP-safe)
+document.addEventListener("change", function (event) {
+    const target = event.target;
+    const formId = target && target.dataset ? target.dataset.autoSubmitForm : "";
+    if (!formId) {
+        return;
+    }
+    const form = document.getElementById(formId);
+    if (form) {
+        form.submit();
+    }
+});
+
+// Simulasi form informasi/newsletter di footer RKSWATCH
+document.querySelectorAll("[data-newsletter-demo-form]").forEach(function (form) {
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const notice = form.parentElement.querySelector("[data-newsletter-demo-notice]");
+        if (notice) {
+            notice.textContent = "Terima kasih! Email Anda tercatat (simulasi toko demo).";
+            notice.classList.remove("hidden");
+        }
+        form.reset();
+    });
+});

@@ -273,6 +273,38 @@
     </section>
     {% endfor %}
 
+    <!-- PRODUK TERLARIS -->
+    {% if unggulan %}
+    <section class="space-y-5">
+        <div>
+            <h2 class="font-display text-xl md:text-2xl font-extrabold text-ink">Produk Terlaris</h2>
+            <p class="text-xs sm:text-sm text-muted mt-1">Pilihan terfavorit pelanggan {{ app_name }} bulan ini.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
+            {% for p in unggulan[:3] %}
+            <a href="{{ url_for('toko.produk_detail', produk_id=p.id) }}"
+               class="bg-white border border-slate-200 rounded-2xl p-4 flex items-center gap-4 hover:border-brand hover:-translate-y-0.5 hover:shadow-md transition group">
+                <span class="text-2xl font-extrabold text-slate-300 tabular-nums shrink-0 w-9 text-center">
+                    {{ '%02d' | format(p.best_seller_rank if (p.best_seller_rank is defined and p.best_seller_rank) else loop.index) }}
+                </span>
+                <div class="w-20 h-20 rounded-xl bg-soft border border-slate-100 p-2 flex items-center justify-center shrink-0 overflow-hidden">
+                    <img src="{{ url_for('static', filename='uploads/' ~ p.gambar) }}" alt="{{ p.nama_produk }}"
+                         class="w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition duration-200" loading="lazy">
+                </div>
+                <div class="min-w-0 space-y-1">
+                    <strong class="block text-sm font-bold text-ink truncate group-hover:text-brand transition">{{ p.nama_produk }}</strong>
+                    <div class="flex items-center gap-1.5 text-xs text-muted">
+                        {{ icon('star', 'w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0') }}
+                        <span class="truncate">{{ p.kategori }}</span>
+                    </div>
+                    <span class="block text-sm font-bold text-price">{{ p.harga | rupiah }}</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
     <!-- CAMPAIGN BANNER -->
     <section class="campaign-banner">
         <img src="{{ url_for('static', filename='images/rkswatch/banners/band-pro-campaign.jpg') }}"
