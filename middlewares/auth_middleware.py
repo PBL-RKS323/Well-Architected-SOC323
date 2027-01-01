@@ -12,6 +12,7 @@ from models.user import User
 PUBLIC_ENDPOINTS = {
     "static",
     "toko.beranda", "toko.jelajah", "toko.produk_detail", "toko.kredit_foto", "toko.syarat_ketentuan", "toko.privasi",
+    "toko.tentang", "toko.bantuan",
     "auth.login", "auth.register", "auth.verifikasi_kode", "auth.verifikasi_kirim_ulang",
     "auth.lupa_password", "auth.lupa_password_kode", "auth.lupa_password_kirim_ulang",
     "auth.login_google", "auth.login_google_callback",

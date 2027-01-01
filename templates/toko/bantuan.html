@@ -1,0 +1,31 @@
+{% extends 'layouts/toko.html' %}
+{% block title %}Bantuan - {{ app_name }}{% endblock %}
+{% block content %}
+<article class="bg-white border border-slate-100 rounded-2xl p-6 space-y-5 max-w-3xl mx-auto">
+    <h1 class="font-display text-3xl font-extrabold">Bantuan</h1>
+    <p>Panduan singkat memakai toko demo {{ app_name }}.</p>
+
+    <section class="space-y-1">
+        <h2 class="font-display font-bold">Cara berbelanja</h2>
+        <ol class="list-decimal pl-5 text-sm space-y-1">
+            <li>Buka <a href="{{ url_for('toko.jelajah') }}" class="text-brand font-semibold hover:underline">Produk</a> atau pilih kategori di beranda.</li>
+            <li>Buka detail produk, pilih warna dan ukuran, lalu tambahkan ke keranjang.</li>
+            <li>Masuk atau daftar akun, cek keranjang, lalu lanjut ke checkout.</li>
+            <li>Pilih alamat pengiriman dan metode pembayaran, kemudian unggah bukti pembayaran (simulasi).</li>
+            <li>Pantau status pesanan di menu pesanan akun.</li>
+        </ol>
+    </section>
+
+    <section class="space-y-1">
+        <h2 class="font-display font-bold">Pembayaran &amp; pengiriman</h2>
+        <p class="text-sm">Detail rekening, ongkos kirim, dan estimasi pengiriman tampil di halaman checkout. Jangan melakukan transfer sungguhan karena ini toko demo.</p>
+    </section>
+
+    <section class="space-y-1">
+        <h2 class="font-display font-bold">Pertanyaan lain</h2>
+        <p class="text-sm">Pertanyaan yang sering diajukan (garansi, kompatibilitas, ketahanan air, pengiriman) ada di bagian Pertanyaan Umum pada <a href="{{ url_for('toko.beranda') }}" class="text-brand font-semibold hover:underline">beranda</a>.</p>
+    </section>
+
+    <p class="text-xs text-muted pt-2">Baca juga <a href="{{ url_for('toko.syarat_ketentuan') }}" class="text-brand font-semibold hover:underline">Syarat &amp; Ketentuan</a> dan <a href="{{ url_for('toko.privasi') }}" class="text-brand font-semibold hover:underline">Privasi</a>.</p>
+</article>
+{% endblock %}
