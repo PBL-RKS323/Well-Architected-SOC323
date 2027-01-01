@@ -3,124 +3,99 @@
 {% block title %}Kelola Produk - {{ app_name }}{% endblock %}
 
 {% macro badge_stok(produk) %}
-<span class="inline-flex items-center text-[11px] font-bold px-2.5 py-0.5 rounded-full whitespace-nowrap border
-    {{ 'bg-red-50 border-red-200 text-coral' if produk.stok == 0 else ('bg-amber-50 border-amber-200 text-amber-700' if produk.stok <= produk.STOK_MENIPIS else 'bg-emerald-50 border-emerald-200 text-emerald-700') }}">
-    {{ 'Habis' if produk.stok == 0 else produk.stok ~ ' unit' }}
+<span class="text-xs font-semibold px-2.5 py-1 rounded-full whitespace-nowrap
+    {{ 'bg-red-50 text-coral' if produk.stok == 0 else ('bg-amber-50 text-amber-700' if produk.stok <= produk.STOK_MENIPIS else 'bg-emerald-50 text-emerald-700') }}">
+    Stok {{ produk.stok }}
 </span>
 {% endmacro %}
 
 {% macro tombol_aksi(produk, cls="") %}
 <a href="{{ url_for('admin.produk_edit', produk_id=produk.id) }}" aria-label="Edit {{ produk.nama_produk }}"
-   class="inline-flex items-center justify-center gap-1 h-8 px-3 rounded-lg bg-white border border-slate-200 hover:bg-soft text-ink text-xs font-semibold transition {{ cls }}">
-    {{ icon('pencil', 'w-3.5 h-3.5') }} Edit
-</a>
+   class="inline-flex items-center justify-center gap-1.5 min-h-11 border border-slate-200 hover:border-brand hover:text-brand px-4 rounded-full {{ cls }}">{{ icon('pencil', 'w-4 h-4') }} Edit</a>
 <form action="{{ url_for('admin.produk_hapus', produk_id=produk.id) }}" method="POST" class="{{ cls }}"
       data-confirm="Hapus produk '{{ produk.nama_produk }}' secara permanen?">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <button type="submit" aria-label="Hapus {{ produk.nama_produk }}"
-            class="w-full inline-flex items-center justify-center gap-1 h-8 px-3 rounded-lg bg-white border border-slate-200 hover:border-red-200 hover:bg-red-50 text-coral text-xs font-semibold cursor-pointer transition">
-        {{ icon('trash-2', 'w-3.5 h-3.5') }} Hapus
-    </button>
+            class="w-full inline-flex items-center justify-center gap-1.5 min-h-11 bg-red-50 hover:bg-red-100 text-coral px-4 rounded-full cursor-pointer">{{ icon('trash-2', 'w-4 h-4') }} Hapus</button>
 </form>
 {% endmacro %}
 
 {% block content %}
-<div class="flex flex-wrap items-start justify-between gap-4 mb-5">
+<div class="flex flex-wrap items-end justify-between gap-4 mb-6">
     <div>
-        <h1 class="font-display text-2xl font-extrabold text-ink">Manajemen Produk</h1>
-        <p class="text-[13px] text-muted mt-0.5">Kelola katalog smartwatch, kategori, harga, dan ketersediaan stok {{ app_name }} &middot; {{ halaman.total }} produk{{ ' untuk pencarian "' ~ q ~ '"' if q }}.</p>
+        <h1 class="font-display text-2xl lg:text-3xl font-extrabold">Produk</h1>
+        <p class="text-muted mt-1">{{ halaman.total }} produk{{ ' untuk pencarian "' ~ q ~ '"' if q }}</p>
     </div>
-    <a href="{{ url_for('admin.produk_tambah') }}"
-       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl bg-dark hover:bg-dark-hover text-white text-xs sm:text-sm font-semibold transition">
-        {{ icon('plus', 'w-4 h-4') }} Tambah Produk
+    <a href="{{ url_for('admin.produk_tambah') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand hover:bg-brand-dark text-white font-medium px-5 py-3 rounded-full">
+        {{ icon('plus', 'w-5 h-5') }} Tambah Produk
     </a>
 </div>
 
 <form method="GET" class="lg:hidden relative mb-4">
-    <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted pointer-events-none">{{ icon('search', 'w-4 h-4') }}</span>
+    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-muted">{{ icon('search', 'w-4 h-4') }}</span>
     <input type="search" name="q" value="{{ q }}" placeholder="Cari produk..." aria-label="Cari produk"
-           class="w-full h-10 bg-white border border-slate-200 rounded-xl pl-10 pr-4 text-sm outline-none focus:outline-none focus:ring-0 focus:border-brand">
+           class="w-full bg-white border border-slate-100 rounded-full pl-11 pr-4 py-3 text-sm">
 </form>
 
 {% if not produk_list %}
-<div class="bg-white border border-slate-200 rounded-2xl px-5 py-12 text-center text-sm text-muted">
+<p class="bg-white border border-slate-100 rounded-2xl px-5 py-10 text-center text-muted">
     {{ 'Tidak ada produk yang cocok.' if q else 'Belum ada produk. Klik "Tambah Produk".' }}
-</div>
+</p>
 {% else %}
-{# HP & tablet: kartu #}
+{# HP & tablet: kartu, semua info dan tombol terlihat tanpa digeser #}
 <ul class="lg:hidden space-y-3">
     {% for produk in produk_list %}
-    <li class="bg-white border border-slate-200 rounded-2xl p-3.5">
+    <li class="bg-white border border-slate-100 rounded-2xl p-3">
         <div class="flex gap-3">
-            <img src="{{ url_for('static', filename='uploads/' ~ produk.gambar) }}" alt=""
-                 class="w-16 h-16 shrink-0 object-contain p-1 bg-soft rounded-lg border border-slate-100">
+            <img src="{{ url_for('static', filename='uploads/' ~ produk.gambar) }}" alt="" class="w-16 h-16 shrink-0 object-cover rounded-xl border border-slate-100">
             <div class="min-w-0 flex-1">
-                <p class="text-sm font-bold text-ink leading-snug line-clamp-2">{{ produk.nama_produk }}</p>
+                <p class="font-semibold leading-snug line-clamp-2">{{ produk.nama_produk }}</p>
                 <p class="text-xs text-muted">{{ produk.merek }} &middot; {{ produk.kategori }}</p>
-                <div class="flex flex-wrap items-center gap-2 mt-1.5">
-                    <span class="text-sm font-bold text-ink">{{ produk.harga | rupiah }}</span>
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1">
+                    <span class="font-semibold">{{ produk.harga | rupiah }}</span>
                     {% if produk.diskon_persen %}<span class="text-[11px] font-bold text-coral">-{{ produk.diskon_persen }}%</span>{% endif %}
                     {{ badge_stok(produk) }}
                 </div>
             </div>
         </div>
-        <div class="grid grid-cols-2 gap-2 mt-3">{{ tombol_aksi(produk) }}</div>
+        <div class="grid grid-cols-2 gap-2 mt-3 text-sm">{{ tombol_aksi(produk) }}</div>
     </li>
     {% endfor %}
 </ul>
 
 {# Desktop: tabel #}
-<div class="hidden lg:block bg-white border border-slate-200 rounded-2xl overflow-hidden">
-    <div class="overflow-x-auto">
-        <table class="w-full text-[13.5px]">
-            <thead class="bg-soft text-muted text-[11px] font-bold uppercase tracking-wider text-left border-b border-slate-200">
-                <tr>
-                    <th class="px-5 py-3">Produk</th>
-                    <th class="px-5 py-3">Kategori</th>
-                    <th class="px-5 py-3">Harga</th>
-                    <th class="px-5 py-3">Stok</th>
-                    <th class="px-5 py-3 text-right">Aksi</th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100">
-            {% for produk in produk_list %}
-                <tr class="hover:bg-soft/60 transition">
-                    <td class="px-5 py-3">
-                        <div class="flex items-center gap-3">
-                            <img src="{{ url_for('static', filename='uploads/' ~ produk.gambar) }}" alt=""
-                                 class="w-11 h-11 object-contain p-1 bg-soft rounded-lg border border-slate-100 shrink-0">
-                            <span class="min-w-0">
-                                <span class="block font-bold text-ink truncate">{{ produk.nama_produk }}</span>
-                                <span class="block text-[11.5px] text-muted">{{ produk.sku if produk.sku is defined and produk.sku else produk.merek }}</span>
-                            </span>
-                        </div>
-                    </td>
-                    <td class="px-5 py-3 text-slate-600">{{ produk.kategori }}</td>
-                    <td class="px-5 py-3 whitespace-nowrap">
-                        <span class="font-bold text-ink">{{ produk.harga | rupiah }}</span>
-                        {% if produk.diskon_persen %}<span class="ml-1 text-[11px] font-bold text-coral">-{{ produk.diskon_persen }}%</span>{% endif %}
-                    </td>
-                    <td class="px-5 py-3">{{ badge_stok(produk) }}</td>
-                    <td class="px-5 py-3"><div class="flex justify-end gap-1.5">{{ tombol_aksi(produk) }}</div></td>
-                </tr>
-            {% endfor %}
-            </tbody>
-        </table>
-    </div>
+<div class="hidden lg:block bg-white border border-slate-100 rounded-2xl overflow-hidden">
+    <table class="w-full text-sm">
+        <thead class="bg-soft text-muted text-xs uppercase tracking-wide text-left">
+            <tr>
+                <th class="px-5 py-3">Produk</th>
+                <th class="px-5 py-3">Kategori</th>
+                <th class="px-5 py-3">Harga</th>
+                <th class="px-5 py-3">Stok</th>
+                <th class="px-5 py-3 text-right">Aksi</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+        {% for produk in produk_list %}
+            <tr>
+                <td class="px-5 py-3">
+                    <div class="flex items-center gap-3">
+                        <img src="{{ url_for('static', filename='uploads/' ~ produk.gambar) }}" alt="" class="w-12 h-12 object-cover rounded-xl border border-slate-100">
+                        <span><span class="block font-semibold">{{ produk.nama_produk }}</span><span class="block text-xs text-muted">{{ produk.merek }}</span></span>
+                    </div>
+                </td>
+                <td class="px-5 py-3 text-muted">{{ produk.kategori }}</td>
+                <td class="px-5 py-3 whitespace-nowrap">
+                    <span class="font-semibold">{{ produk.harga | rupiah }}</span>
+                    {% if produk.diskon_persen %}<span class="ml-1 text-[11px] font-bold text-coral">-{{ produk.diskon_persen }}%</span>{% endif %}
+                </td>
+                <td class="px-5 py-3">{{ badge_stok(produk) }}</td>
+                <td class="px-5 py-3"><div class="flex justify-end gap-2">{{ tombol_aksi(produk) }}</div></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
 </div>
 {% endif %}
-
-{% if halaman.pages > 1 %}
-<nav class="mt-5 flex items-center justify-center gap-2 text-xs sm:text-sm" aria-label="Halaman produk">
-    {% if halaman.has_prev %}
-    <a class="h-9 px-4 inline-flex items-center bg-white border border-slate-200 hover:bg-soft rounded-xl font-semibold transition"
-       href="{{ url_for('admin.produk', page=halaman.prev_num, q=q) }}">Sebelumnya</a>
-    {% endif %}
-    <span class="px-3 text-muted">Halaman {{ halaman.page }} dari {{ halaman.pages }}</span>
-    {% if halaman.has_next %}
-    <a class="h-9 px-4 inline-flex items-center bg-white border border-slate-200 hover:bg-soft rounded-xl font-semibold transition"
-       href="{{ url_for('admin.produk', page=halaman.next_num, q=q) }}">Selanjutnya</a>
-    {% endif %}
-</nav>
-{% endif %}
+{% if halaman.pages > 1 %}<nav class="mt-6 flex justify-center gap-2">{% if halaman.has_prev %}<a class="px-4 py-2 border rounded-full" href="{{ url_for('admin.produk', page=halaman.prev_num, q=q) }}">Sebelumnya</a>{% endif %}<span class="px-3 py-2 text-sm text-muted">Halaman {{ halaman.page }} dari {{ halaman.pages }}</span>{% if halaman.has_next %}<a class="px-4 py-2 border rounded-full" href="{{ url_for('admin.produk', page=halaman.next_num, q=q) }}">Selanjutnya</a>{% endif %}</nav>{% endif %}
 {% endblock %}

@@ -1,6 +1,6 @@
 {% extends 'layouts/toko.html' %}
 {% from '_icons.html' import icon %}
-{% from '_macros.html' import avatar %}
+{% from '_macros.html' import field, avatar %}
 {% from '_akun.html' import area_akun %}
 {% block title %}Profil Saya - {{ app_name }}{% endblock %}
 
@@ -9,295 +9,250 @@
 {% set tab = request.args.get('tab', 'profil') %}
 
 {% if tab == 'profil' %}
-<div class="space-y-4">
-    <h1 class="font-display text-2xl font-extrabold text-ink tracking-tight">Profil Saya</h1>
+<!-- SHOPEE STYLE PROFIL SAYA CARD -->
+<div class="bg-white border border-gray-200/80 rounded-xs shadow-xs p-6 md:p-8">
+    <div class="pb-4 border-b border-gray-100 mb-6">
+        <h1 class="text-lg font-medium text-gray-900">Profil Saya</h1>
+        <p class="text-xs text-gray-500 mt-1">Kelola informasi profil Anda untuk mengontrol, melindungi dan mengamankan akun</p>
+    </div>
 
-    <!-- KARTU 1: INFORMASI PRIBADI -->
-    <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-xs">
-        <div class="flex items-center justify-between gap-4 pb-5 mb-5 border-b border-slate-100 flex-wrap">
-            <div class="flex items-center gap-3.5">
-                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden shrink-0 border border-slate-200 bg-soft flex items-center justify-center">
-                    {{ avatar(current_user, 'w-full h-full object-cover text-base') }}
-                </div>
-                <div>
-                    <strong class="block text-base font-bold text-ink">Informasi Pribadi</strong>
-                    <span class="block text-xs text-muted mt-0.5">Format JPG atau PNG, maksimal 2 MB.</span>
-                </div>
-            </div>
-            <div class="flex items-center gap-2">
-                <form method="POST" action="{{ url_for('akun.pengaturan_foto') }}" enctype="multipart/form-data" id="avatar-form">
-                    {{ avatar_form.hidden_tag() }}
-                    <input type="file" id="avatar-input" name="foto-avatar" accept="image/jpeg,image/png" class="hidden" data-auto-submit="avatar-form">
-                    <label for="avatar-input"
-                           class="inline-flex items-center gap-1.5 h-9 px-4 rounded-full border border-slate-300 bg-white hover:bg-soft text-xs font-semibold text-ink cursor-pointer transition">
-                        {{ icon('camera', 'w-3.5 h-3.5') }}
-                        <span>Ubah Foto</span>
-                    </label>
-                    {% for error in avatar_form.avatar.errors %}
-                    <span class="text-coral text-[11px] block mt-1">{{ error }}</span>
-                    {% endfor %}
-                </form>
-                {% if current_user.avatar %}
-                <form method="POST" action="{{ url_for('akun.pengaturan_foto_hapus') }}" data-confirm="Hapus foto profil?">
-                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                    <button type="submit"
-                            class="inline-flex items-center h-9 px-3 rounded-full text-xs font-medium text-coral hover:bg-red-50 transition cursor-pointer">
-                        Hapus
-                    </button>
-                </form>
-                {% endif %}
-            </div>
-        </div>
-
-        <form method="POST" action="{{ url_for('akun.pengaturan_nama') }}" class="space-y-4" novalidate>
+    <!-- 2 COLUMNS: FORM (LEFT) & AVATAR (RIGHT) -->
+    <div class="flex flex-col-reverse lg:flex-row gap-8 items-start">
+        <!-- FORM BIODATA DIRI -->
+        <form method="POST" action="{{ url_for('akun.pengaturan_nama') }}" class="flex-1 space-y-6 w-full" novalidate>
             {{ nama_form.hidden_tag() }}
 
-            <div>
-                <label for="nama-nama_lengkap" class="block text-xs font-semibold text-ink mb-1.5">Nama Lengkap</label>
-                {{ nama_form.nama_lengkap(class="w-full h-11 rounded-xl border border-slate-200 bg-soft px-3.5 text-sm text-ink outline-none focus:bg-white focus:border-brand focus:ring-2 focus:ring-brand/15 transition") }}
-                {% for error in nama_form.nama_lengkap.errors %}
-                <span class="text-coral text-xs block mt-1">{{ error }}</span>
+            <!-- Username Row -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs">
+                <span class="sm:w-28 sm:text-right text-gray-500 shrink-0">Username</span>
+                <span class="text-gray-900 font-medium">@{{ current_user.username }}</span>
+            </div>
+
+            <!-- Nama Lengkap Row -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs">
+                <label for="nama-nama_lengkap" class="sm:w-28 sm:text-right text-gray-500 shrink-0">Nama</label>
+                <div class="flex-1 max-w-md">
+                    {{ nama_form.nama_lengkap(class="w-full border border-gray-300 rounded-xs px-3 py-2 text-xs text-gray-900 focus:border-brand focus:outline-none") }}
+                    {% for error in nama_form.nama_lengkap.errors %}
+                    <span class="text-red-500 text-[11px] block mt-1">{{ error }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Email Row -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs">
+                <span class="sm:w-28 sm:text-right text-gray-500 shrink-0">Email</span>
+                <div class="flex items-center gap-2">
+                    <span class="text-gray-900 font-medium">{{ current_user.email }}</span>
+                    {% if current_user.email_terverifikasi %}
+                    <span class="text-gray-400 text-[11px]">(Terverifikasi)</span>
+                    {% endif %}
+                    <a href="{{ url_for('akun.profil', tab='keamanan') }}" class="text-blue-600 hover:underline text-[11px] ml-1">Ubah</a>
+                </div>
+            </div>
+
+            <!-- Nomor Telepon Row -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs">
+                <label for="nama-telepon" class="sm:w-28 sm:text-right text-gray-500 shrink-0">Nomor Telepon</label>
+                <div class="flex-1 max-w-md">
+                    {{ nama_form.telepon(class="w-full border border-gray-300 rounded-xs px-3 py-2 text-xs text-gray-900 focus:border-brand focus:outline-none", placeholder="Tambah nomor telepon") }}
+                    {% for error in nama_form.telepon.errors %}
+                    <span class="text-red-500 text-[11px] block mt-1">{{ error }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Jenis Kelamin Row (Shopee Style Radio) -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs">
+                <span class="sm:w-28 sm:text-right text-gray-500 shrink-0">Jenis Kelamin</span>
+                <div class="flex items-center gap-6">
+                    {% for val in ['Laki-laki', 'Perempuan', 'Lainnya'] %}
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer text-gray-700 hover:text-brand transition">
+                        <input type="radio" name="{{ nama_form.jenis_kelamin.name }}" value="{{ val }}"
+                               class="accent-brand cursor-pointer"
+                               {% if nama_form.jenis_kelamin.data == val %}checked{% endif %}>
+                        <span>{{ val }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+                {% for error in nama_form.jenis_kelamin.errors %}
+                <span class="text-red-500 text-[11px] block mt-1">{{ error }}</span>
                 {% endfor %}
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                    <div class="flex items-center justify-between gap-2 mb-1.5">
-                        <span class="text-xs font-semibold text-ink">Alamat Email</span>
-                        <a href="{{ url_for('akun.profil', tab='keamanan') }}" class="text-[11px] font-semibold text-brand hover:underline">Ubah</a>
-                    </div>
-                    <div class="w-full min-h-11 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-700 flex items-center justify-between gap-2">
-                        <span class="truncate">{{ current_user.email }}</span>
-                        {% if current_user.email_terverifikasi %}
-                        <span class="shrink-0 inline-flex items-center rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-semibold px-2 py-0.5">Terverifikasi</span>
-                        {% endif %}
-                    </div>
-                </div>
-                <div>
-                    <label for="nama-telepon" class="block text-xs font-semibold text-ink mb-1.5">Nomor Telepon</label>
-                    {{ nama_form.telepon(class="w-full h-11 rounded-xl border border-slate-200 bg-soft px-3.5 text-sm text-ink outline-none focus:bg-white focus:border-brand focus:ring-2 focus:ring-brand/15 transition", placeholder="Contoh: +62 812-3456-7890") }}
-                    {% for error in nama_form.telepon.errors %}
-                    <span class="text-coral text-xs block mt-1">{{ error }}</span>
-                    {% endfor %}
+            <!-- Tanggal Lahir Row -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs">
+                <label for="nama-tanggal_lahir" class="sm:w-28 sm:text-right text-gray-500 shrink-0">Tanggal Lahir</label>
+                <div class="flex-1 max-w-md">
+                    {{ nama_form.tanggal_lahir(class="border border-gray-300 rounded-xs px-3 py-2 text-xs text-gray-900 focus:border-brand focus:outline-none") }}
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
-                <div>
-                    <label for="nama-tanggal_lahir" class="block text-xs font-semibold text-ink mb-1.5">Tanggal Lahir</label>
-                    {{ nama_form.tanggal_lahir(class="w-full h-11 rounded-xl border border-slate-200 bg-soft px-3.5 text-sm text-ink outline-none focus:bg-white focus:border-brand focus:ring-2 focus:ring-brand/15 transition") }}
-                </div>
-                <div>
-                    <span class="block text-xs font-semibold text-ink mb-1.5">Jenis Kelamin</span>
-                    <div class="min-h-11 flex flex-wrap items-center gap-4 px-1">
-                        {% for val in ['Laki-laki', 'Perempuan', 'Lainnya'] %}
-                        <label class="inline-flex items-center gap-1.5 text-sm text-slate-700 cursor-pointer hover:text-brand transition">
-                            <input type="radio" name="{{ nama_form.jenis_kelamin.name }}" value="{{ val }}"
-                                   class="accent-brand cursor-pointer w-4 h-4"
-                                   {% if nama_form.jenis_kelamin.data == val %}checked{% endif %}>
-                            <span>{{ val }}</span>
-                        </label>
-                        {% endfor %}
-                    </div>
-                    {% for error in nama_form.jenis_kelamin.errors %}
-                    <span class="text-coral text-xs block mt-1">{{ error }}</span>
-                    {% endfor %}
-                </div>
-            </div>
-
-            <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
-                <span class="text-xs text-muted">Username akun: <strong class="text-ink">@{{ current_user.username }}</strong></span>
-                <button type="submit"
-                        class="h-10 px-6 rounded-full bg-dark hover:bg-dark-hover text-white text-sm font-semibold transition cursor-pointer">
-                    Simpan Perubahan
+            <!-- Tombol Simpan -->
+            <div class="flex sm:pl-32 pt-2">
+                <button type="submit" class="bg-brand hover:bg-brand-dark text-white text-xs font-medium px-8 py-2.5 rounded-xs transition shadow-xs cursor-pointer">
+                    Simpan
                 </button>
             </div>
         </form>
-    </section>
 
-    <!-- KARTU 2: KEAMANAN & KATA SANDI -->
-    <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-xs">
-        <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-100 flex-wrap">
-            <div>
-                <strong class="block text-[15px] font-bold text-ink">Keamanan &amp; Kata Sandi</strong>
-                <span class="block text-xs text-muted mt-0.5">Kelola kata sandi, email, dan riwayat keamanan akun Anda.</span>
+        <!-- RIGHT: FOTO PROFIL SECTION (SHOPEE STYLE) -->
+        <div class="w-full lg:w-60 lg:border-l lg:border-gray-100 lg:pl-8 flex flex-col items-center justify-center shrink-0">
+            <div class="w-24 h-24 rounded-full overflow-hidden border border-gray-200 bg-gray-50 flex items-center justify-center">
+                {{ avatar(current_user, 'w-full h-full object-cover') }}
             </div>
-            <a href="{{ url_for('akun.profil', tab='keamanan') }}"
-               class="inline-flex items-center gap-1.5 h-9 px-4 rounded-full border border-slate-300 bg-white hover:bg-soft text-xs font-semibold text-ink transition">
-                {{ icon('lock', 'w-3.5 h-3.5') }}
-                <span>Ubah Kata Sandi</span>
-            </a>
-        </div>
-        <div class="flex items-center justify-between gap-3 pt-4 flex-wrap">
-            <div>
-                <strong class="block text-sm font-semibold text-ink">Status Verifikasi Email</strong>
-                <span class="block text-xs text-muted mt-0.5">Email digunakan untuk pemulihan kata sandi dan notifikasi pesanan.</span>
+
+            <form method="POST" action="{{ url_for('akun.pengaturan_foto') }}" enctype="multipart/form-data" id="avatar-form" class="mt-4 text-center">
+                {{ avatar_form.hidden_tag() }}
+                <label for="avatar-input" class="inline-block border border-gray-300 hover:bg-gray-50 text-gray-700 text-xs font-medium px-4 py-2 rounded-xs cursor-pointer transition shadow-xs">
+                    Pilih Gambar
+                </label>
+                <input type="file" id="avatar-input" name="foto-avatar" accept="image/jpeg,image/png" class="hidden" onchange="document.getElementById('avatar-form').submit();">
+                {% for error in avatar_form.avatar.errors %}
+                <span class="text-red-500 text-[11px] block mt-1">{{ error }}</span>
+                {% endfor %}
+            </form>
+
+            <div class="text-[11px] text-gray-400 mt-3 text-center space-y-0.5 leading-tight">
+                <p>Ukuran gambar: maks. 1 MB</p>
+                <p>Format gambar: .JPEG, .PNG</p>
             </div>
-            {% if current_user.email_terverifikasi %}
-            <span class="inline-flex items-center rounded-full bg-white border border-emerald-300 text-emerald-700 text-xs font-semibold px-3 py-1">Terverifikasi</span>
-            {% else %}
-            <span class="inline-flex items-center rounded-full bg-white border border-amber-300 text-amber-700 text-xs font-semibold px-3 py-1">Belum diverifikasi</span>
+
+            {% if current_user.avatar %}
+            <form method="POST" action="{{ url_for('akun.pengaturan_foto_hapus') }}" class="mt-2" data-confirm="Hapus foto profil?">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="text-[11px] text-red-500 hover:underline cursor-pointer">Hapus Foto</button>
+            </form>
             {% endif %}
         </div>
-    </section>
-
-    <!-- KARTU 3: AKUN TERHUBUNG -->
-    <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-xs space-y-3.5">
-        <strong class="block text-[15px] font-bold text-ink">Akun Terhubung &amp; Preferensi</strong>
-        <div class="flex items-center justify-between gap-3 p-3.5 bg-soft border border-slate-200 rounded-xl flex-wrap">
-            <div class="flex items-center gap-3 min-w-0">
-                <span class="w-9 h-9 rounded-full bg-white border border-slate-200 inline-flex items-center justify-center shrink-0">
-                    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-                        <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.4H12v4.6h6.5c-.3 1.5-1.1 2.7-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/>
-                        <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1C3.3 21.3 7.3 24 12 24z"/>
-                        <path fill="#FBBC05" d="M5.3 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3V6.6H1.3C.5 8.2 0 10 0 12s.5 3.8 1.3 5.4l4-3.1z"/>
-                        <path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C18 1.2 15.2 0 12 0 7.3 0 3.3 2.7 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/>
-                    </svg>
-                </span>
-                <div class="min-w-0">
-                    <strong class="block text-sm font-semibold text-ink">Google</strong>
-                    <span class="block text-xs text-muted truncate">{{ current_user.email }}</span>
-                </div>
-            </div>
-            {% if current_user.google_sub is defined and current_user.google_sub %}
-            <span class="inline-flex items-center rounded-full bg-white border border-emerald-300 text-emerald-700 text-xs font-semibold px-3 py-1">Terhubung</span>
-            {% else %}
-            <span class="inline-flex items-center rounded-full bg-white border border-slate-300 text-muted text-xs font-semibold px-3 py-1">Belum terhubung</span>
-            {% endif %}
-        </div>
-    </section>
+    </div>
 </div>
 
 {% elif tab == 'keamanan' %}
-<div class="space-y-4">
-    <div>
-        <h1 class="font-display text-2xl font-extrabold text-ink tracking-tight">Ubah Password & Keamanan Akun</h1>
-        <p class="text-xs sm:text-sm text-muted mt-1">Untuk keamanan akun Anda, mohon untuk tidak menyebarkan password Anda ke orang lain.</p>
+<!-- KEAMANAN & PASSWORD CARD (SHOPEE STYLE) -->
+<div class="bg-white border border-gray-200/80 rounded-xs shadow-xs p-6 md:p-8">
+    <div class="pb-4 border-b border-gray-100 mb-6">
+        <h1 class="text-lg font-medium text-gray-900">Ubah Password & Keamanan Akun</h1>
+        <p class="text-xs text-gray-500 mt-1">Untuk keamanan akun Anda, mohon untuk tidak menyebarkan password Anda ke orang lain.</p>
     </div>
 
-    <div class="grid lg:grid-cols-2 gap-4 items-start">
+    <div class="grid lg:grid-cols-2 gap-8 items-start">
         <!-- FORM UBAH PASSWORD -->
-        <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
-            <h2 class="text-base font-bold text-ink">Ubah Kata Sandi</h2>
-            <form method="POST" action="{{ url_for('akun.pengaturan_password') }}" class="space-y-3.5 text-sm">
-                {{ password_form.hidden_tag() }}
-                <div>
-                    <label for="pw-password_sekarang" class="block text-xs font-semibold text-ink mb-1.5">Password Saat Ini</label>
-                    {{ password_form.password_sekarang(class="w-full h-11 rounded-xl border border-slate-200 bg-soft px-3.5 text-sm text-ink outline-none focus:bg-white focus:border-brand focus:ring-2 focus:ring-brand/15 transition") }}
-                    {% for error in password_form.password_sekarang.errors %}
-                    <span class="text-coral text-xs block mt-1">{{ error }}</span>
-                    {% endfor %}
-                </div>
-                <div>
-                    <label for="pw-password_baru" class="block text-xs font-semibold text-ink mb-1.5">Password Baru</label>
-                    {{ password_form.password_baru(class="w-full h-11 rounded-xl border border-slate-200 bg-soft px-3.5 text-sm text-ink outline-none focus:bg-white focus:border-brand focus:ring-2 focus:ring-brand/15 transition") }}
-                    {% for error in password_form.password_baru.errors %}
-                    <span class="text-coral text-xs block mt-1">{{ error }}</span>
-                    {% endfor %}
-                </div>
-                <div>
-                    <label for="pw-konfirmasi_password" class="block text-xs font-semibold text-ink mb-1.5">Konfirmasi Password Baru</label>
-                    {{ password_form.konfirmasi_password(class="w-full h-11 rounded-xl border border-slate-200 bg-soft px-3.5 text-sm text-ink outline-none focus:bg-white focus:border-brand focus:ring-2 focus:ring-brand/15 transition") }}
-                    {% for error in password_form.konfirmasi_password.errors %}
-                    <span class="text-coral text-xs block mt-1">{{ error }}</span>
-                    {% endfor %}
-                </div>
-                <button type="submit" class="h-10 px-6 rounded-full bg-dark hover:bg-dark-hover text-white text-sm font-semibold transition cursor-pointer">
-                    Konfirmasi
-                </button>
-            </form>
-        </section>
+        <form method="POST" action="{{ url_for('akun.pengaturan_password') }}" class="space-y-4 text-xs">
+            {{ password_form.hidden_tag() }}
+            <div>
+                <label for="pw-password_sekarang" class="block text-gray-600 mb-1">Password Saat Ini</label>
+                {{ password_form.password_sekarang(class="w-full border border-gray-300 rounded-xs px-3 py-2 text-xs focus:border-brand focus:outline-none") }}
+                {% for error in password_form.password_sekarang.errors %}
+                <span class="text-red-500 text-[11px] block mt-1">{{ error }}</span>
+                {% endfor %}
+            </div>
+            <div>
+                <label for="pw-password_baru" class="block text-gray-600 mb-1">Password Baru</label>
+                {{ password_form.password_baru(class="w-full border border-gray-300 rounded-xs px-3 py-2 text-xs focus:border-brand focus:outline-none") }}
+                {% for error in password_form.password_baru.errors %}
+                <span class="text-red-500 text-[11px] block mt-1">{{ error }}</span>
+                {% endfor %}
+            </div>
+            <div>
+                <label for="pw-konfirmasi_password" class="block text-gray-600 mb-1">Konfirmasi Password Baru</label>
+                {{ password_form.konfirmasi_password(class="w-full border border-gray-300 rounded-xs px-3 py-2 text-xs focus:border-brand focus:outline-none") }}
+                {% for error in password_form.konfirmasi_password.errors %}
+                <span class="text-red-500 text-[11px] block mt-1">{{ error }}</span>
+                {% endfor %}
+            </div>
+            <button type="submit" class="bg-brand hover:bg-brand-dark text-white text-xs font-medium px-8 py-2.5 rounded-xs transition shadow-xs cursor-pointer">
+                Konfirmasi
+            </button>
+        </form>
 
         <!-- FORM UBAH EMAIL -->
-        <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
-            <h2 class="text-base font-bold text-ink">Ubah Email Akun</h2>
-            <form method="POST" action="{{ url_for('akun.pengaturan_email') }}" class="space-y-3.5 text-sm">
+        <div class="space-y-4 text-xs lg:border-l lg:border-gray-100 lg:pl-8">
+            <h2 class="text-sm font-semibold text-gray-900">Ubah Email Akun</h2>
+            <form method="POST" action="{{ url_for('akun.pengaturan_email') }}" class="space-y-4">
                 {{ email_form.hidden_tag() }}
                 <div>
-                    <label for="email-email_baru" class="block text-xs font-semibold text-ink mb-1.5">Alamat Email Baru</label>
-                    {{ email_form.email_baru(class="w-full h-11 rounded-xl border border-slate-200 bg-soft px-3.5 text-sm text-ink outline-none focus:bg-white focus:border-brand focus:ring-2 focus:ring-brand/15 transition") }}
+                    <label for="email-email_baru" class="block text-gray-600 mb-1">Alamat Email Baru</label>
+                    {{ email_form.email_baru(class="w-full border border-gray-300 rounded-xs px-3 py-2 text-xs focus:border-brand focus:outline-none") }}
                     {% for error in email_form.email_baru.errors %}
-                    <span class="text-coral text-xs block mt-1">{{ error }}</span>
+                    <span class="text-red-500 text-[11px] block mt-1">{{ error }}</span>
                     {% endfor %}
                 </div>
                 <div>
-                    <label for="email-password_sekarang" class="block text-xs font-semibold text-ink mb-1.5">Konfirmasi Password Anda</label>
-                    {{ email_form.password_sekarang(class="w-full h-11 rounded-xl border border-slate-200 bg-soft px-3.5 text-sm text-ink outline-none focus:bg-white focus:border-brand focus:ring-2 focus:ring-brand/15 transition") }}
+                    <label for="email-password_sekarang" class="block text-gray-600 mb-1">Konfirmasi Password Anda</label>
+                    {{ email_form.password_sekarang(class="w-full border border-gray-300 rounded-xs px-3 py-2 text-xs focus:border-brand focus:outline-none") }}
                     {% for error in email_form.password_sekarang.errors %}
-                    <span class="text-coral text-xs block mt-1">{{ error }}</span>
+                    <span class="text-red-500 text-[11px] block mt-1">{{ error }}</span>
                     {% endfor %}
                 </div>
-                <button type="submit" class="h-10 px-6 rounded-full bg-brand hover:bg-brand-dark text-white text-sm font-semibold transition cursor-pointer">
+                <button type="submit" class="bg-gray-800 hover:bg-black text-white text-xs font-medium px-6 py-2.5 rounded-xs transition shadow-xs cursor-pointer">
                     Simpan Email
                 </button>
             </form>
-        </section>
+        </div>
     </div>
 
     <!-- LOG AKTIVITAS KEAMANAN -->
-    <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-xs space-y-3">
-        <h2 class="text-sm font-bold text-ink">Aktivitas Keamanan Akun</h2>
-        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+    <div class="mt-8 pt-6 border-t border-gray-100">
+        <h2 class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3">Aktivitas Keamanan Akun</h2>
+        <div class="overflow-x-auto border border-gray-200 rounded-xs">
             <table class="w-full text-left text-xs">
-                <thead class="bg-soft border-b border-slate-200 text-muted">
+                <thead class="bg-gray-50 border-b border-gray-200 text-gray-600">
                     <tr>
-                        <th class="py-2.5 px-3.5 font-semibold">Waktu (WIB)</th>
-                        <th class="py-2.5 px-3.5 font-semibold">Aktivitas</th>
-                        <th class="py-2.5 px-3.5 font-semibold">IP Address</th>
-                        <th class="py-2.5 px-3.5 font-semibold">Status</th>
+                        <th class="py-2.5 px-3 font-semibold">Waktu (WIB)</th>
+                        <th class="py-2.5 px-3 font-semibold">Aktivitas</th>
+                        <th class="py-2.5 px-3 font-semibold">IP Address</th>
+                        <th class="py-2.5 px-3 font-semibold">Status</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tbody class="divide-y divide-gray-100 text-gray-700">
                     {% for log in aktivitas_keamanan %}
                     <tr>
-                        <td class="py-2.5 px-3.5 whitespace-nowrap">{{ log.waktu }}</td>
-                        <td class="py-2.5 px-3.5 font-medium text-ink">{{ log.aktivitas }}</td>
-                        <td class="py-2.5 px-3.5 font-mono text-[11px] text-muted">{{ log.ip }}</td>
-                        <td class="py-2.5 px-3.5">{{ log.status }}</td>
+                        <td class="py-2 px-3 whitespace-nowrap">{{ log.waktu }}</td>
+                        <td class="py-2 px-3 font-medium">{{ log.aktivitas }}</td>
+                        <td class="py-2 px-3 font-mono text-[11px] text-gray-500">{{ log.ip }}</td>
+                        <td class="py-2 px-3">{{ log.status }}</td>
                     </tr>
                     {% else %}
                     <tr>
-                        <td colspan="4" class="py-6 text-center text-muted">Belum ada catatan aktivitas keamanan.</td>
+                        <td colspan="4" class="py-4 text-center text-gray-400">Belum ada catatan aktivitas keamanan.</td>
                     </tr>
                     {% endfor %}
                 </tbody>
             </table>
         </div>
-    </section>
+    </div>
 </div>
 
 {% elif tab == 'favorit' %}
-<div class="space-y-4">
-    <div class="flex items-end justify-between gap-4 flex-wrap">
+<!-- TAB FAVORIT -->
+<div class="bg-white border border-gray-200/80 rounded-xs shadow-xs p-6 md:p-8">
+    <div class="pb-4 border-b border-gray-100 mb-6 flex items-center justify-between">
         <div>
-            <h1 class="font-display text-2xl font-extrabold text-ink tracking-tight">Wishlist Favorit</h1>
-            <p class="text-xs sm:text-sm text-muted mt-1">Daftar produk {{ app_name }} yang Anda simpan.</p>
+            <h1 class="text-lg font-medium text-gray-900">Wishlist Favorit</h1>
+            <p class="text-xs text-gray-500 mt-1">Daftar produk elektronik yang Anda simpan</p>
         </div>
-        <a href="{{ url_for('belanja.favorit') }}" class="text-xs font-semibold text-brand hover:underline">Buka Halaman Penuh &rarr;</a>
+        <a href="{{ url_for('belanja.favorit') }}" class="text-xs text-brand hover:underline font-medium">Buka Halaman Penuh &rarr;</a>
     </div>
 
-    <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-xs">
-        {% if daftar_favorit %}
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-            {% for prod in daftar_favorit %}
-            <a href="{{ url_for('toko.produk_detail', produk_id=prod.id) }}"
-               class="border border-slate-200 rounded-2xl p-3 flex flex-col hover:border-brand hover:shadow-sm transition group">
-                <div class="aspect-square rounded-xl bg-white border border-slate-100 overflow-hidden mb-2.5 flex items-center justify-center p-2">
-                    <img src="{{ url_for('static', filename='uploads/' ~ prod.gambar) }}" alt="{{ prod.nama_produk }}"
-                         class="w-full h-full object-contain group-hover:scale-105 transition duration-200" loading="lazy">
-                </div>
-                <span class="block text-xs font-semibold text-ink line-clamp-2 group-hover:text-brand transition">{{ prod.nama_produk }}</span>
-                <span class="block text-xs font-bold text-price mt-1.5">{{ prod.harga | rupiah }}</span>
+    {% if daftar_favorit %}
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+        {% for prod in daftar_favorit %}
+        <div class="border border-gray-200 rounded-xs p-3 flex flex-col justify-between hover:shadow-xs transition">
+            <a href="{{ url_for('toko.produk_detail', produk_id=prod.id) }}" class="block">
+                <img src="{{ url_for('static', filename='uploads/' ~ prod.gambar) }}" alt="{{ prod.nama_produk }}" class="w-full aspect-square object-contain mb-2">
+                <span class="block text-xs font-medium text-gray-900 line-clamp-2">{{ prod.nama_produk }}</span>
+                <span class="block text-xs font-bold text-brand mt-1">{{ prod.harga | rupiah }}</span>
             </a>
-            {% endfor %}
         </div>
-        {% else %}
-        <div class="text-center py-12 text-muted text-sm space-y-2">
-            <p>Belum ada produk favorit.</p>
-            <a href="{{ url_for('toko.jelajah') }}" class="inline-flex items-center justify-center h-9 px-5 rounded-full bg-dark text-white text-xs font-semibold hover:bg-dark-hover transition">Mulai Jelajah Produk</a>
-        </div>
-        {% endif %}
-    </section>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-12 text-gray-400 text-xs">
+        <p>Belum ada produk favorit.</p>
+        <a href="{{ url_for('toko.jelajah') }}" class="mt-2 inline-block text-brand hover:underline">Mulai Jelajah Produk</a>
+    </div>
+    {% endif %}
 </div>
 {% endif %}
 

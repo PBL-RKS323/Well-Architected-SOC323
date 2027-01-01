@@ -1,6 +1,6 @@
-# RKSWATCH - Well-Architected SOC 323
+# Elektronik Store - Well-Architected SOC 323
 
-Aplikasi e-commerce **RKSWATCH** berbasis Flask untuk PBL RKS-323 Politeknik Negeri Batam, dengan dokumentasi dan konfigurasi pendukung SOC berbasis Wazuh. Repository ini berisi aplikasi web sebagai aplikasi yang dipantau dan bukti pendukung SOC. Klaim integrasi SOC harus dibaca dari status bukti, bukan dari nama proyek.
+Aplikasi e-commerce Elektronik Store berbasis Flask untuk PBL RKS-323 Politeknik Negeri Batam, dengan dokumentasi dan konfigurasi pendukung SOC berbasis Wazuh. Repository ini berisi aplikasi web sebagai aplikasi yang dipantau dan bukti pendukung SOC. Klaim integrasi SOC harus dibaca dari status bukti, bukan dari nama proyek.
 
 ## Mulai dari sini
 
@@ -12,11 +12,11 @@ Aplikasi e-commerce **RKSWATCH** berbasis Flask untuk PBL RKS-323 Politeknik Neg
 ## Status branch dan penilaian
 
 - `main` adalah versi stabil untuk penilaian dan deployment setelah promosi dari `development`.
-- `development` adalah branch integrasi tim dan tujuan pull request fitur atau perbaikan.
+- `development` adalah branch integrasi tim dan tujuan pull request fitur atau perbaikan. Perbaikan audit sudah masuk melalui PR #2 dan workflow CI sudah aktif melalui PR #3.
 - Branch lama jangan dipakai untuk pekerjaan baru. Branch tersebut boleh dihapus tim setelah isinya terverifikasi masuk melalui pull request.
 - Saat demo atau penilaian, sebutkan branch dan commit head yang dipakai. Fitur yang hanya ada di branch lain tidak boleh diklaim sebagai fitur branch penilaian.
 
-Status saat ini: autentikasi, RBAC, katalog, keranjang, favorit/wishlist, checkout, upload bukti pembayaran, order admin, laporan, logging keamanan, validasi client dan server, CRUD kategori, REST API, antarmuka web RKSWATCH terpadu (`templates/` dan `static/`), CI, dan Docker sudah ada di `development`. Bukti OPNsense, Suricata, MISP, TheHive, Shuffle, dan log sampai Wazuh belum lengkap di repository. Lihat [keterlacakan kebutuhan](docs/TRACEABILITY.md) dan [indeks konteks](docs/context/README.md).
+Status saat ini: autentikasi, RBAC, katalog, keranjang, checkout, upload bukti pembayaran, order admin, laporan, logging keamanan, validasi client dan server, CRUD kategori, REST API, CI, dan Docker sudah ada di `development`. Bukti OPNsense, Suricata, MISP, TheHive, Shuffle, dan log sampai Wazuh belum lengkap di repository. Lihat [keterlacakan kebutuhan](docs/TRACEABILITY.md) dan [indeks konteks](docs/context/README.md).
 
 ## Anggota tim
 
@@ -30,48 +30,18 @@ Status saat ini: autentikasi, RBAC, katalog, keranjang, favorit/wishlist, checko
 
 ## Fitur utama
 
-- **Autentikasi**: register, login, logout, verifikasi OTP email opsional, Google OAuth opsional, reset password, dan RBAC untuk admin, staff, dan customer.
-- **Katalog**: beranda, jelajah produk, kategori, pencarian, filter (kategori, merek, rentang harga, promo), sorting, detail produk, ulasan pembeli, dan upload gambar produk.
-- **Belanja**: keranjang, favorit/wishlist, checkout (kurir atau ambil di toko), kupon, upload bukti pembayaran, riwayat pesanan, dan detail pesanan.
-- **Akun**: profil pengguna, foto profil, ubah nama/email/kata sandi, dan kelola alamat tersimpan.
-- **Admin**: dashboard, CRUD produk dan kategori, verifikasi serta pemrosesan pesanan, moderasi ulasan, manajemen pengguna, dan laporan transaksi (CSV).
-- **Keamanan**: proteksi CSRF, rate limiting, validasi upload gambar, header keamanan (CSP, X-Frame-Options, HSTS), audit log, dan sanitasi input.
-- **REST API**: resource produk, kategori, keranjang, pesanan, profil, dan ringkasan admin. Lihat [docs/API.md](docs/API.md).
+- Autentikasi: register, login, logout, Google OAuth opsional, OTP email opsional, reset password, dan RBAC untuk admin, staff, dan customer.
+- Katalog: produk, kategori, pencarian, filter, sorting, detail produk, dan upload gambar produk.
+- Belanja: keranjang, checkout, upload bukti pembayaran, riwayat pesanan, detail pesanan, dan ulasan produk.
+- Admin: dashboard, CRUD produk dan kategori, pesanan, pengguna, ulasan, dan laporan transaksi.
+- Keamanan: CSRF, rate limiting, validasi upload, header keamanan, audit log, dan sanitasi input.
+- REST API: resource produk, kategori, keranjang, pesanan, profil, dan ringkasan admin. Lihat [docs/API.md](docs/API.md).
 
 ## Teknologi
 
 - Python (CI memakai 3.13), Flask, Flask-SQLAlchemy, Flask-Migrate, Flask-WTF, Flask-Login, Flask-Mail, dan Authlib.
-- Tailwind CSS v4 (melalui CDN browser di `templates/base.html`) dengan font Inter dan aset RKSWATCH di `static/`.
 - PostgreSQL untuk deployment, SQLite untuk pengembangan lokal bila `DATABASE_URL` tidak diisi.
 - Docker Compose, Gunicorn, Nginx, Redis untuk rate limit, dan Wazuh untuk rencana atau integrasi SOC.
-
-## Struktur folder
-
-```text
-.
-|-- app.py                  # Entry point aplikasi Flask (create_app)
-|-- config.py               # Konfigurasi aplikasi dari environment variable
-|-- controllers/            # Logika setiap fitur (toko, auth, belanja, akun, admin, api)
-|-- forms/                  # Validasi form server-side (WTForms)
-|-- helpers/                # Utilitas upload aman, email, audit log, dan format
-|-- middlewares/            # Autentikasi global dan pemeriksaan izin RBAC
-|-- migrations/             # Riwayat migrasi database (Flask-Migrate / Alembic)
-|-- models/                 # Model SQLAlchemy (User, Produk, Kategori, Pesanan, dll.)
-|-- routes/                 # Definisi Blueprint Flask
-|-- seed/                   # Data awal katalog dan seed database
-|-- static/                 # Aset CSS, JS (app.js, rkswatch-gallery.js), gambar RKSWATCH, uploads
-|-- templates/              # Template Jinja2 terpadu RKSWATCH (layouts, toko, auth, akun, admin)
-|-- tests/                  # Pengujian otomatis pytest
-|-- deploy/                 # Konfigurasi Nginx/systemd untuk deployment
-|-- docs/                   # Dokumentasi arsitektur, keamanan, UI, dan kebutuhan backend
-|-- infra/                  # Konfigurasi Infrastructure as Code (IaC)
-|-- infrastructure/         # Konfigurasi jaringan dan pendukung SOC
-|-- scripts/                # Skrip utilitas proyek
-|-- docker-compose.yml      # Orkestrasi layanan container
-|-- Dockerfile              # Build image aplikasi Flask
-|-- requirements.txt        # Dependensi runtime
-`-- requirements-dev.txt    # Dependensi pengembangan dan pengujian
-```
 
 ## Cara menjalankan lokal
 
@@ -117,16 +87,12 @@ CI GitHub Actions di `.github/workflows/ci.yml` menjalankan test dan memeriksa k
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Alur branch, commit, review, dan syarat selesai. |
 | [docs/context/README.md](docs/context/README.md) | Indeks konteks proyek dan urutan baca. |
 | [docs/zona-subnet.md](docs/zona-subnet.md) | Nama resmi zona subnet Z01-DMZ sampai Z07-DB-Backup. |
-| [docs/DESIGN.md](docs/DESIGN.md) | Desain sistem dan arsitektur aplikasi. |
+| [docs/ARSITEKTUR.md](docs/ARSITEKTUR.md) | Arsitektur aplikasi dan SOC. |
 | [docs/API.md](docs/API.md) | Dokumentasi REST API. |
-| [docs/DEPLOY.md](docs/DEPLOY.md) | Panduan deployment. |
-| [docs/INSTALASI.md](docs/INSTALASI.md) | Panduan instalasi aplikasi. |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Panduan deployment. |
 | [docs/KEAMANAN.md](docs/KEAMANAN.md) | Catatan keamanan aplikasi. |
-| [docs/KOMPONEN_UI.md](docs/KOMPONEN_UI.md) | Panduan palet warna dan komponen antarmuka RKSWATCH. |
-| [docs/FRONTEND-KEBUTUHAN-BACKEND.md](docs/FRONTEND-KEBUTUHAN-BACKEND.md) | Catatan field opsional backend untuk fitur lanjutan UI RKSWATCH. |
-| [docs/PANDUAN-KODE.md](docs/PANDUAN-KODE.md) | Panduan memahami struktur kode untuk tim. |
 | [docs/TRACEABILITY.md](docs/TRACEABILITY.md) | Keterlacakan kebutuhan dan bukti. |
-| [docs/ceklist-tugas.md](docs/ceklist-tugas.md) | Ceklis progres tugas. |
+| [ceklisttugas.md](ceklisttugas.md) | Ceklis progres tugas. |
 | [CHANGELOG.md](CHANGELOG.md) | Catatan perubahan. |
 
 ## Batasan bukti SOC
