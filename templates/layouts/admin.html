@@ -4,15 +4,14 @@
 {% block body %}
 {% set ep = request.endpoint or '' %}
 {% set semua_menu = [
-    ('panel', 'admin.dashboard', 'layout-dashboard', 'Dasbor', 'Dasbor', ep == 'admin.dashboard'),
+    ('panel', 'admin.dashboard', 'layout-grid', 'Dasbor', 'Dasbor', ep == 'admin.dashboard'),
     ('kelola_produk', 'admin.produk', 'package', 'Produk', 'Produk', ep.startswith('admin.produk')),
-    ('kelola_produk', 'admin.kategori', 'grid', 'Kategori', None, ep.startswith('admin.kategori')),
-    ('kelola_pesanan', 'admin.pesanan', 'shopping-bag', 'Pesanan', 'Pesanan', ep.startswith('admin.pesanan')),
+    ('kelola_produk', 'admin.kategori', 'tag', 'Kategori', None, ep.startswith('admin.kategori')),
+    ('kelola_pesanan', 'admin.pesanan', 'receipt', 'Pesanan', 'Pesanan', ep.startswith('admin.pesanan')),
     ('kelola_produk', 'admin.ulasan', 'message-square', 'Ulasan', None, ep.startswith('admin.ulasan')),
     ('lihat_laporan', 'admin.laporan', 'chart-column', 'Laporan', None, ep.startswith('admin.laporan')),
     ('kelola_user', 'admin.pengguna', 'users', 'Pengguna', 'Pengguna', ep.startswith('admin.pengguna')),
     ('panel', 'akun.pengaturan', 'settings', 'Pengaturan', 'Akun', ep == 'akun.pengaturan'),
-    ('panel', 'toko.beranda', 'store', 'Lihat Toko', 'Toko', false),
 ] %}
 {% set menu = [] %}
 {% set menu_hp = [] %}
@@ -20,79 +19,125 @@
     {% set _ = menu.append((endpoint, ic, label, label_hp, active)) %}
     {% if label_hp %}{% set _ = menu_hp.append((endpoint, ic, label, label_hp, active)) %}{% endif %}
 {% endfor %}
-<div class="min-h-screen lg:flex">
-    <aside class="hidden lg:flex lg:flex-col w-60 shrink-0 bg-white border-r border-slate-200 sticky top-0 h-screen">
+<div class="min-h-screen lg:flex bg-soft">
+    <!-- SIDEBAR DESKTOP (RKSWATCH Admin Shell) -->
+    <aside class="hidden lg:flex lg:flex-col w-60 shrink-0 bg-white border-r border-slate-200 sticky top-0 h-screen z-40">
         <a href="{{ url_for('admin.dashboard') }}" class="h-[68px] px-5 flex items-center border-b border-slate-200 shrink-0" aria-label="{{ app_name }}">
             <img src="{{ url_for('static', filename='images/rkswatch/logo.png') }}" alt="{{ app_name }}" class="h-8 w-auto object-contain">
         </a>
-        <nav class="p-3 space-y-1 text-sm font-medium flex-1 overflow-y-auto">
+        <nav class="px-3 py-3.5 flex-1 overflow-y-auto space-y-1 text-[13.5px] font-medium" aria-label="Menu Admin">
             {% for endpoint, ic, label, _, active in menu %}
-            <a href="{{ url_for(endpoint) }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ 'bg-brand-soft text-brand font-semibold' if active else 'text-muted hover:bg-soft hover:text-ink' }}">
-                {{ icon(ic, 'w-5 h-5') }} <span class="flex-1">{{ label }}</span>
+            <a href="{{ url_for(endpoint) }}"
+               class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg transition {{ 'bg-brand-soft text-brand font-semibold' if active else 'text-slate-600 hover:bg-soft hover:text-ink' }}">
+                <span class="inline-flex items-center gap-2.5 min-w-0">
+                    {{ icon(ic, 'w-[17px] h-[17px] shrink-0') }}
+                    <span class="truncate">{{ label }}</span>
+                </span>
                 {% if endpoint == 'admin.pesanan' and perlu_verifikasi %}
-                <span class="min-w-5 h-5 px-1.5 rounded-full bg-brand text-white text-[11px] font-bold flex items-center justify-center" title="Menunggu verifikasi pembayaran">{{ perlu_verifikasi }}</span>
+                <span class="min-w-6 h-5 px-1.5 rounded-full bg-blue-500 text-white text-[11px] font-bold inline-flex items-center justify-center shrink-0"
+                      title="Menunggu verifikasi pembayaran">{{ perlu_verifikasi }}</span>
                 {% endif %}
             </a>
             {% endfor %}
+
+            <div class="h-px bg-slate-200 my-3 mx-1.5"></div>
+
+            <a href="{{ url_for('toko.beranda') }}"
+               class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-soft hover:text-ink transition">
+                <span class="inline-flex items-center gap-2.5">
+                    {{ icon('store', 'w-[17px] h-[17px] shrink-0') }}
+                    <span>Lihat Toko</span>
+                </span>
+                {{ icon('arrow-right', 'w-3.5 h-3.5 text-muted') }}
+            </a>
         </nav>
+
         <div class="p-3 border-t border-slate-200">
-            <div class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 bg-soft">
-                {{ avatar(current_user, 'w-9 h-9 text-xs') }}
+            <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-soft border border-slate-200/80">
+                {{ avatar(current_user, 'w-9 h-9 text-xs shrink-0') }}
                 <span class="flex-1 min-w-0">
-                    <span class="block text-sm font-semibold truncate">{{ current_user.display_name }}</span>
-                    <span class="block text-xs text-muted">{{ current_user.label_role }}</span>
+                    <span class="block text-xs font-bold text-ink truncate">{{ current_user.display_name }}</span>
+                    <span class="block text-[11px] text-muted truncate">{{ current_user.email or current_user.label_role }}</span>
                 </span>
                 <form action="{{ url_for('auth.logout') }}" method="POST">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                    <button type="submit" aria-label="Logout" class="p-2 rounded-lg text-muted hover:text-coral hover:bg-white cursor-pointer transition">{{ icon('log-out', 'w-4 h-4') }}</button>
+                    <button type="submit" aria-label="Logout" title="Keluar"
+                            class="p-1.5 rounded-lg text-muted hover:text-coral hover:bg-white cursor-pointer transition">
+                        {{ icon('log-out', 'w-4 h-4') }}
+                    </button>
                 </form>
             </div>
         </div>
     </aside>
 
-    <div class="flex-1 min-w-0 pb-20 lg:pb-0">
-        <div class="lg:hidden sticky top-0 z-30 bg-white border-b border-slate-200 px-4 h-14 flex items-center justify-between">
-            <a href="{{ url_for('admin.dashboard') }}" class="flex items-center gap-2">
-                <img src="{{ url_for('static', filename='images/rkswatch/logo.png') }}" alt="{{ app_name }}" class="h-7 w-auto object-contain">
-                <span class="text-[11px] font-semibold bg-brand-soft text-brand px-2 py-0.5 rounded-full">{{ current_user.label_role }}</span>
+    <!-- AREA UTAMA -->
+    <div class="flex-1 min-w-0 flex flex-col pb-20 lg:pb-0">
+        <!-- HEADER MOBILE -->
+        <div class="lg:hidden sticky top-0 z-30 bg-white border-b border-slate-200 px-4 h-14 flex items-center justify-between gap-3">
+            <a href="{{ url_for('admin.dashboard') }}" class="flex items-center gap-2 min-w-0">
+                <img src="{{ url_for('static', filename='images/rkswatch/logo.png') }}" alt="{{ app_name }}" class="h-7 w-auto object-contain shrink-0">
+                <span class="text-[11px] font-semibold bg-brand-soft text-brand px-2 py-0.5 rounded-full truncate">{{ current_user.label_role }}</span>
             </a>
-            <form action="{{ url_for('auth.logout') }}" method="POST">
-                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                <button type="submit" aria-label="Logout" class="w-10 h-10 -mr-2 rounded-full flex items-center justify-center text-muted hover:text-coral cursor-pointer">{{ icon('log-out', 'w-5 h-5') }}</button>
-            </form>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <a href="{{ url_for('toko.beranda') }}" aria-label="Lihat Toko"
+                   class="w-9 h-9 rounded-full border border-slate-200 bg-white flex items-center justify-center text-ink">
+                    {{ icon('store', 'w-4 h-4') }}
+                </a>
+                <form action="{{ url_for('auth.logout') }}" method="POST">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" aria-label="Logout"
+                            class="w-9 h-9 rounded-full border border-slate-200 bg-white flex items-center justify-center text-muted hover:text-coral cursor-pointer">
+                        {{ icon('log-out', 'w-4 h-4') }}
+                    </button>
+                </form>
+            </div>
         </div>
 
-        <header class="hidden lg:flex items-center justify-between gap-4 px-8 h-[68px] bg-white border-b border-slate-200">
-            {% set cari = 'admin.pesanan' if ep.startswith('admin.pesanan') else ('admin.pengguna' if ep.startswith('admin.pengguna') else 'admin.produk') %}
-            <form action="{{ url_for(cari) }}" method="GET" class="relative w-full max-w-md">
-                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-muted">{{ icon('search', 'w-4 h-4') }}</span>
+        <!-- TOPBAR DESKTOP -->
+        <header class="hidden lg:flex items-center justify-between gap-4 px-7 h-[68px] bg-white border-b border-slate-200 sticky top-0 z-20">
+            {% set cari = 'admin.pesanan' if ep.startswith('admin.pesanan') else ('admin.pengguna' if ep.startswith('admin.pengguna') else ('admin.kategori' if ep.startswith('admin.kategori') else 'admin.produk')) %}
+            <form action="{{ url_for(cari) }}" method="GET" class="relative w-full max-w-[520px]">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted pointer-events-none">{{ icon('search', 'w-4 h-4') }}</span>
                 <input type="search" name="q" value="{{ request.args.get('q', '') if ep == cari else '' }}" aria-label="Cari"
-                       placeholder="{{ {'admin.pesanan': 'Cari pesanan atau pelanggan...', 'admin.pengguna': 'Cari nama atau email...'}.get(cari, 'Cari produk...') }}"
-                       class="w-full bg-soft border border-slate-200 rounded-full pl-11 pr-4 py-2 text-sm outline-none focus:bg-white focus:border-brand focus:ring-2 focus:ring-brand/15 transition">
+                       placeholder="{{ {'admin.pesanan': 'Cari pesanan atau pelanggan...', 'admin.pengguna': 'Cari nama atau email...', 'admin.kategori': 'Cari kategori...'}.get(cari, 'Cari produk...') }}"
+                       class="w-full h-10 bg-soft border border-slate-200 rounded-xl pl-10 pr-4 text-sm text-ink placeholder:text-muted appearance-none outline-none focus:outline-none focus:ring-0 focus:bg-white focus:border-brand transition">
             </form>
-            <div class="flex items-center gap-3">
-                <span class="text-right">
-                    <span class="block text-sm font-semibold">{{ current_user.display_name }}</span>
-                    <span class="block text-xs text-muted">{{ current_user.label_role }}</span>
-                </span>
-                {{ avatar(current_user, 'w-10 h-10 text-sm') }}
+            <div class="flex items-center gap-2.5 shrink-0">
+                {% if current_user.punya_izin('kelola_pesanan') %}
+                <a href="{{ url_for('admin.pesanan', tab='verifikasi') }}"
+                   aria-label="Notifikasi verifikasi pembayaran"
+                   title="Pesanan menunggu verifikasi"
+                   class="relative w-9 h-9 rounded-full border border-slate-200 bg-white hover:bg-soft flex items-center justify-center text-ink transition">
+                    {{ icon('bell', 'w-4 h-4') }}
+                    {% if perlu_verifikasi %}
+                    <span class="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-blue-500 text-white text-[9px] font-bold flex items-center justify-center leading-none">{{ perlu_verifikasi }}</span>
+                    {% endif %}
+                </a>
+                {% endif %}
+                <a href="{{ url_for('akun.pengaturan') }}"
+                   class="inline-flex items-center gap-2 p-1 pr-3 rounded-full border border-slate-200 bg-white hover:bg-soft text-[13px] font-semibold text-ink transition">
+                    {{ avatar(current_user, 'w-[30px] h-[30px] text-[11px]') }}
+                    <span class="max-w-36 truncate">{{ current_user.display_name }}</span>
+                </a>
             </div>
         </header>
 
-        <main class="px-4 lg:px-8 py-6 lg:py-8">
+        <!-- KONTEN UTAMA -->
+        <main class="flex-1 px-4 lg:px-7 py-6 pb-10">
             {% include '_flash.html' %}
             {% block content %}{% endblock %}
         </main>
     </div>
 </div>
 
+<!-- BOTTOM NAV MOBILE -->
 <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 shadow-[0_-4px_16px_rgba(15,23,42,0.04)]">
-    <div class="grid {{ 'grid-cols-6' if menu_hp | length == 6 else 'grid-cols-5' }} text-[11px] font-medium">
+    <div class="grid {{ 'grid-cols-5' if menu_hp | length >= 5 else 'grid-cols-4' }} text-[11px] font-medium">
         {% for endpoint, ic, _, label, active in menu_hp %}
         <a href="{{ url_for(endpoint) }}" class="relative flex flex-col items-center gap-1 py-2.5 {{ 'text-brand font-bold' if active else 'text-muted' }}">
             {{ icon(ic, 'w-5 h-5') }}<span>{{ label }}</span>
             {% if endpoint == 'admin.pesanan' and perlu_verifikasi %}
-            <span class="absolute top-1.5 left-1/2 ml-2 min-w-4 h-4 px-1 rounded-full bg-brand text-white text-[10px] font-bold flex items-center justify-center">{{ perlu_verifikasi }}</span>
+            <span class="absolute top-1.5 left-1/2 ml-2 min-w-4 h-4 px-1 rounded-full bg-blue-500 text-white text-[10px] font-bold flex items-center justify-center">{{ perlu_verifikasi }}</span>
             {% endif %}
         </a>
         {% endfor %}
