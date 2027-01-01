@@ -113,12 +113,24 @@
                     <p class="text-xs font-semibold text-ink">Warna: <span class="font-normal text-muted" data-color-label>{{ produk.swatches[0].name }}</span></p>
                     <div class="flex flex-wrap items-center gap-2">
                         {% for sw in produk.swatches %}
+                        {% set sw_galeri = [] %}
+                        {% if sw.gallery is defined and sw.gallery %}
+                            {% for g_item in sw.gallery %}
+                                {% set g_src = g_item.src if g_item is mapping else g_item %}
+                                {% set g_label = (g_item.label if g_item is mapping else '') or '' %}
+                                {% set _ = sw_galeri.append({'src': url_for('static', filename=g_src), 'label': g_label}) %}
+                            {% endfor %}
+                        {% elif sw.image is defined and sw.image %}
+                            {% set _ = sw_galeri.append({'src': url_for('static', filename=sw.image), 'label': sw.name}) %}
+                        {% endif %}
                         <button type="button"
                                 data-warna-pilihan="{{ sw.id }}" data-warna-nama="{{ sw.name }}"
+                                {% if sw.image is defined and sw.image %}data-image="{{ url_for('static', filename=sw.image) }}"{% endif %}
+                                {% if sw_galeri %}data-gallery='{{ sw_galeri | tojson }}'{% endif %}
                                 aria-pressed="{{ 'true' if loop.first else 'false' }}"
                                 class="w-8 h-8 rounded-full border-2 {{ 'border-brand ring-2 ring-brand/20' if loop.first else 'border-slate-200 hover:border-slate-400' }} p-0.5 cursor-pointer transition"
                                 title="{{ sw.name }}" aria-label="Pilih warna {{ sw.name }}">
-                            <span class="block w-full h-full rounded-full" style="background: {{ sw.hex }};"></span>
+                            <span class="block w-full h-full rounded-full" style="background: {{ sw.hex or '#CBD5E1' }};"></span>
                         </button>
                         {% endfor %}
                     </div>

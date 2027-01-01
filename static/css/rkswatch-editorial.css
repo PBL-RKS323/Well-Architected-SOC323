@@ -12,7 +12,7 @@
   border: none;
   border-radius: 0;
   overflow: hidden;
-  min-height: clamp(500px, calc(100vh - 68px), 700px);
+  min-height: clamp(520px, calc(100vh - 68px), 740px);
   display: flex;
   align-items: stretch;
   box-shadow: none;
@@ -115,7 +115,7 @@
 .hero-editorial-visual {
   position: relative;
   height: 100%;
-  min-height: clamp(500px, calc(100vh - 68px), 700px);
+  min-height: clamp(520px, calc(100vh - 68px), 740px);
   display: flex;
   align-items: center;
   justify-content: center;
