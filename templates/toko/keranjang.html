@@ -123,16 +123,20 @@
                     {% endfor %}
                 </ul>
             </section>
+
+            {% if rekomendasi %}
+            <section class="pt-4 space-y-4">
+                <h2 class="font-display text-lg font-extrabold text-ink">Anda mungkin juga suka</h2>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                    {% for p in rekomendasi[:3] %}{{ kartu(p) }}{% endfor %}
+                </div>
+            </section>
+            {% endif %}
         </div>
 
         <!-- KOLOM KANAN: RINGKASAN & MANFAAT BELANJA -->
         <aside class="space-y-4 lg:sticky lg:top-[88px]">
             <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
-                <div class="flex items-baseline justify-between gap-2">
-                    <h2 class="font-display text-lg font-extrabold text-ink">Total</h2>
-                    <span class="font-display text-2xl font-extrabold text-brand" data-cart-total-display>{{ ringkasan.subtotal | rupiah }}</span>
-                </div>
-
                 <dl class="space-y-2 text-xs sm:text-sm">
                     <div class="flex justify-between gap-2">
                         <dt class="text-muted">Subtotal (<span data-cart-subtotal-count>{{ ringkasan.jumlah }}</span> item)</dt>
@@ -146,9 +150,14 @@
                     {% endif %}
                     <div class="flex justify-between gap-2">
                         <dt class="text-muted">Biaya pengiriman</dt>
-                        <dd class="font-medium text-brand">Dipilih saat checkout</dd>
+                        <dd class="font-medium text-ink">Dipilih saat checkout</dd>
                     </div>
                 </dl>
+
+                <div class="flex items-baseline justify-between gap-2 pt-3 border-t border-slate-100">
+                    <h2 class="font-display text-base font-extrabold text-ink">Total</h2>
+                    <span class="font-display text-2xl font-extrabold text-ink" data-cart-total-display>{{ ringkasan.subtotal | rupiah }}</span>
+                </div>
 
                 {% if ringkasan.bisa_checkout %}
                 <a href="{{ url_for('belanja.checkout') }}"
@@ -167,14 +176,5 @@
             {{ manfaat_belanja() }}
         </aside>
     </div>
-
-    {% if rekomendasi %}
-    <section class="mt-12 space-y-4">
-        <h2 class="font-display text-xl font-extrabold text-ink text-center sm:text-left">Anda mungkin juga suka</h2>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5">
-            {% for p in rekomendasi %}{{ kartu(p) }}{% endfor %}
-        </div>
-    </section>
-    {% endif %}
 {% endif %}
 {% endblock %}

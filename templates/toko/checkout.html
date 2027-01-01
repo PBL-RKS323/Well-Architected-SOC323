@@ -156,13 +156,7 @@
                 {% endfor %}
             </ul>
 
-            <div class="pt-3 border-t border-slate-100 space-y-2.5">
-                <div class="flex items-baseline justify-between gap-2">
-                    <span class="font-display text-base font-extrabold text-ink">Total</span>
-                    <span class="font-display text-2xl font-extrabold text-brand"
-                          data-kurir="{{ total_kurir | rupiah }}"
-                          data-ambil="{{ subtotal | rupiah }}">{{ (total_kurir if kurir else subtotal) | rupiah }}</span>
-                </div>
+            <div class="pt-3 border-t border-slate-100 space-y-3">
                 <dl class="space-y-1.5 text-xs sm:text-sm">
                     <div class="flex justify-between"><dt class="text-muted">Subtotal</dt><dd class="font-bold text-price">{{ subtotal | rupiah }}</dd></div>
                     {% if hemat %}
@@ -173,6 +167,12 @@
                         <dd class="font-semibold text-ink" data-kurir="{{ ongkir_kurir | rupiah }}" data-ambil="Gratis">{{ ongkir_kurir | rupiah if kurir else 'Gratis' }}</dd>
                     </div>
                 </dl>
+                <div class="flex items-baseline justify-between gap-2 pt-3 border-t border-slate-100">
+                    <span class="font-display text-base font-extrabold text-ink">Total</span>
+                    <span class="font-display text-2xl font-extrabold text-ink"
+                          data-kurir="{{ total_kurir | rupiah }}"
+                          data-ambil="{{ subtotal | rupiah }}">{{ (total_kurir if kurir else subtotal) | rupiah }}</span>
+                </div>
             </div>
 
             <button type="submit"
@@ -194,7 +194,7 @@
         <div class="flex items-end justify-between mb-2">
             <div>
                 <p class="text-[11px] text-muted">Total Bayar</p>
-                <p class="font-display text-lg font-extrabold text-brand"
+                <p class="font-display text-lg font-extrabold text-ink"
                    data-kurir="{{ total_kurir | rupiah }}"
                    data-ambil="{{ subtotal | rupiah }}">{{ (total_kurir if kurir else subtotal) | rupiah }}</p>
             </div>
