@@ -48,16 +48,6 @@
 
             <!-- Kartu Daftar Item -->
             <section class="bg-white rounded-2xl border border-slate-200 overflow-hidden divide-y divide-slate-100">
-                <div class="px-5 py-3 bg-brand-soft/40 border-b border-slate-100 flex items-center justify-between gap-3 text-xs">
-                    <div class="flex items-center gap-2 min-w-0">
-                        <span class="shrink-0 bg-white border border-blue-200 text-brand font-bold px-2.5 py-0.5 rounded-full">Kupon</span>
-                        <span class="text-slate-700 truncate">Punya kode voucher? Masukkan di halaman pembayaran.</span>
-                    </div>
-                    <a href="{{ url_for('belanja.checkout') }}" class="shrink-0 font-semibold text-ink hover:text-brand inline-flex items-center gap-1 transition">
-                        Lanjut {{ icon('chevron-right', 'w-3.5 h-3.5') }}
-                    </a>
-                </div>
-
                 <ul>
                     {% for item in items %}
                     {% set p = item.produk %}
@@ -159,16 +149,6 @@
                         <dd class="font-medium text-brand">Dipilih saat checkout</dd>
                     </div>
                 </dl>
-
-                <a href="{{ url_for('belanja.checkout') }}"
-                   class="flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-brand-soft/60 border border-blue-200/70 text-xs hover:bg-brand-soft transition">
-                    <span class="inline-flex items-center gap-1.5 font-semibold text-brand">
-                        {{ icon('tag', 'w-3.5 h-3.5') }} Kupon
-                    </span>
-                    <span class="font-semibold text-brand inline-flex items-center gap-1">
-                        Masukkan kode kupon {{ icon('chevron-right', 'w-3.5 h-3.5') }}
-                    </span>
-                </a>
 
                 {% if ringkasan.bisa_checkout %}
                 <a href="{{ url_for('belanja.checkout') }}"
