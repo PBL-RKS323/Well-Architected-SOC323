@@ -819,54 +819,6 @@ document.querySelectorAll("[data-newsletter-demo-form]").forEach(function (form)
     });
 })();
 
-// Checkout: cek kode kupon via AJAX (external script agar patuh CSP)
-(function () {
-    const btnCek = document.getElementById("btn_cek_kupon");
-    const inputKode = document.getElementById("kode_kupon");
-    const feedback = document.getElementById("kupon_feedback");
-    if (!btnCek || !inputKode || !feedback) {
-        return;
-    }
-    const url = btnCek.dataset.kuponUrl;
-    const subtotalVal = btnCek.dataset.kuponSubtotal || "0";
-
-    btnCek.addEventListener("click", function () {
-        const kode = inputKode.value.trim();
-        if (!kode) {
-            feedback.textContent = "Masukkan kode kupon terlebih dahulu.";
-            feedback.className = "text-xs mt-1.5 text-amber-700 font-medium block";
-            return;
-        }
-        const csrfInput = document.querySelector('input[name="csrf_token"]');
-        const csrfToken = csrfInput ? csrfInput.value : "";
-        fetch(url, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "X-CSRFToken": csrfToken,
-                "X-Requested-With": "XMLHttpRequest",
-            },
-            body: JSON.stringify({ kode: kode, subtotal: subtotalVal }),
-        })
-            .then(function (res) {
-                return res.json().then(function (data) { return { ok: res.ok, data: data }; });
-            })
-            .then(function (result) {
-                if (result.ok && result.data && result.data.valid) {
-                    feedback.textContent = result.data.pesan || "Kode kupon valid.";
-                    feedback.className = "text-xs mt-1.5 text-emerald-700 font-semibold block";
-                } else {
-                    feedback.textContent = (result.data && result.data.pesan) || "Kode kupon tidak valid.";
-                    feedback.className = "text-xs mt-1.5 text-coral font-medium block";
-                }
-            })
-            .catch(function () {
-                feedback.textContent = "Gagal memeriksa kode kupon.";
-                feedback.className = "text-xs mt-1.5 text-coral font-medium block";
-            });
-    });
-})();
-
 // Konfirmasi pembayaran: tampilkan nama file bukti transfer yang dipilih
 document.addEventListener("change", function (event) {
     const input = event.target.closest("[data-bukti-input]");
