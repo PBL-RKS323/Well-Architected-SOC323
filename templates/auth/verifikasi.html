@@ -1,25 +1,37 @@
 {% extends 'layouts/polos.html' %}
 {% from '_macros.html' import kolom_kode, tombol_utama %}
+{% from '_icons.html' import icon %}
 {% block title %}{{ judul }} - {{ app_name }}{% endblock %}
 {% block content %}
-<div class="text-center mb-6">
-    <h1 class="font-display text-3xl font-extrabold">{{ judul }}</h1>
-    <p class="text-muted mt-2">Masukkan kode 6 digit yang kami kirim ke <span class="font-semibold text-ink">{{ email }}</span>.</p>
-</div>
-<div class="bg-white sm:p-7 sm:rounded-2xl sm:shadow-[0_8px_30px_rgba(15,23,42,0.06)] sm:border sm:border-slate-100">
-    <form method="POST" class="space-y-5" novalidate data-kirim-sekali>
+<div class="bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-8">
+    <div class="text-center mb-6">
+        <span class="w-12 h-12 rounded-2xl bg-brand-soft text-brand inline-flex items-center justify-center mb-4">
+            {{ icon('shield-check', 'w-5 h-5') }}
+        </span>
+        <h1 class="font-display text-2xl font-extrabold text-ink tracking-tight">{{ judul }}</h1>
+        <p class="text-sm text-muted mt-1.5 leading-relaxed">Masukkan kode 6 digit yang kami kirim ke <span class="font-semibold text-ink">{{ email }}</span>.</p>
+    </div>
+
+    <form method="POST" class="space-y-4" novalidate data-kirim-sekali>
         {{ form.hidden_tag() }}
         {{ kolom_kode(form.kode) }}
-        {{ tombol_utama(form.submit) }}
+        <div class="pt-1">
+            {{ tombol_utama(form.submit) }}
+        </div>
     </form>
+
     <form method="POST" action="{{ url_for(kirim_ulang_endpoint|default('auth.verifikasi_kirim_ulang')) }}" class="mt-4 text-center">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <span class="text-sm text-muted">Belum menerima kode?</span>
-        <button type="submit" class="min-h-11 px-2 text-sm font-semibold text-brand hover:underline cursor-pointer">Kirim ulang</button>
+        <span class="text-xs text-muted">Belum menerima kode?</span>
+        <button type="submit" class="min-h-9 px-2 text-xs font-semibold text-brand hover:underline cursor-pointer">Kirim ulang</button>
     </form>
-    <p class="text-xs text-muted text-center">Kode berlaku {{ config.OTP_BERLAKU_MENIT }} menit. Cek juga folder Spam atau Promosi.</p>
+
+    <p class="mt-2 text-xs text-muted text-center leading-relaxed">
+        Kode berlaku {{ config.OTP_BERLAKU_MENIT }} menit. Cek juga folder Spam atau Promosi.
+    </p>
+
+    <p class="mt-5 pt-5 border-t border-slate-100 text-center text-xs text-muted">
+        Salah akun? <a href="{{ url_for('auth.login') }}" class="text-brand font-semibold hover:underline">Kembali ke halaman masuk</a>
+    </p>
 </div>
-<p class="mt-6 text-center text-sm text-muted">
-    Salah akun? <a href="{{ url_for('auth.login') }}" class="text-brand font-semibold hover:underline">Kembali ke halaman masuk</a>
-</p>
 {% endblock %}

@@ -18,11 +18,18 @@ from forms.auth_form import PASSWORD_POLICY, PASSWORD_POLICY_MESSAGE, NAMA_POLIC
 from helpers.kata_sandi import buat_kata_sandi_sementara  # noqa: E402
 from helpers.email import mail, email_aktif  # noqa: E402
 from helpers.katalog_contoh import isi_katalog  # noqa: E402
+from helpers.seed_rkswatch import isi_katalog_rkswatch  # noqa: E402
 from helpers.security_logger import init_security_logger, log_event  # noqa: E402
 from helpers.waktu import format_tanggal, format_hari  # noqa: E402
 from middlewares.auth_middleware import init_auth_middleware  # noqa: E402
 from models import db  # noqa: E402
 from models.produk import Produk  # noqa: E402,F401  (wajib diimpor agar terbaca oleh migrasi)
+from models.produk_galeri import ProdukGaleri  # noqa: E402,F401
+from models.produk_warna import ProdukWarna  # noqa: E402,F401
+from models.produk_warna_galeri import ProdukWarnaGaleri  # noqa: E402,F401
+from models.produk_ukuran import ProdukUkuran  # noqa: E402,F401
+from models.produk_highlight import ProdukHighlight  # noqa: E402,F401
+from models.faq import Faq  # noqa: E402,F401
 from models.keranjang import KeranjangItem  # noqa: E402,F401
 from models.pesanan import Pesanan, PesananItem, PesananRiwayat  # noqa: E402,F401
 from models.alamat import Alamat  # noqa: E402,F401
@@ -216,6 +223,17 @@ def register_commands(app):
             raise click.ClickException(str(e))
         click.echo(f"{dibuat} produk contoh ditambahkan, {diperbarui} foto diperbarui, "
                    f"{dilengkapi} produk dilengkapi spesifikasinya.")
+
+    @app.cli.command("seed-rkswatch")
+    def seed_rkswatch():
+        """Mengisi katalog RKSWATCH: 4 kategori, 21 produk (varian warna, galeri, ukuran, highlight), FAQ.
+        Perintah: flask seed-rkswatch"""
+        try:
+            hasil = isi_katalog_rkswatch(app)
+        except ValueError as e:
+            raise click.ClickException(str(e))
+        click.echo(f"{hasil['produk']} produk RKSWATCH ditambahkan, {hasil['kategori']} kategori, "
+                   f"{hasil['faq']} FAQ.")
 
     @app.cli.command("buat-pengguna")
     @click.option("--nama", required=True, help="Nama lengkap")

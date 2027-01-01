@@ -1,19 +1,49 @@
 {% extends 'base.html' %}
-{# Layout tanpa navigasi untuk halaman login & register #}
-{% block body_class %}bg-white sm:bg-soft{% endblock %}
+{# Layout bersih dengan backdrop studio dan foto smartband di pergelangan tangan untuk autentikasi #}
+{% block body_class %}{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/rkswatch-editorial.css') }}">
+{% endblock %}
 {% block body %}
 {% from '_icons.html' import icon %}
-<div class="px-4 pt-4">
-    <a href="{{ url_for('toko.beranda') }}" class="inline-flex items-center gap-2 min-h-11 pr-3 text-sm font-medium text-muted hover:text-ink">
-        <span class="w-9 h-9 rounded-xs bg-white border border-gray-200 flex items-center justify-center text-gray-700 shadow-xs">{{ icon('arrow-left', 'w-4 h-4') }}</span>
-        Kembali ke toko
-    </a>
+<div class="min-h-screen flex flex-col">
+    <header class="h-[68px] bg-white border-b border-slate-200 px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-4 shrink-0">
+        <a href="{{ url_for('toko.beranda') }}" class="inline-flex items-center shrink-0" aria-label="Beranda {{ app_name }}">
+            <img src="{{ url_for('static', filename='images/rkswatch/logo.png') }}" alt="{{ app_name }}" class="h-8 sm:h-9 w-auto object-contain">
+        </a>
+        <div class="flex items-center gap-4 text-xs sm:text-sm">
+            <a href="{{ url_for('toko.syarat_ketentuan') }}" class="hidden md:inline text-muted hover:text-ink transition">Syarat &amp; Ketentuan</a>
+            <a href="{{ url_for('toko.privasi') }}" class="hidden md:inline text-muted hover:text-ink transition">Privasi</a>
+            <a href="{{ url_for('toko.beranda') }}" class="inline-flex items-center gap-2 min-h-9 px-3.5 rounded-full border border-slate-200 bg-white hover:bg-soft text-xs font-semibold text-ink transition whitespace-nowrap">
+                {{ icon('arrow-left', 'w-3.5 h-3.5') }}
+                Kembali ke toko
+            </a>
+        </div>
+    </header>
+
+    <main class="auth-stage-clean">
+        <div class="auth-left-showcase">
+            <div class="auth-intro-clean">
+                <div class="auth-scene-kicker">
+                    <span class="auth-kicker-bar" aria-hidden="true"></span>
+                    <span class="auth-kicker-text">RKS<span>WATCH</span></span>
+                </div>
+                <h2 class="auth-scene-title">Satu Akun untuk Semua Wearable</h2>
+                <p class="auth-scene-desc">Kelola perangkat, garansi resmi, dan pesanan Anda di satu tempat.</p>
+            </div>
+            <div class="auth-wrist-wrap">
+                <img src="{{ url_for('static', filename='images/rkswatch/banners/auth-wrist-band.jpg') }}"
+                     alt="{{ app_name }} smartband di pergelangan tangan"
+                     class="auth-wrist-img">
+            </div>
+        </div>
+
+        <div class="auth-right-card-wrap">
+            <div class="w-full max-w-[540px]">
+                {% include '_flash.html' %}
+                {% block content %}{% endblock %}
+            </div>
+        </div>
+    </main>
 </div>
-<main class="flex flex-col items-center px-4 pt-6 pb-12 sm:pt-10">
-    <a href="{{ url_for('toko.beranda') }}" class="font-display font-extrabold text-2xl tracking-tight text-ink mb-6">{{ app_name }}</a>
-    <div class="w-full max-w-md">
-        {% include '_flash.html' %}
-        {% block content %}{% endblock %}
-    </div>
-</main>
 {% endblock %}

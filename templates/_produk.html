@@ -2,12 +2,13 @@
 
 {% set IKON_KATEGORI = {
     'Handphone': 'smartphone', 'Laptop': 'laptop', 'Smartwatch': 'watch',
-    'Tablet': 'tablet', 'Audio': 'headphones', 'Aksesoris': 'cable'
+    'Smartwatch Harian': 'watch', 'Smartwatch Olahraga': 'watch', 'Smartwatch Premium': 'watch',
+    'Smartband': 'watch', 'Tablet': 'tablet', 'Audio': 'headphones', 'Aksesoris': 'cable'
 } %}
 
-{# Tombol Tambah ke Keranjang bergaya e-shop #}
+{# Tombol Tambah ke Keranjang gaya RKSWATCH #}
 {% macro _tombol_tambah(produk) %}
-{% set kelas = "w-8 h-8 rounded-xs bg-brand hover:bg-brand-dark text-white flex items-center justify-center cursor-pointer shadow-xs transition" %}
+{% set kelas = "w-9 h-9 rounded-full bg-dark hover:bg-dark-hover text-white flex items-center justify-center cursor-pointer transition shrink-0" %}
 {% if not g.user %}
 <a href="{{ url_for('auth.login', next=url_for('toko.produk_detail', produk_id=produk.id)) }}" aria-label="Masuk untuk membeli {{ produk.nama_produk }}" class="{{ kelas }}">{{ icon('shopping-bag', 'w-4 h-4') }}</a>
 {% elif g.user.punya_izin('belanja') %}
@@ -19,63 +20,134 @@
 {% endif %}
 {% endmacro %}
 
-{# Kartu produk e-shop gaya Shopee Web: simpel, bersih, border halus, tanpa rounded berlebihan #}
+{# Kartu produk RKSWATCH: bersih, rounded-2xl, auto-switch angle 0.5s saat hover, dan ganti warna interaktif #}
 {% macro kartu(produk, cls="") %}
-<article class="bg-white rounded-xs p-3.5 flex flex-col border border-gray-200/90 hover:border-brand/40 hover:shadow-md transition duration-150 group relative {{ cls }}">
-    <div class="relative rounded-xs bg-white aspect-square overflow-hidden mb-2.5 border border-gray-100">
+{% set card_gallery = [] %}
+{% if produk.gallery is defined and produk.gallery %}
+    {% for item in produk.gallery %}
+        {% set item_src = item.src if item is mapping else item %}
+        {% set item_label = (item.label if item is mapping else '') or '' %}
+        {% set _ = card_gallery.append({'src': url_for('static', filename=item_src), 'label': item_label}) %}
+    {% endfor %}
+{% elif produk.swatches is defined and produk.swatches and produk.swatches[0].gallery %}
+    {% for item in produk.swatches[0].gallery %}
+        {% set item_src = item.src if item is mapping else item %}
+        {% set item_label = (item.label if item is mapping else '') or '' %}
+        {% set _ = card_gallery.append({'src': url_for('static', filename=item_src), 'label': item_label}) %}
+    {% endfor %}
+{% endif %}
+{% set has_angles = card_gallery | length > 1 %}
+<article class="bg-white rounded-2xl p-3 flex flex-col border border-slate-200 hover:-translate-y-0.5 hover:shadow-md transition duration-150 group relative {{ cls }}"
+         data-product-card data-product-name="{{ produk.nama_produk }}">
+    <div class="relative rounded-xl bg-white aspect-square overflow-hidden mb-3 border border-slate-100"
+         data-card-media
+         data-angle-idx="0"
+         {% if card_gallery %}data-card-gallery='{{ card_gallery | tojson }}'{% endif %}>
         <a href="{{ url_for('toko.produk_detail', produk_id=produk.id) }}" class="block w-full h-full">
             <img src="{{ url_for('static', filename='uploads/' ~ produk.gambar) }}" alt="{{ produk.nama_produk }}" loading="lazy"
-                 class="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-200">
+                 data-card-img
+                 class="w-full h-full object-contain p-3 group-hover:scale-105 transition duration-200">
         </a>
+        {% if has_angles %}
+        <div class="absolute bottom-2 inset-x-0 flex items-center justify-center gap-1 pointer-events-none z-10"
+             data-card-dots aria-hidden="true">
+            {% for _item in card_gallery %}
+            <span data-card-dot
+                  class="h-1.5 rounded-full transition-all duration-200 {{ 'w-3.5 bg-dark' if loop.first else 'w-1.5 bg-slate-300' }}"></span>
+            {% endfor %}
+        </div>
+        {% endif %}
         {% if produk.stok == 0 %}
-            <span class="absolute top-1.5 left-1.5 bg-gray-900/80 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-xs">Habis</span>
+            <span class="absolute top-2 left-2 bg-dark text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Habis</span>
         {% elif produk.diskon_persen %}
-            <span class="absolute top-1.5 left-1.5 bg-brand text-white text-[10px] font-bold px-1.5 py-0.5 rounded-xs shadow-xs">
+            <span class="absolute top-2 left-2 bg-brand text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
                 -{{ produk.diskon_persen }}%
             </span>
         {% endif %}
-        {# Tombol Favorit di pojok kanan atas foto #}
         {% if g.user and g.user.punya_izin('belanja') %}
-        <form action="{{ url_for('belanja.favorit_toggle', produk_id=produk.id) }}" method="POST" class="absolute top-1.5 right-1.5 z-10">
+        {% set is_fav = (g.user.daftar_favorit is defined and g.user.daftar_favorit.filter_by(produk_id=produk.id).first() is not none) %}
+        <form action="{{ url_for('belanja.favorit_toggle', produk_id=produk.id) }}" method="POST"
+              data-wishlist-form data-produk-id="{{ produk.id }}"
+              class="absolute top-2.5 right-2.5 z-20">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <input type="hidden" name="next" value="{{ request.full_path.rstrip('?') }}">
-            <button type="submit" aria-label="Favoritkan {{ produk.nama_produk }}"
-                    class="w-6 h-6 rounded-xs bg-white/90 hover:bg-white text-gray-400 hover:text-coral flex items-center justify-center shadow-xs transition cursor-pointer">
-                {{ icon('heart', 'w-3.5 h-3.5') }}
+            <button type="submit"
+                    data-wishlist-btn data-produk-id="{{ produk.id }}"
+                    aria-label="{{ 'Hapus ' ~ produk.nama_produk ~ ' dari wishlist' if is_fav else 'Simpan ' ~ produk.nama_produk ~ ' ke wishlist' }}"
+                    aria-pressed="{{ 'true' if is_fav else 'false' }}"
+                    class="w-8 h-8 rounded-full border flex items-center justify-center transition-colors duration-200 cursor-pointer {{ 'bg-red-50 border-red-200 text-red-500 hover:bg-red-100' if is_fav else 'bg-white/95 border-slate-200 text-ink hover:border-red-200 hover:text-red-500' }}">
+                <span data-heart-outline class="{{ 'hidden' if is_fav else '' }}">{{ icon('heart', 'w-4 h-4') }}</span>
+                <span data-heart-filled class="{{ '' if is_fav else 'hidden' }}">{{ icon('heart-fill', 'w-4 h-4') }}</span>
             </button>
         </form>
+        {% elif not g.user %}
+        <a href="{{ url_for('auth.login', next=request.full_path.rstrip('?')) }}"
+           aria-label="Masuk untuk menyimpan {{ produk.nama_produk }} ke wishlist"
+           class="absolute top-2.5 right-2.5 z-20 w-8 h-8 rounded-full bg-white/95 border border-slate-200 hover:border-red-200 text-ink hover:text-red-500 flex items-center justify-center transition-colors duration-200">
+            {{ icon('heart', 'w-4 h-4') }}
+        </a>
+        {% else %}
+        <a href="{{ url_for('belanja.favorit') if g.user.punya_izin('belanja') else url_for('admin.dashboard') }}"
+           aria-label="Wishlist {{ produk.nama_produk }}"
+           class="absolute top-2.5 right-2.5 z-20 w-8 h-8 rounded-full bg-white/95 border border-slate-200 text-muted flex items-center justify-center opacity-70"
+           title="Login sebagai pelanggan untuk menyimpan wishlist">
+            {{ icon('heart', 'w-4 h-4') }}
+        </a>
         {% endif %}
     </div>
 
-    <!-- Kategori tag -->
-    <span class="text-[10px] font-semibold uppercase tracking-wider text-gray-400 mb-1">{{ produk.kategori }}</span>
+    <span class="text-[11px] font-medium text-muted mb-0.5">{{ produk.kategori }}</span>
 
-    <!-- Nama Produk -->
-    <a href="{{ url_for('toko.produk_detail', produk_id=produk.id) }}" class="mb-1.5 flex-1">
-        <h3 class="text-xs sm:text-sm font-medium leading-snug line-clamp-2 text-gray-900 group-hover:text-brand transition">{{ produk.nama_produk }}</h3>
+    <a href="{{ url_for('toko.produk_detail', produk_id=produk.id) }}" class="mb-1">
+        <h3 class="text-sm font-bold leading-snug line-clamp-2 text-ink group-hover:text-brand transition">{{ produk.nama_produk }}</h3>
     </a>
 
-    <!-- Rating Bintang -->
-    <div class="flex items-center gap-1 mb-2">
-        <div class="flex text-amber-400">
-            {% for _ in range(5) %}
-            <svg class="w-3 h-3 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-            {% endfor %}
-        </div>
-        <span class="text-[10px] text-gray-400 font-medium">(25)</span>
-    </div>
+    {% if produk.spec_short is defined and produk.spec_short %}
+    <p class="text-[11.5px] text-muted leading-snug line-clamp-2 mb-1">{{ produk.spec_short }}</p>
+    {% endif %}
 
-    <!-- Harga & Tombol Beli -->
-    <div class="flex items-end justify-between gap-2 pt-2 border-t border-gray-100 mt-auto">
-        <div>
-            {% if produk.diskon_persen %}
-                <p class="text-[11px] text-gray-400 line-through">{{ produk.harga_normal | rupiah }}</p>
-            {% endif %}
-            <p class="font-bold text-sm sm:text-base text-brand">{{ produk.harga | rupiah }}</p>
-        </div>
-        {% if produk.stok > 0 %}
-            {{ _tombol_tambah(produk) }}
+    {% if produk.swatches is defined and produk.swatches %}
+    <div class="flex flex-wrap items-center gap-1.5 my-2" data-swatch-row>
+        {% for sw in produk.swatches %}
+        {% set sw_gallery = [] %}
+        {% if sw.gallery is defined and sw.gallery %}
+            {% for g_item in sw.gallery %}
+                {% set g_src = g_item.src if g_item is mapping else g_item %}
+                {% set g_label = (g_item.label if g_item is mapping else '') or '' %}
+                {% set _ = sw_gallery.append({'src': url_for('static', filename=g_src), 'label': g_label}) %}
+            {% endfor %}
+        {% elif sw.image is defined and sw.image %}
+            {% set _ = sw_gallery.append({'src': url_for('static', filename=sw.image), 'label': sw.name}) %}
         {% endif %}
+        <button type="button"
+                data-card-swatch
+                data-color-name="{{ sw.name }}"
+                {% if sw.image is defined and sw.image %}data-image="{{ url_for('static', filename=sw.image) }}"{% endif %}
+                {% if sw_gallery %}data-gallery='{{ sw_gallery | tojson }}'{% endif %}
+                aria-label="Pilih warna {{ sw.name }}"
+                aria-pressed="{{ 'true' if loop.first else 'false' }}"
+                title="{{ sw.name }}"
+                class="w-4 h-4 rounded-full border cursor-pointer transition {{ 'border-brand ring-2 ring-brand ring-offset-1' if loop.first else 'border-slate-300 hover:border-slate-500' }}"
+                style="background: {{ sw.hex or '#CBD5E1' }};"></button>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="flex flex-wrap items-end justify-between gap-2 pt-2.5 border-t border-slate-100 mt-auto">
+        <div class="min-w-0">
+            {% if produk.diskon_persen %}
+                <p class="text-[11px] text-muted line-through">{{ produk.harga_normal | rupiah }}</p>
+            {% endif %}
+            <p class="font-bold text-sm text-price">{{ produk.harga | rupiah }}</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+            {% if produk.stok > 0 %}
+                <span class="hidden sm:inline text-[11px] font-semibold text-emerald-700 whitespace-nowrap">Tersedia &middot; {{ produk.stok }}</span>
+                {{ _tombol_tambah(produk) }}
+            {% else %}
+                <span class="text-[11px] font-semibold text-coral">Habis</span>
+            {% endif %}
+        </div>
     </div>
 </article>
 {% endmacro %}
@@ -83,6 +155,6 @@
 {# Bintang rating 1-5 (dibulatkan), dengan teks untuk pembaca layar #}
 {% macro bintang(nilai, cls="w-4 h-4") %}
 <span class="inline-flex items-center gap-0.5" role="img" aria-label="Rating {{ nilai }} dari 5">
-    {% for i in range(1, 6) %}{{ icon('star', cls ~ ' ' ~ ('fill-amber-400 text-amber-400' if i <= (nilai | round) else 'fill-slate-200 text-slate-200')) }}{% endfor %}
+    {% for i in range(1, 6) %}{{ icon('star', cls ~ ' ' ~ ('fill-brand text-brand' if i <= (nilai | round) else 'fill-slate-200 text-slate-200')) }}{% endfor %}
 </span>
 {% endmacro %}

@@ -2,209 +2,270 @@
 {% from '_icons.html' import icon %}
 {% from '_produk.html' import kartu, IKON_KATEGORI %}
 
-{% block content %}
-<div class="space-y-12 md:space-y-16">
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/rkswatch-editorial.css') }}">
+{% endblock %}
 
-    <!-- HERO CAROUSEL SECTION: YOUR ONE-STOP ELECTRONIC MARKET -->
-    {% if unggulan %}
-    <section class="bg-white rounded-xs border border-gray-200/80 p-6 md:p-10 lg:p-12 relative overflow-hidden shadow-xs" data-carousel aria-label="Produk unggulan" aria-roledescription="carousel">
-        <div class="flex overflow-x-auto snap-x snap-mandatory scrollbar-none rounded-xs" data-carousel-track>
+{% block hero %}
+{% set hero_themes = [
+    {'accent': '#28C7D9', 'top': '#E3ECF3', 'bottom': '#B9CBD9', 'edge': '#DCE6EF'},
+    {'accent': '#5E8068', 'top': '#E6EEE8', 'bottom': '#BFD0C4', 'edge': '#DCE6DE'},
+    {'accent': '#EA580C', 'top': '#F8ECE3', 'bottom': '#E8C8B2', 'edge': '#F2DFD1'},
+    {'accent': '#B08D57', 'top': '#F5EFE4', 'bottom': '#DDD0B8', 'edge': '#EDE4D5'},
+] %}
+{% if unggulan %}
+<!-- HERO CAROUSEL SECTION: RKSWATCH SPLIT-CIRCLE EDITORIAL (FULL WIDTH) -->
+<section class="hero-editorial" id="heroCarousel" data-carousel aria-label="Produk unggulan" aria-roledescription="carousel"
+         style="--hero-accent: #28C7D9; --arch-top: #E3ECF3; --arch-bottom: #B9CBD9; --arch-edge: #DCE6EF;">
+    <div class="hero-editorial-watermark" aria-hidden="true">{{ app_name }}</div>
+
+    <div class="hero-editorial-inner">
+        <nav class="hero-editorial-pagination" aria-label="Pilih slide produk unggulan">
             {% for p in unggulan %}
-            <div class="w-full shrink-0 snap-start grid md:grid-cols-2 gap-8 items-center"
-                 role="group" aria-roledescription="slide" aria-label="{{ loop.index }} dari {{ unggulan | length }}">
-                <div class="space-y-4 text-center md:text-left z-10">
-                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
-                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xs text-xs font-bold bg-brand-soft text-brand">
-                            {{ icon('zap', 'w-3.5 h-3.5') }} SALE &amp; DISKON SETIAP HARI
-                        </span>
-                        {% if p.diskon_persen %}
-                        <span class="text-xs font-bold text-coral bg-red-50 px-2.5 py-1 rounded-xs">Diskon {{ p.diskon_persen }}%</span>
-                        {% endif %}
-                    </div>
-                    <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-ink leading-tight tracking-tight">
-                        {{ p.nama_produk }}
-                    </h1>
-                    <p class="text-sm md:text-base text-muted max-w-lg leading-relaxed">
-                        {{ p.ringkasan_spesifikasi or 'Pusat belanja gadget, laptop, dan produk elektronik original bergaransi resmi.' }}
-                    </p>
-                    <div class="flex items-center justify-center md:justify-start gap-4 pt-1">
-                        {% if p.diskon_persen %}
-                        <p class="text-sm text-muted line-through">{{ p.harga_normal | rupiah }}</p>
-                        {% endif %}
-                        <p class="font-display font-extrabold text-2xl md:text-3xl text-ink">{{ p.harga | rupiah }}</p>
-                    </div>
-                    <div class="pt-2 flex flex-wrap justify-center md:justify-start gap-4">
-                        <a href="{{ url_for('toko.produk_detail', produk_id=p.id) }}" class="inline-flex items-center gap-2 bg-brand hover:bg-brand-dark text-white font-bold text-sm px-6 py-2.5 rounded-xs shadow-xs transition">
-                            Lihat Produk {{ icon('arrow-right', 'w-4 h-4') }}
-                        </a>
-                        <a href="{{ url_for('toko.jelajah') }}" class="inline-flex items-center gap-2 bg-gray-100 hover:bg-gray-200 text-ink font-medium text-sm px-6 py-2.5 rounded-xs transition">
-                            Semua Produk
-                        </a>
-                    </div>
-                </div>
+            {% set theme = hero_themes[loop.index0 % (hero_themes | length)] %}
+            <button type="button"
+                    class="hero-page-btn{% if loop.first %} active{% endif %}"
+                    data-hero-slide="{{ loop.index0 }}"
+                    data-accent="{{ theme.accent }}"
+                    data-arch-top="{{ theme.top }}"
+                    data-arch-bottom="{{ theme.bottom }}"
+                    data-arch-edge="{{ theme.edge }}"
+                    aria-label="Slide {{ '%02d' | format(loop.index) }}: {{ p.nama_produk }}"
+                    aria-pressed="{{ 'true' if loop.first else 'false' }}">
+                <span>{{ '%02d' | format(loop.index) }}</span>
+            </button>
+            {% endfor %}
+        </nav>
 
-                <!-- HERO IMAGE SHOWCASE -->
-                <div class="relative flex items-center justify-center">
-                    <div class="w-full max-w-md aspect-4/3 rounded-xs bg-slate-50 border border-gray-100 p-6 flex items-center justify-center relative">
-                        <img src="{{ url_for('static', filename='uploads/' ~ p.gambar) }}" alt="{{ p.nama_produk }}"
-                             class="max-h-64 object-contain drop-shadow-sm transform hover:scale-105 transition duration-300" {{ 'loading=lazy' if not loop.first }}>
+        <div class="hero-editorial-visual">
+            <div class="hero-arch-wrap" aria-hidden="true">
+                {% for p in unggulan %}
+                {% set theme = hero_themes[loop.index0 % (hero_themes | length)] %}
+                <svg class="hero-arch-svg hero-arch-layer{% if loop.first %} active{% endif %}"
+                     viewBox="0 0 420 720" preserveAspectRatio="xMidYMid slice">
+                    <defs>
+                        <linearGradient id="heroArchGrad-{{ loop.index0 }}" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color: {{ theme.bottom }}; stop-opacity: 0.92;" />
+                            <stop offset="32%" style="stop-color: {{ theme.top }}; stop-opacity: 0.96;" />
+                            <stop offset="68%" style="stop-color: {{ theme.edge }}; stop-opacity: 0.94;" />
+                            <stop offset="100%" style="stop-color: {{ theme.bottom }}; stop-opacity: 0.96;" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M 122 0 L 298 0 L 298 118 C 298 190, 404 226, 404 360 C 404 494, 298 530, 298 602 L 298 720 L 122 720 L 122 602 C 122 530, 16 494, 16 360 C 16 226, 122 190, 122 118 Z"
+                          fill="url(#heroArchGrad-{{ loop.index0 }})" />
+                </svg>
+                {% endfor %}
+                <svg class="hero-arch-svg hero-arch-ring" viewBox="0 0 420 720" preserveAspectRatio="xMidYMid slice">
+                    <defs>
+                        <radialGradient id="heroHaloGlow" cx="50%" cy="50%" r="50%">
+                            <stop offset="56%" stop-color="#FFFFFF" stop-opacity="0.98" />
+                            <stop offset="78%" stop-color="#FFFFFF" stop-opacity="0.52" />
+                            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+                        </radialGradient>
+                        <filter id="heroRingShadow" x="-25%" y="-25%" width="150%" height="150%">
+                            <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#FFFFFF" flood-opacity="0.9" />
+                        </filter>
+                    </defs>
+                    <circle cx="210" cy="360" r="154" fill="url(#heroHaloGlow)" />
+                    <circle cx="210" cy="360" r="144" fill="none" stroke="#FFFFFF" stroke-width="11" filter="url(#heroRingShadow)" />
+                </svg>
+            </div>
+
+            <div class="hero-product-stage">
+                {% for p in unggulan %}
+                <a href="{{ url_for('toko.produk_detail', produk_id=p.id) }}"
+                   class="hero-product-slide{% if loop.first %} active{% endif %}"
+                   aria-hidden="{{ 'false' if loop.first else 'true' }}"
+                   tabindex="{{ '0' if loop.first else '-1' }}">
+                    <img src="{{ url_for('static', filename='uploads/' ~ p.gambar) }}" alt="{{ p.nama_produk }}" {{ 'loading=lazy' if not loop.first }}>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="hero-editorial-copy">
+            {% for p in unggulan %}
+            <div class="hero-copy-slide{% if loop.first %} active{% endif %}"
+                 role="group" aria-roledescription="slide"
+                 aria-label="{{ loop.index }} dari {{ unggulan | length }}"
+                 aria-hidden="{{ 'false' if loop.first else 'true' }}">
+                <div class="hero-cat-rail" aria-hidden="true">
+                    <span>{{ p.kategori }}</span>
+                    <i class="hero-cat-bar"></i>
+                </div>
+                <div class="hero-copy-main">
+                    {% if p.diskon_persen %}
+                    <div class="hero-badge-row">
+                        <span class="text-xs font-bold text-coral bg-red-50 px-3 py-1 rounded-full">Diskon {{ p.diskon_persen }}%</span>
+                    </div>
+                    {% endif %}
+                    {% if loop.first %}
+                    <h1 class="hero-editorial-title">{{ p.nama_produk }}</h1>
+                    {% else %}
+                    <h2 class="hero-editorial-title">{{ p.nama_produk }}</h2>
+                    {% endif %}
+                    {% set desc_first = ((p.deskripsi or '') | trim).split('.', 1)[0] | trim %}
+                    {% if desc_first %}
+                        {% set hero_desc = desc_first ~ ('.' if '.' in (p.deskripsi or '') else '') %}
+                    {% elif p.ringkasan_spesifikasi %}
+                        {% set hero_desc = p.ringkasan_spesifikasi %}
+                    {% else %}
+                        {% set hero_desc = 'Desain presisi dan nyaman untuk menemani rutinitas harian Anda bersama ' ~ app_name ~ '.' %}
+                    {% endif %}
+                    <p class="hero-editorial-desc">
+                        {{ hero_desc }}
+                    </p>
+                    <div class="hero-meta-strip">
+                        <span class="hero-meta-price">{{ p.harga | rupiah }}</span>
+                        {% if p.diskon_persen %}
+                        <span class="hero-meta-old">{{ p.harga_normal | rupiah }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="hero-cta-row">
+                        <a href="{{ url_for('toko.produk_detail', produk_id=p.id) }}" class="hero-editorial-cta"{{ '' if loop.first else ' tabindex="-1"' }}>
+                            <span>Belanja Sekarang</span>
+                            {{ icon('arrow-right', 'w-4 h-4') }}
+                        </a>
+                        <a href="{{ url_for('toko.jelajah') }}" class="hero-editorial-cta-ghost"{{ '' if loop.first else ' tabindex="-1"' }}>
+                            Lihat Koleksi
+                        </a>
                     </div>
                 </div>
             </div>
             {% endfor %}
         </div>
+    </div>
 
-        {% if unggulan | length > 1 %}
-        <div class="flex justify-center items-center gap-2 pt-6">
-            {% for p in unggulan %}
-            <button type="button" data-carousel-dot="{{ loop.index0 }}" aria-label="Tampilkan slide {{ loop.index }}"
-                    class="w-6 h-6 flex items-center justify-center cursor-pointer">
-                <span class="block h-1.5 w-1.5 rounded-full bg-slate-300 transition-all data-[aktif]:w-5 data-[aktif]:bg-brand" {{ 'data-aktif' if loop.first }}></span>
-            </button>
-            {% endfor %}
-            <button type="button" data-carousel-jeda aria-label="Jeda putar otomatis"
-                    class="w-6 h-6 flex items-center justify-center rounded-xs text-muted hover:text-ink cursor-pointer">
-                <span data-ikon-jeda>{{ icon('pause', 'w-3.5 h-3.5') }}</span>
-                <span data-ikon-putar class="hidden">{{ icon('play', 'w-3.5 h-3.5') }}</span>
-            </button>
+    {% if unggulan | length > 1 %}
+    <div class="hero-editorial-bottom">
+        <button type="button" class="hero-scroll-btn" data-hero-scroll aria-label="Gulir ke slide berikutnya atau kategori">
+            <span>SCROLL</span>
+            <span class="hero-mouse-icon" aria-hidden="true"><i></i></span>
+        </button>
+    </div>
+    {% endif %}
+</section>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="space-y-12 md:space-y-14">
+
+    {% if not unggulan %}
+    <section class="rounded-3xl bg-white p-8 md:p-14 text-center border border-slate-200 shadow-xs">
+        <span class="story-kicker">{{ app_name }}</span>
+        <h1 class="font-display text-3xl md:text-4xl font-extrabold text-ink">Presisi Wearable untuk Setiap Ritme Hari Anda</h1>
+        <p class="text-muted mt-3 max-w-xl mx-auto">Koleksi smartwatch, smartband, dan perangkat pilihan original dari {{ app_name }} dengan transaksi aman dan terpercaya.</p>
+        <div class="mt-6">
+            <a href="{{ url_for('toko.jelajah') }}" class="hero-editorial-cta">
+                Jelajahi Katalog {{ icon('arrow-right', 'w-4 h-4') }}
+            </a>
         </div>
-        {% endif %}
-    </section>
-    {% else %}
-    <section class="rounded-xs bg-white p-8 md:p-12 text-center border border-gray-200/80">
-        <h1 class="font-display text-3xl font-extrabold text-ink">e-shop. Electronic Market</h1>
-        <p class="text-muted mt-2">Pusat belanja gadget dan aksesoris elektronik terpercaya.</p>
     </section>
     {% endif %}
 
-    <!-- BRAND PARTNERS BAR -->
-    <section class="border-y border-slate-100 py-6 bg-white rounded-xs px-4">
-        <p class="text-[11px] font-bold uppercase tracking-widest text-center text-slate-400 mb-4">Official Brand Partners</p>
-        <div class="flex flex-wrap items-center justify-center gap-8 md:gap-14 opacity-70 grayscale hover:grayscale-0 transition duration-300">
-            <span class="font-display font-black text-lg md:text-xl tracking-tight">APEL</span>
-            <span class="font-display font-black text-lg md:text-xl tracking-tighter">SAMSUL</span>
-            <span class="font-display font-black text-lg md:text-xl tracking-tight">SONI</span>
-            <span class="font-display font-black text-lg md:text-xl tracking-tight">ASOS</span>
-            <span class="font-display font-black text-lg md:text-xl tracking-tight">LENOPO</span>
-            <span class="font-display font-black text-lg md:text-xl tracking-tight">SIOMI</span>
+    <!-- KATEGORI BELANJA -->
+    <section id="kategori" class="space-y-5">
+        <div class="flex items-end justify-between gap-4">
+            <div>
+                <h2 class="font-display text-xl md:text-2xl font-extrabold text-ink">Kategori Belanja</h2>
+                <p class="text-xs sm:text-sm text-muted mt-1">Pilih kategori yang sesuai dengan kebutuhan aktivitas harian Anda.</p>
+            </div>
+            <a href="{{ url_for('toko.jelajah') }}" class="text-xs font-semibold text-brand hover:underline flex items-center gap-1 shrink-0">
+                Lihat Semua {{ icon('arrow-right', 'w-3.5 h-3.5') }}
+            </a>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5">
+            {% for k in kategori_list %}
+            <a href="{{ url_for('toko.jelajah', kategori=k) }}"
+               class="bg-white border border-slate-200 rounded-2xl py-5 px-3 flex flex-col items-center gap-2.5 hover:border-brand hover:-translate-y-0.5 hover:shadow-sm transition text-center group">
+                <span class="w-12 h-12 rounded-xl bg-soft group-hover:bg-brand-soft flex items-center justify-center transition">
+                    {{ icon(IKON_KATEGORI.get(k, 'package'), 'w-6 h-6 text-brand') }}
+                </span>
+                <span class="text-xs font-semibold text-ink group-hover:text-brand truncate w-full transition">{{ k }}</span>
+            </a>
+            {% endfor %}
         </div>
     </section>
 
-    <!-- 4 VALUE PROPOSITIONS -->
-    <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div class="bg-white p-4 rounded-xs border border-gray-200/80 flex items-center gap-3.5 shadow-xs">
-            <span class="w-10 h-10 rounded-xs bg-brand-soft text-brand flex items-center justify-center shrink-0">
-                {{ icon('headphones', 'w-5 h-5') }}
-            </span>
-            <div>
-                <h2 class="font-bold text-xs sm:text-sm text-ink">Responsive</h2>
-                <p class="text-[11px] text-muted">Customer service 24/7</p>
-            </div>
+    <!-- BANNER KOLEKSI LENGKAP -->
+    <section class="lineup-card">
+        <div class="lineup-header">
+            <span class="story-kicker">Semua Seri</span>
+            <h2 class="lineup-title">Pilihan Tepat untuk Setiap Hari</h2>
+            <p class="lineup-desc">Smartband ramping hingga smartwatch bulat dan kotak, dirancang nyaman untuk kerja, santai, maupun olahraga.</p>
+            <a href="{{ url_for('toko.jelajah') }}" class="hero-editorial-cta">
+                <span>Lihat Semua Produk</span>
+                {{ icon('arrow-right', 'w-4 h-4') }}
+            </a>
         </div>
-        <div class="bg-white p-4 rounded-xs border border-gray-200/80 flex items-center gap-3.5 shadow-xs">
-            <span class="w-10 h-10 rounded-xs bg-brand-soft text-brand flex items-center justify-center shrink-0">
-                {{ icon('shield-check', 'w-5 h-5') }}
-            </span>
-            <div>
-                <h2 class="font-bold text-xs sm:text-sm text-ink">Secure</h2>
-                <p class="text-[11px] text-muted">Transaksi 100% Aman</p>
-            </div>
-        </div>
-        <div class="bg-white p-4 rounded-xs border border-gray-200/80 flex items-center gap-3.5 shadow-xs">
-            <span class="w-10 h-10 rounded-xs bg-brand-soft text-brand flex items-center justify-center shrink-0">
-                {{ icon('truck', 'w-5 h-5') }}
-            </span>
-            <div>
-                <h2 class="font-bold text-xs sm:text-sm text-ink">Shipping</h2>
-                <p class="text-[11px] text-muted">Pengiriman cepat &amp; aman</p>
-            </div>
-        </div>
-        <div class="bg-white p-4 rounded-xs border border-gray-200/80 flex items-center gap-3.5 shadow-xs">
-            <span class="w-10 h-10 rounded-xs bg-brand-soft text-brand flex items-center justify-center shrink-0">
-                {{ icon('rotate-ccw', 'w-5 h-5') }}
-            </span>
-            <div>
-                <h2 class="font-bold text-xs sm:text-sm text-ink">Transparent</h2>
-                <p class="text-[11px] text-muted">Garansi resmi &amp; retur</p>
-            </div>
+        <div class="lineup-media">
+            <img src="{{ url_for('static', filename='images/rkswatch/banners/ecosystem-lineup.jpg') }}"
+                 alt="Koleksi smartwatch dan smartband {{ app_name }}" loading="lazy">
         </div>
     </section>
 
-    <!-- FEATURED PRODUCTS -->
-    <section id="featured" class="space-y-6">
-        <div class="flex items-center justify-between">
+    <!-- PRODUK UNGGULAN -->
+    <section id="featured" class="space-y-5">
+        <div class="flex items-end justify-between gap-4">
             <div>
-                <h2 class="font-display font-extrabold text-2xl text-ink">Featured Products</h2>
-                <p class="text-xs text-muted mt-1">Pilihan gadget dan perangkat elektronik terbaik dengan diskon terbesar</p>
+                <h2 class="font-display text-xl md:text-2xl font-extrabold text-ink">Produk Unggulan</h2>
+                <p class="text-xs sm:text-sm text-muted mt-1">Pilihan produk unggulan {{ app_name }} dengan penawaran terbaik.</p>
             </div>
-            <a href="{{ url_for('toko.jelajah') }}" class="text-xs font-bold text-brand hover:underline flex items-center gap-1">
-                View All {{ icon('arrow-right', 'w-3.5 h-3.5') }}
+            <a href="{{ url_for('toko.jelajah') }}" class="text-xs font-semibold text-brand hover:underline flex items-center gap-1 shrink-0">
+                Semua Produk {{ icon('arrow-right', 'w-3.5 h-3.5') }}
             </a>
         </div>
 
         {% if unggulan %}
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5">
             {% for p in unggulan %}
                 {{ kartu(p) }}
             {% endfor %}
         </div>
         {% else %}
-        <div class="bg-white rounded-xs p-10 text-center border border-gray-200/80">
+        <div class="bg-white rounded-2xl p-10 text-center border border-slate-200">
             <p class="text-muted text-sm">Belum ada produk unggulan saat ini.</p>
         </div>
         {% endif %}
     </section>
 
-    <!-- KATEGORI BELANJA -->
-    <section class="space-y-4">
-        <h2 class="flex items-center gap-2 font-display text-lg md:text-xl font-bold">
-            <span class="w-1.5 h-5 bg-brand rounded-xs"></span> Kategori Belanja
-        </h2>
-        <div class="grid grid-cols-3 sm:grid-cols-6 gap-3">
-            {% for k in kategori_list %}
-            <a href="{{ url_for('toko.jelajah', kategori=k) }}"
-               class="bg-white border border-gray-200/80 rounded-xs py-4 px-2 flex flex-col items-center gap-2 hover:border-brand hover:text-brand transition shadow-xs text-center">
-                <span class="w-12 h-12 rounded-xs bg-slate-50 flex items-center justify-center">{{ icon(IKON_KATEGORI.get(k, 'package'), 'w-6 h-6 text-brand') }}</span>
-                <span class="text-xs font-semibold truncate w-full">{{ k }}</span>
-            </a>
-            {% endfor %}
+    <!-- STORY SPLIT KOLEKSI HARIAN -->
+    <section class="story-split-card">
+        <div class="story-split-media">
+            <img src="{{ url_for('static', filename='images/rkswatch/banners/lavender-hand-story.jpg') }}"
+                 alt="Koleksi harian {{ app_name }} pastel lavender" loading="lazy">
         </div>
-    </section>
-
-    <!-- BIG PROMO BANNER: SAVE BIG ON SELECTED ITEMS -->
-    <section class="bg-slate-900 text-white rounded-xs p-8 md:p-14 relative overflow-hidden shadow-xs">
-        <div class="max-w-xl space-y-4 relative z-10">
-            <span class="px-2.5 py-1 rounded-xs text-[11px] font-bold uppercase tracking-wider bg-brand text-white inline-block">
-                Limited Time Offer
-            </span>
-            <h2 class="font-display font-black text-2xl sm:text-4xl leading-tight">
-                Save Big on Selected Gadgets &amp; Laptops
-            </h2>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Upgrade perlengkapan kerja dan hiburan Anda dengan laptop performa tinggi dan smartphone flagship. Stok terbatas dengan harga spesial.
-            </p>
-            <div class="pt-2">
-                <a href="{{ url_for('toko.jelajah') }}" class="inline-flex items-center gap-2 bg-brand hover:bg-brand-dark text-white font-bold text-xs px-6 py-2.5 rounded-xs transition shadow-xs">
-                    Shop Now {{ icon('arrow-right', 'w-4 h-4') }}
+        <div class="story-split-content">
+            <span class="story-kicker">Koleksi Harian</span>
+            <h2 class="story-title">Ringan Dipakai,<br>Mudah Dipadukan</h2>
+            <p class="story-desc">Siluet bulat ramping dengan strap pastel lembut yang nyaman dipakai untuk kerja maupun aktivitas santai.</p>
+            <div class="story-actions">
+                <a href="{{ url_for('toko.jelajah', kategori='Smartwatch Harian') }}" class="hero-editorial-cta">
+                    <span>Koleksi Harian</span>
+                    {{ icon('arrow-right', 'w-4 h-4') }}
+                </a>
+                <a href="{{ url_for('toko.jelajah') }}" class="hero-editorial-cta-ghost">
+                    Lihat Semua
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- PRODUK PER EKOSISTEM / KATALOG REKOMENDASI -->
+    <!-- PRODUK PER EKOSISTEM / MEREK -->
     {% for merek, produk_list in ekosistem %}
-    <section class="space-y-6">
-        <div class="flex items-center justify-between">
+    <section class="space-y-5">
+        <div class="flex items-end justify-between gap-4">
             <div>
-                <h2 class="font-display font-extrabold text-2xl text-ink">Ekosistem {{ merek }}</h2>
-                <p class="text-xs text-muted mt-1">Jajaran produk resmi dan aksesoris original dari {{ merek }}</p>
+                <h2 class="font-display text-xl md:text-2xl font-extrabold text-ink">Ekosistem {{ merek }}</h2>
+                <p class="text-xs sm:text-sm text-muted mt-1">Koleksi produk resmi dan aksesoris original dari {{ merek }}.</p>
             </div>
-            <a href="{{ url_for('toko.jelajah', merek=merek) }}" class="text-xs font-bold text-brand hover:underline flex items-center gap-1">
+            <a href="{{ url_for('toko.jelajah', merek=merek) }}" class="text-xs font-semibold text-brand hover:underline flex items-center gap-1 shrink-0">
                 Lihat Semua {{ merek }} {{ icon('arrow-right', 'w-3.5 h-3.5') }}
             </a>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5">
             {% for produk in produk_list[:4] %}
                 {{ kartu(produk) }}
             {% endfor %}
@@ -212,65 +273,82 @@
     </section>
     {% endfor %}
 
-    <!-- FREQUENTLY ASKED QUESTIONS (FAQ) -->
-    <section class="bg-white rounded-xs border border-gray-200/80 p-6 md:p-10 space-y-6 shadow-xs">
-        <div class="text-center max-w-xl mx-auto space-y-2">
-            <h2 class="font-display font-extrabold text-2xl md:text-3xl text-ink">Frequently Asked Questions</h2>
-            <p class="text-xs text-muted">Pertanyaan yang sering diajukan pelanggan seputar pemesanan dan layanan kami.</p>
+    <!-- PRODUK TERLARIS -->
+    {% if unggulan %}
+    <section class="space-y-5">
+        <div>
+            <h2 class="font-display text-xl md:text-2xl font-extrabold text-ink">Produk Terlaris</h2>
+            <p class="text-xs sm:text-sm text-muted mt-1">Pilihan terfavorit pelanggan {{ app_name }} bulan ini.</p>
         </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
+            {% for p in unggulan[:3] %}
+            <a href="{{ url_for('toko.produk_detail', produk_id=p.id) }}"
+               class="bg-white border border-slate-200 rounded-2xl p-4 flex items-center gap-4 hover:border-brand hover:-translate-y-0.5 hover:shadow-md transition group">
+                <span class="text-2xl font-extrabold text-slate-300 tabular-nums shrink-0 w-9 text-center">
+                    {{ '%02d' | format(p.best_seller_rank if (p.best_seller_rank is defined and p.best_seller_rank) else loop.index) }}
+                </span>
+                <div class="w-20 h-20 rounded-xl bg-soft border border-slate-100 p-2 flex items-center justify-center shrink-0 overflow-hidden">
+                    <img src="{{ url_for('static', filename='uploads/' ~ p.gambar) }}" alt="{{ p.nama_produk }}"
+                         class="w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition duration-200" loading="lazy">
+                </div>
+                <div class="min-w-0 space-y-1">
+                    <strong class="block text-sm font-bold text-ink truncate group-hover:text-brand transition">{{ p.nama_produk }}</strong>
+                    <div class="flex items-center gap-1.5 text-xs text-muted">
+                        {{ icon('star', 'w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0') }}
+                        <span class="truncate">{{ p.kategori }}</span>
+                    </div>
+                    <span class="block text-sm font-bold text-price">{{ p.harga | rupiah }}</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
 
-        <div class="max-w-3xl mx-auto space-y-3">
-            <details class="group bg-slate-50 rounded-xs p-4 border border-gray-200/70 open:bg-white open:border-brand/40 transition">
-                <summary class="font-bold text-sm text-ink cursor-pointer list-none flex items-center justify-between">
-                    <span>Metode pembayaran apa saja yang diterima?</span>
-                    <span class="w-6 h-6 rounded-xs bg-slate-200 group-open:bg-brand group-open:text-white flex items-center justify-center text-xs transition">
-                        {{ icon('chevron-down', 'w-3.5 h-3.5 group-open:rotate-180 transition') }}
-                    </span>
-                </summary>
-                <p class="text-xs text-muted mt-3 leading-relaxed">
-                    Kami menerima transfer bank resmi (BCA, Mandiri, BNI, BRI, BSI, CIMB Niaga), pembayaran digital QRIS instan, serta pembayaran tunai melalui gerai Indomaret &amp; Alfamart.
-                </p>
-            </details>
-
-            <details class="group bg-slate-50 rounded-xs p-4 border border-gray-200/70 open:bg-white open:border-brand/40 transition">
-                <summary class="font-bold text-sm text-ink cursor-pointer list-none flex items-center justify-between">
-                    <span>Berapa lama estimasi pengiriman pesanan?</span>
-                    <span class="w-6 h-6 rounded-xs bg-slate-200 group-open:bg-brand group-open:text-white flex items-center justify-center text-xs transition">
-                        {{ icon('chevron-down', 'w-3.5 h-3.5 group-open:rotate-180 transition') }}
-                    </span>
-                </summary>
-                <p class="text-xs text-muted mt-3 leading-relaxed">
-                    Pesanan lokal Batam diproses dalam 1x24 jam. Pengiriman luar pulau melalui ekspedisi mitra (JNE, J&amp;T, SiCepat, SPX) rata-rata memakan waktu 2 hingga 4 hari kerja.
-                </p>
-            </details>
-
-            <details class="group bg-slate-50 rounded-xs p-4 border border-gray-200/70 open:bg-white open:border-brand/40 transition">
-                <summary class="font-bold text-sm text-ink cursor-pointer list-none flex items-center justify-between">
-                    <span>Apakah seluruh produk bergaransi resmi?</span>
-                    <span class="w-6 h-6 rounded-xs bg-slate-200 group-open:bg-brand group-open:text-white flex items-center justify-center text-xs transition">
-                        {{ icon('chevron-down', 'w-3.5 h-3.5 group-open:rotate-180 transition') }}
-                    </span>
-                </summary>
-                <p class="text-xs text-muted mt-3 leading-relaxed">
-                    Ya, 100% produk di e-shop merupakan produk terpercaya yang didukung garansi resmi distributor resmi (TAM, Apel iBox, Asos ID, Samsul ID, Siomi ID).
-                </p>
-            </details>
-
-            <details class="group bg-slate-50 rounded-xs p-4 border border-gray-200/70 open:bg-white open:border-brand/40 transition">
-                <summary class="font-bold text-sm text-ink cursor-pointer list-none flex items-center justify-between">
-                    <span>Bagaimana cara melacak pesanan saya?</span>
-                    <span class="w-6 h-6 rounded-xs bg-slate-200 group-open:bg-brand group-open:text-white flex items-center justify-center text-xs transition">
-                        {{ icon('chevron-down', 'w-3.5 h-3.5 group-open:rotate-180 transition') }}
-                    </span>
-                </summary>
-                <p class="text-xs text-muted mt-3 leading-relaxed">
-                    Anda dapat memantau status pesanan kapan saja melalui menu <strong>Pesanan Saya</strong> di profil akun. Nomor resi kurir akan diperbarui secara otomatis setelah barang dikirim.
-                </p>
-            </details>
+    <!-- CAMPAIGN BANNER -->
+    <section class="campaign-banner">
+        <img src="{{ url_for('static', filename='images/rkswatch/banners/band-pro-campaign.jpg') }}"
+             alt="Koleksi Smartband {{ app_name }}" class="campaign-bg" loading="lazy">
+        <div class="campaign-content">
+            <span class="story-kicker">RKSWATCH Band Pro</span>
+            <h2 class="campaign-title">Ringan di Tangan,<br>Siap Sepanjang Hari</h2>
+            <p class="campaign-desc">Antarmuka Ocean Pulse yang jernih dalam bodi ramping berstrap Slate Blue untuk menemani rutinitas dan aktivitas harian Anda.</p>
+            <a href="{{ url_for('toko.jelajah', kategori='Smartband') }}" class="hero-editorial-cta">
+                <span>Lihat Koleksi Smartband</span>
+                {{ icon('arrow-right', 'w-4 h-4') }}
+            </a>
         </div>
     </section>
 
+    <!-- FREQUENTLY ASKED QUESTIONS (FAQ) -->
+    <section class="bg-white rounded-3xl border border-slate-200 p-6 md:p-10 space-y-6">
+        <div class="text-center max-w-xl mx-auto space-y-2">
+            <h2 class="font-display font-extrabold text-2xl md:text-3xl text-ink">Pertanyaan Umum</h2>
+            <p class="text-xs sm:text-sm text-muted">Informasi singkat seputar pemesanan, pembayaran, dan pengiriman di {{ app_name }}.</p>
+        </div>
 
+        <div class="max-w-3xl mx-auto space-y-3">
+            {% for item in faq_list %}
+            <details class="group bg-soft rounded-2xl p-4 border border-slate-200 open:bg-white open:border-brand/40 transition">
+                <summary class="font-semibold text-sm text-ink cursor-pointer list-none flex items-center justify-between gap-3">
+                    <span>{{ item.pertanyaan }}</span>
+                    <span class="w-7 h-7 rounded-full bg-white border border-slate-200 group-open:bg-brand group-open:border-brand group-open:text-white flex items-center justify-center shrink-0 transition">
+                        {{ icon('chevron-down', 'w-4 h-4 group-open:rotate-180 transition') }}
+                    </span>
+                </summary>
+                <p class="text-xs sm:text-sm text-muted mt-3 leading-relaxed">{{ item.jawaban }}</p>
+            </details>
+            {% else %}
+            <p class="text-center text-sm text-muted">Belum ada pertanyaan umum yang ditambahkan.</p>
+            {% endfor %}
+        </div>
+    </section>
 
 </div>
+{% endblock %}
+
+{% block scripts %}
+{% if unggulan | length > 1 %}
+<script src="{{ url_for('static', filename='js/rkswatch-hero.js') }}" defer></script>
+{% endif %}
 {% endblock %}

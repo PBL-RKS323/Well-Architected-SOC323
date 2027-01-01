@@ -4,6 +4,7 @@ from sqlalchemy import case, or_, select
 from forms.ulasan_form import UlasanForm
 from helpers.katalog_contoh import baca_katalog
 from models import db
+from models.faq import Faq
 from models.kategori import Kategori
 from models.keranjang import KeranjangItem
 from models.produk import Produk
@@ -31,13 +32,22 @@ def _escape_like(teks):
     return teks.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
 
 
+MAKS_PRODUK_UNGULAN = 4
+
+
 def beranda():
-    """Halaman utama: produk unggulan, kategori, dan produk per ekosistem brand"""
-    diskon = case((Produk.harga_normal > Produk.harga, (Produk.harga_normal - Produk.harga) / Produk.harga_normal),
-                  else_=0)
-    # Carousel: 3 produk tersedia dengan diskon terbesar (atau terbaru jika tidak ada diskon)
-    unggulan = (Produk.query.filter(Produk.stok > 0)
-                .order_by(diskon.desc(), Produk.created_at.desc()).limit(3).all())
+    """Halaman utama: produk unggulan, kategori, produk per ekosistem brand, dan FAQ"""
+    # Produk unggulan: tandai `is_featured` (diurutkan peringkat terlaris); jika belum ada,
+    # pakai diskon terbesar seperti sebelumnya. Maksimal 4 slide hero carousel.
+    unggulan = (Produk.query.filter(Produk.stok > 0, Produk.is_featured.is_(True))
+                .order_by(Produk.best_seller_rank.is_(None), Produk.best_seller_rank.asc(),
+                          Produk.created_at.desc()).limit(MAKS_PRODUK_UNGULAN).all())
+    if not unggulan:
+        diskon = case((Produk.harga_normal > Produk.harga, (Produk.harga_normal - Produk.harga) / Produk.harga_normal),
+                      else_=0)
+        # Carousel: maksimal 4 produk tersedia dengan diskon terbesar (atau terbaru jika tidak ada diskon)
+        unggulan = (Produk.query.filter(Produk.stok > 0)
+                    .order_by(diskon.desc(), Produk.created_at.desc()).limit(MAKS_PRODUK_UNGULAN).all())
 
     ekosistem = []
     for merek in Produk.MEREK:
@@ -47,18 +57,22 @@ def beranda():
             ekosistem.append((merek, items))
 
     kategori_list = [k.nama for k in Kategori.query.filter_by(aktif=True).order_by(Kategori.urutan).all()] or Produk.KATEGORI
+    faq_list = Faq.query.filter_by(aktif=True).order_by(Faq.urutan, Faq.id).all()
     return render_template("toko/beranda.html", unggulan=unggulan, ekosistem=ekosistem,
-                           kategori_list=kategori_list)
+                           kategori_list=kategori_list, faq_list=faq_list)
 
 
 def jelajah():
     """Semua produk dengan pencarian, filter, urutan, dan halaman"""
     q = request.args.get("q", "").strip()[:100]
     kategori_list = [k.nama for k in Kategori.query.filter_by(aktif=True).order_by(Kategori.urutan).all()] or Produk.KATEGORI
+    # Merek yang bisa difilter hanya yang benar-benar ada di katalog (mis. RKSWATCH), bukan seluruh daftar merek lama
+    merek_db = [m for (m,) in db.session.query(Produk.merek).distinct().order_by(Produk.merek).all()]
+    merek_list = merek_db or Produk.MEREK
     kategori = request.args.get("kategori", "")
     kategori = kategori if kategori in kategori_list else ""
     merek = request.args.get("merek", "")
-    merek = merek if merek in Produk.MEREK else ""
+    merek = merek if merek in merek_list else ""
     harga_min = _angka(request.args.get("min"))
     harga_max = _angka(request.args.get("max"))
     urut = request.args.get("urut", "terbaru")
@@ -99,7 +113,7 @@ def jelajah():
     return render_template(
         "toko/jelajah.html", halaman=halaman, f=filter_aktif, urut=urut, urutan=URUTAN,
         args_dasar=args_dasar, jumlah_filter=jumlah_filter,
-        kategori_list=kategori_list, merek_list=Produk.MEREK, pesan_filter=pesan_filter,
+        kategori_list=kategori_list, merek_list=merek_list, pesan_filter=pesan_filter,
     )
 
 
@@ -135,6 +149,14 @@ def kredit_foto():
 
 def syarat_ketentuan():
     return render_template("toko/syarat_ketentuan.html")
+
+
+def tentang():
+    return render_template("toko/tentang.html")
+
+
+def bantuan():
+    return render_template("toko/bantuan.html")
 
 
 def privasi():

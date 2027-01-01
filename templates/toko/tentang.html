@@ -1,0 +1,135 @@
+{% extends 'layouts/toko.html' %}
+{% from '_icons.html' import icon %}
+{% block title %}Tentang {{ app_name }}{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/rkswatch-editorial.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="space-y-10 md:space-y-12">
+    <nav aria-label="Breadcrumb" class="text-xs sm:text-sm">
+        <ol class="flex items-center gap-1 text-muted">
+            <li><a href="{{ url_for('toko.beranda') }}" class="inline-flex items-center min-h-8 hover:text-brand transition">Beranda</a></li>
+            <li aria-hidden="true">{{ icon('chevron-right', 'w-4 h-4') }}</li>
+            <li class="font-semibold text-ink" aria-current="page">Tentang</li>
+        </ol>
+    </nav>
+
+    <!-- HERO SPLIT TENTANG -->
+    <section class="bg-white border border-slate-200 rounded-3xl overflow-hidden grid md:grid-cols-[1.15fr_0.85fr] items-center">
+        <div class="p-7 sm:p-10 lg:p-12 space-y-4">
+            <span class="story-kicker">Tentang {{ app_name }}</span>
+            <h1 class="font-display text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight text-ink">
+                Teknologi Wearable<br>untuk Keseharian Anda
+            </h1>
+            <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed max-w-xl">
+                Kami menghadirkan koleksi smartwatch dan smartband resmi dengan desain minimalis, fitur harian yang praktis, serta daya tahan yang dapat diandalkan setiap hari.
+            </p>
+            <p class="text-xs text-muted leading-relaxed max-w-xl">
+                Situs ini merupakan toko demo tugas kuliah PBL Politeknik Negeri Batam — seluruh produk, harga, dan transaksi hanya untuk simulasi, bukan jual beli sungguhan.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+                <a href="{{ url_for('toko.jelajah') }}" class="hero-editorial-cta">
+                    <span>Jelajahi Produk</span>
+                    {{ icon('arrow-right', 'w-4 h-4') }}
+                </a>
+                <a href="{{ url_for('toko.bantuan') }}" class="hero-editorial-cta-ghost">
+                    Hubungi Dukungan
+                </a>
+            </div>
+        </div>
+        <div class="bg-slate-50 h-full min-h-[260px] md:min-h-[360px] flex items-center justify-center p-6 sm:p-8">
+            <img src="{{ url_for('static', filename='images/rkswatch/smartwatch-premium/sovereign-s1/midnight-navy/angle-right.jpg') }}"
+                 alt="Tentang {{ app_name }}" class="max-h-[320px] w-auto object-contain mix-blend-multiply">
+        </div>
+    </section>
+
+    <!-- STATISTIK SINGKAT -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-1.5">
+            <div class="font-display text-3xl font-extrabold text-brand tracking-tight">150.000+</div>
+            <h2 class="text-sm font-bold text-ink">Pengguna Aktif</h2>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">Perangkat {{ app_name }} resmi telah menemani aktivitas olahraga dan kerja di seluruh Indonesia.</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-1.5">
+            <div class="font-display text-3xl font-extrabold text-brand tracking-tight">24 Bulan</div>
+            <h2 class="text-sm font-bold text-ink">Garansi Resmi</h2>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">Perlindungan penuh untuk cacat pabrik serta dukungan suku cadang asli {{ app_name }}.</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-1.5">
+            <div class="font-display text-3xl font-extrabold text-brand tracking-tight">4.9 / 5.0</div>
+            <h2 class="text-sm font-bold text-ink">Rating Kepuasan</h2>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">Berdasarkan ulasan terverifikasi pelanggan {{ app_name }} Official Store sepanjang tahun 2026.</p>
+        </div>
+    </section>
+
+    <!-- MENGAPA MEMILIH RKSWATCH -->
+    <section class="space-y-4">
+        <div>
+            <h2 class="font-display text-xl md:text-2xl font-extrabold text-ink">Mengapa Memilih {{ app_name }}</h2>
+            <p class="text-xs sm:text-sm text-muted mt-1">Tiga komitmen utama kami dalam setiap produk yang Anda kenakan.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-3">
+                <span class="w-11 h-11 rounded-xl bg-brand-soft text-brand flex items-center justify-center">
+                    {{ icon('cpu', 'w-5 h-5') }}
+                </span>
+                <h3 class="text-sm font-bold text-ink">Material &amp; Sensor Presisi</h3>
+                <p class="text-xs sm:text-sm text-muted leading-relaxed">Menggunakan kaca safir anti-gores, rangka titanium ringan, serta sensor biometrik multi-kanal untuk data detak jantung dan SpO2 yang akurat.</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-3">
+                <span class="w-11 h-11 rounded-xl bg-brand-soft text-brand flex items-center justify-center">
+                    {{ icon('smartphone', 'w-5 h-5') }}
+                </span>
+                <h3 class="text-sm font-bold text-ink">Ekosistem Terintegrasi</h3>
+                <p class="text-xs sm:text-sm text-muted leading-relaxed">Sinkronisasi instan dengan Android maupun iOS melalui aplikasi {{ app_name }} Health untuk memantau progres tidur, lari, dan kebugaran harian.</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-3">
+                <span class="w-11 h-11 rounded-xl bg-brand-soft text-brand flex items-center justify-center">
+                    {{ icon('headphones', 'w-5 h-5') }}
+                </span>
+                <h3 class="text-sm font-bold text-ink">Layanan Purna Jual Resmi</h3>
+                <p class="text-xs sm:text-sm text-muted leading-relaxed">Didukung jaringan pusat servis resmi di 18 kota besar Indonesia dengan layanan penjemputan unit garansi dan konsultasi teknis cepat.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROMO BANNER -->
+    <section class="bg-white border border-slate-200 rounded-3xl overflow-hidden grid md:grid-cols-[0.85fr_1.15fr] items-center">
+        <div class="bg-slate-50 h-full min-h-[240px] flex items-center justify-center p-6 sm:p-8">
+            <img src="{{ url_for('static', filename='images/rkswatch/smartwatch-olahraga/apex-x1/arctic-lime/angle-left.jpg') }}"
+                 alt="Jaminan 100% Original" class="max-h-[280px] w-auto object-contain mix-blend-multiply" loading="lazy">
+        </div>
+        <div class="p-7 sm:p-10 space-y-4">
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight text-ink">
+                Jaminan Produk 100% Original<br>&amp; Pengiriman Aman
+            </h2>
+            <p class="text-sm text-slate-600 leading-relaxed max-w-xl">
+                Setiap paket dikirim langsung dari gudang resmi {{ app_name }} dengan segel keaslian resmi, asuransi pengiriman penuh, dan opsi pengembalian dalam 7 hari jika produk tidak sesuai.
+            </p>
+            <a href="{{ url_for('toko.jelajah') }}" class="hero-editorial-cta">
+                <span>Lihat Kategori</span>
+                {{ icon('arrow-right', 'w-4 h-4') }}
+            </a>
+        </div>
+    </section>
+
+    <!-- INFO TOKO DEMO -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-6">
+        <dl class="grid sm:grid-cols-3 gap-4 text-sm">
+            <div>
+                <dt class="text-xs font-semibold uppercase tracking-wider text-muted mb-1">Alamat</dt>
+                <dd class="text-ink font-medium">{{ config.TOKO_ALAMAT }}</dd>
+            </div>
+            <div>
+                <dt class="text-xs font-semibold uppercase tracking-wider text-muted mb-1">Jam Layanan</dt>
+                <dd class="text-ink font-medium">{{ config.TOKO_JAM_BUKA }}</dd>
+            </div>
+            <div>
+                <dt class="text-xs font-semibold uppercase tracking-wider text-muted mb-1">Pengelola</dt>
+                <dd class="text-ink font-medium">Tim PBL RKS-323 Well-Architected SOC</dd>
+            </div>
+        </dl>
+    </section>
+</div>
+{% endblock %}
