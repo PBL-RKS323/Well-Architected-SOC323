@@ -288,6 +288,48 @@
     <h2 class="font-display text-lg md:text-xl font-extrabold text-ink">Ulasan Pembeli</h2>
     <p class="text-sm text-muted mb-4">Ulasan hanya bisa ditulis oleh pembeli yang pesanannya sudah selesai.</p>
 
+    {% if ulasan_form %}
+    <form id="form-ulasan" method="POST" action="{{ url_for('toko.ulasan_simpan', produk_id=produk.id) }}" class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 mb-6 scroll-mt-24 space-y-5" novalidate data-kirim-sekali data-review-form>
+        {{ ulasan_form.hidden_tag() }}
+        <div>
+            <h3 class="font-display text-xl font-extrabold text-ink">{{ 'Ubah Ulasanmu' if ulasan_saya else 'Ulasan pengalaman belanja' }}</h3>
+            <p class="text-sm text-muted mt-1">Bagaimana pengalaman Anda dengan produk dan layanan {{ app_name }}?</p>
+        </div>
+        <fieldset>
+            <legend class="sr-only">Rating</legend>
+            <div class="flex flex-wrap items-center gap-3.5">
+                <div class="flex flex-row-reverse justify-end gap-1.5 [&>input:checked~label]:text-brand [&>label:hover]:text-brand/80 [&>label:hover~label]:text-brand/80 [&>input:focus-visible+label]:ring-2 [&>input:focus-visible+label]:ring-brand/50">
+                    {% for opsi in ulasan_form.rating | reverse %}
+                    {{ opsi(class="sr-only") }}
+                    <label for="{{ opsi.id }}" class="w-10 h-10 rounded-full flex items-center justify-center text-slate-200 cursor-pointer transition" title="{{ opsi.label.text }}">
+                        {{ icon('star', 'w-8 h-8 fill-current') }}<span class="sr-only">{{ opsi.label.text }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+                <span class="text-sm font-bold text-ink" data-rating-label>Pilih bintang</span>
+            </div>
+            {% for error in ulasan_form.rating.errors %}<span class="text-coral text-xs block mt-1.5">{{ error }}</span>{% endfor %}
+        </fieldset>
+        <div class="flex flex-wrap gap-2.5" data-review-tags>
+            {% for tag in ['Proses cepat', 'Pembayaran mudah', 'Informasi jelas', 'Gratis ongkir'] %}
+            <button type="button" data-review-tag="{{ tag }}" aria-pressed="false"
+                    class="h-9 px-4 rounded-full border border-slate-200 bg-white hover:border-brand hover:text-brand text-xs sm:text-sm font-medium text-slate-700 cursor-pointer transition">
+                {{ tag }}
+            </button>
+            {% endfor %}
+        </div>
+        <div>
+            {{ ulasan_form.komentar.label(class="block text-sm font-bold text-ink mb-2", text="Komentar tambahan (opsional)") }}
+            {{ ulasan_form.komentar(rows=4, maxlength=1000, placeholder="Bagikan masukan Anda untuk " ~ app_name ~ "...",
+                class="w-full bg-white border rounded-xl px-4 py-3 text-sm outline-none focus:outline-none focus:ring-0 focus:border-brand placeholder:text-muted " ~ ('border-coral' if ulasan_form.komentar.errors else 'border-slate-200')) }}
+            {% for error in ulasan_form.komentar.errors %}<span class="text-coral text-xs block mt-1.5">{{ error }}</span>{% endfor %}
+        </div>
+        <div class="flex justify-end">
+            <button type="submit" class="h-11 px-7 bg-dark hover:bg-dark-hover text-white text-sm font-semibold rounded-full cursor-pointer transition">{{ 'Simpan Perubahan' if ulasan_saya else 'Kirim Ulasan' }}</button>
+        </div>
+    </form>
+    {% endif %}
+
     <div class="lg:grid lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-6 lg:items-start">
         <aside class="space-y-4">
             <div class="bg-white border border-slate-200 rounded-2xl p-5">
@@ -314,53 +356,15 @@
                 {% endif %}
             </div>
 
-            {% if ulasan_form %}
-            <form id="form-ulasan" method="POST" action="{{ url_for('toko.ulasan_simpan', produk_id=produk.id) }}" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 scroll-mt-24 space-y-4" novalidate data-kirim-sekali data-review-form>
-                {{ ulasan_form.hidden_tag() }}
-                <div>
-                    <h3 class="font-display text-lg font-extrabold text-ink">{{ 'Ubah Ulasanmu' if ulasan_saya else 'Ulasan pengalaman belanja' }}</h3>
-                    <p class="text-xs text-muted mt-0.5">Bagaimana pengalaman Anda dengan produk dan layanan {{ app_name }}?</p>
-                </div>
-                <fieldset>
-                    <legend class="sr-only">Rating</legend>
-                    <div class="flex flex-wrap items-center gap-3">
-                        <div class="flex flex-row-reverse justify-end gap-1 [&>input:checked~label]:text-brand [&>label:hover]:text-brand/80 [&>label:hover~label]:text-brand/80 [&>input:focus-visible+label]:ring-2 [&>input:focus-visible+label]:ring-brand/50">
-                            {% for opsi in ulasan_form.rating | reverse %}
-                            {{ opsi(class="sr-only") }}
-                            <label for="{{ opsi.id }}" class="w-9 h-9 rounded-full flex items-center justify-center text-slate-200 cursor-pointer transition" title="{{ opsi.label.text }}">
-                                {{ icon('star', 'w-7 h-7 fill-current') }}<span class="sr-only">{{ opsi.label.text }}</span>
-                            </label>
-                            {% endfor %}
-                        </div>
-                        <span class="text-xs font-bold text-ink" data-rating-label>Pilih bintang</span>
-                    </div>
-                    {% for error in ulasan_form.rating.errors %}<span class="text-coral text-xs block mt-1">{{ error }}</span>{% endfor %}
-                </fieldset>
-                <div class="flex flex-wrap gap-2" data-review-tags>
-                    {% for tag in ['Proses cepat', 'Pembayaran mudah', 'Informasi jelas', 'Gratis ongkir'] %}
-                    <button type="button" data-review-tag="{{ tag }}" aria-pressed="false"
-                            class="h-8 px-3.5 rounded-full border border-slate-200 bg-white hover:border-brand hover:text-brand text-xs font-semibold text-slate-700 cursor-pointer transition">
-                        {{ tag }}
-                    </button>
-                    {% endfor %}
-                </div>
-                <div>
-                    {{ ulasan_form.komentar.label(class="block text-xs font-bold text-ink mb-1.5", text="Komentar tambahan (opsional)") }}
-                    {{ ulasan_form.komentar(rows=3, maxlength=1000, placeholder="Bagikan masukan Anda untuk " ~ app_name ~ "...",
-                        class="w-full bg-white border rounded-xl px-4 py-3 text-sm outline-none focus:outline-none focus:ring-0 focus:border-brand placeholder:text-muted " ~ ('border-coral' if ulasan_form.komentar.errors else 'border-slate-200')) }}
-                    {% for error in ulasan_form.komentar.errors %}<span class="text-coral text-xs block mt-1">{{ error }}</span>{% endfor %}
-                </div>
-                <div class="flex justify-end">
-                    <button type="submit" class="h-10 px-6 bg-dark hover:bg-dark-hover text-white text-sm font-semibold rounded-full cursor-pointer transition">{{ 'Simpan Perubahan' if ulasan_saya else 'Kirim Ulasan' }}</button>
-                </div>
-            </form>
-            {% elif not current_user %}
+            {% if not ulasan_form %}
+            {% if not current_user %}
             <a href="{{ url_for('auth.login', next=request.path) }}" class="flex items-center justify-center min-h-11 bg-white border border-slate-200 hover:border-brand rounded-2xl p-4 text-sm font-semibold text-brand transition">Masuk untuk menulis ulasan</a>
             {% elif current_user.punya_izin('belanja') %}
             <p class="flex gap-3 bg-white border border-slate-200 rounded-2xl p-4 text-sm text-muted">
                 <span class="text-brand shrink-0">{{ icon('info', 'w-5 h-5') }}</span>
                 Kamu bisa menulis ulasan setelah membeli produk ini dan pesanannya selesai (status "Selesai").
             </p>
+            {% endif %}
             {% endif %}
         </aside>
 

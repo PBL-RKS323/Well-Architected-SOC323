@@ -60,10 +60,11 @@ def index():
         "ada_masalah": any(i.jumlah > i.produk.stok for i in items),
     }
     ringkasan["bisa_checkout"] = bool(items) and not ringkasan["ada_masalah"]
-    rekomendasi = []
-    if not items:
-        rekomendasi = (Produk.query.filter(Produk.stok > 0)
-                       .order_by(Produk.created_at.desc()).limit(4).all())
+    in_cart_ids = [i.produk_id for i in items]
+    rekom_q = Produk.query.filter(Produk.stok > 0)
+    if in_cart_ids:
+        rekom_q = rekom_q.filter(~Produk.id.in_(in_cart_ids))
+    rekomendasi = rekom_q.order_by(Produk.created_at.desc()).limit(4).all()
     return render_template("toko/keranjang.html", items=items, ringkasan=ringkasan, rekomendasi=rekomendasi)
 
 
