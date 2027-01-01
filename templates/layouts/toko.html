@@ -61,11 +61,9 @@
                class="relative w-9 h-9 rounded-full border border-slate-200 bg-white hover:bg-soft flex items-center justify-center text-ink transition {{ 'bg-brand-soft border-blue-200 text-brand' if ep == 'belanja.favorit' else '' }}"
                aria-label="Wishlist">
                 {{ icon('heart', 'w-4 h-4') }}
-                {% if favorit_count %}
-                <span class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-blue-500 text-white text-[10px] font-bold flex items-center justify-center leading-none">
-                    {{ favorit_count }}
+                <span data-wishlist-count class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-blue-500 text-white text-[10px] font-bold flex items-center justify-center leading-none {{ '' if favorit_count else 'hidden' }}">
+                    {{ favorit_count or 0 }}
                 </span>
-                {% endif %}
             </a>
             {% endif %}
 

@@ -1,0 +1,68 @@
+{% from '_icons.html' import icon %}
+
+{# Indikator tahapan pembelian RKSWATCH: 1 Keranjang belanja - 2 Pembayaran - 3 Ulasan #}
+{% macro stepper(aktif=1) %}
+{% set steps = [
+    (1, 'Keranjang belanja', url_for('belanja.keranjang')),
+    (2, 'Pembayaran', url_for('belanja.checkout') if aktif > 2 else ''),
+    (3, 'Ulasan', ''),
+] %}
+<nav aria-label="Tahapan pembelian" class="flex items-center justify-center max-w-2xl mx-auto mb-7 px-2">
+    {% for num, label, href in steps %}
+    {% set selesai = num < aktif %}
+    {% set sedang = num == aktif %}
+    <div class="flex items-center {{ 'flex-1' if not loop.last else 'shrink-0' }}">
+        {% if href and selesai %}
+        <a href="{{ href }}" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-ink hover:text-brand transition shrink-0">
+            <span class="w-6 h-6 rounded-full bg-dark text-white text-[11px] font-bold inline-flex items-center justify-center">{{ icon('check', 'w-3.5 h-3.5') }}</span>
+            <span class="hidden sm:inline whitespace-nowrap">{{ label }}</span>
+        </a>
+        {% else %}
+        <div class="inline-flex items-center gap-2 text-xs sm:text-sm shrink-0 {{ 'font-bold text-ink' if (sedang or selesai) else 'font-medium text-muted' }}"
+             {% if sedang %}aria-current="step"{% endif %}>
+            <span class="w-6 h-6 rounded-full text-[11px] font-bold inline-flex items-center justify-center {{ 'bg-dark text-white' if (sedang or selesai) else 'bg-slate-200 text-muted' }}">
+                {% if selesai %}{{ icon('check', 'w-3.5 h-3.5') }}{% else %}{{ num }}{% endif %}
+            </span>
+            <span class="{{ 'inline' if sedang else 'hidden sm:inline' }} whitespace-nowrap">{{ label }}</span>
+        </div>
+        {% endif %}
+        {% if not loop.last %}
+        <span class="flex-1 h-px mx-3 sm:mx-4 {{ 'bg-dark' if selesai else 'bg-slate-200' }}" aria-hidden="true"></span>
+        {% endif %}
+    </div>
+    {% endfor %}
+</nav>
+{% endmacro %}
+
+{# Kartu Manfaat Belanja di RKSWATCH (ditampilkan di kolom kanan keranjang & konfirmasi pembayaran) #}
+{% macro manfaat_belanja() %}
+<details open class="bg-white rounded-2xl border border-slate-200 p-5 group">
+    <summary class="list-none flex items-center justify-between gap-2 cursor-pointer font-bold text-sm text-ink">
+        <span>Manfaat belanja di RKSWATCH</span>
+        <span class="text-muted transition-transform duration-200 group-open:rotate-180">{{ icon('chevron-down', 'w-4 h-4') }}</span>
+    </summary>
+    <div class="mt-4 space-y-3.5 text-xs">
+        <div class="flex items-start gap-3">
+            <span class="text-ink shrink-0 mt-0.5">{{ icon('truck', 'w-4 h-4') }}</span>
+            <div>
+                <p class="font-semibold text-ink">Metode pengiriman</p>
+                <p class="text-muted leading-relaxed mt-0.5">Estimasi pengiriman area Jawa 2&ndash;5 hari kerja, luar Jawa 4&ndash;9 hari kerja.</p>
+            </div>
+        </div>
+        <div class="flex items-start gap-3">
+            <span class="text-ink shrink-0 mt-0.5">{{ icon('shield-check', 'w-4 h-4') }}</span>
+            <div>
+                <p class="font-semibold text-ink">Layanan purnajual</p>
+                <p class="text-muted leading-relaxed mt-0.5">Penggantian 15 hari untuk masalah manufaktur &amp; garansi resmi 24 bulan.</p>
+            </div>
+        </div>
+        <div class="flex items-start gap-3">
+            <span class="text-ink shrink-0 mt-0.5">{{ icon('banknote', 'w-4 h-4') }}</span>
+            <div>
+                <p class="font-semibold text-ink">Metode pembayaran</p>
+                <p class="text-muted leading-relaxed mt-0.5">Checkout aman, cepat, dan praktis dengan verifikasi resmi.</p>
+            </div>
+        </div>
+    </div>
+</details>
+{% endmacro %}

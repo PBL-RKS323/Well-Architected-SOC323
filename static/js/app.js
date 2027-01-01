@@ -687,3 +687,202 @@ document.querySelectorAll("[data-newsletter-demo-form]").forEach(function (form)
         form.reset();
     });
 });
+
+// Toggle Wishlist AJAX tanpa banner/toast: langsung ubah ikon outline <-> solid merah & badge navbar
+(function () {
+    function setHeartState(btn, isFav) {
+        btn.setAttribute("aria-pressed", String(isFav));
+        btn.classList.toggle("bg-red-50", isFav);
+        btn.classList.toggle("border-red-200", isFav);
+        btn.classList.toggle("text-red-500", isFav);
+        btn.classList.toggle("hover:bg-red-100", isFav);
+        btn.classList.toggle("bg-white/95", !isFav);
+        btn.classList.toggle("border-slate-200", !isFav);
+        btn.classList.toggle("text-ink", !isFav);
+        btn.classList.toggle("hover:border-red-200", !isFav);
+        btn.classList.toggle("hover:text-red-500", !isFav);
+        const outline = btn.querySelector("[data-heart-outline]");
+        const filled = btn.querySelector("[data-heart-filled]");
+        if (outline) { outline.classList.toggle("hidden", isFav); }
+        if (filled) { filled.classList.toggle("hidden", !isFav); }
+    }
+
+    function updateWishlistBadge(count) {
+        document.querySelectorAll("[data-wishlist-count]").forEach(function (badge) {
+            const num = parseInt(count, 10) || 0;
+            badge.textContent = String(num);
+            badge.classList.toggle("hidden", num <= 0);
+        });
+        const pageCount = document.querySelector("[data-favorit-page-count]");
+        if (pageCount && typeof count === "number") {
+            pageCount.textContent = count + " item";
+        }
+    }
+
+    document.addEventListener("submit", function (event) {
+        const form = event.target.closest("[data-wishlist-form]");
+        if (!form) {
+            return;
+        }
+        event.preventDefault();
+        const produkId = form.dataset.produkId;
+        const csrfInput = form.querySelector('input[name="csrf_token"]');
+        const headers = { "X-Requested-With": "XMLHttpRequest" };
+        if (csrfInput && csrfInput.value) {
+            headers["X-CSRFToken"] = csrfInput.value;
+        }
+        fetch(form.action, {
+            method: "POST",
+            headers: headers,
+            body: new FormData(form),
+            credentials: "same-origin",
+        })
+            .then(function (res) {
+                if (!res.ok) {
+                    throw new Error("wishlist request failed");
+                }
+                return res.json();
+            })
+            .then(function (data) {
+                if (!data || !data.success) {
+                    return;
+                }
+                const isFav = Boolean(data.favorit);
+                document.querySelectorAll('[data-wishlist-btn][data-produk-id="' + produkId + '"]').forEach(function (btn) {
+                    setHeartState(btn, isFav);
+                });
+                updateWishlistBadge(data.count);
+            })
+            .catch(function () {
+                form.submit();
+            });
+    });
+})();
+
+// Keranjang: sinkronisasi checkbox pilih semua & hitung ulang subtotal/total tampilan
+(function () {
+    const checkAll = document.querySelector("[data-cart-check-all]");
+    const itemRows = Array.from(document.querySelectorAll("[data-cart-item-row]"));
+    if (!itemRows.length) {
+        return;
+    }
+    const formatRupiah = function (num) {
+        return "Rp\u00a0" + Math.round(num).toLocaleString("id-ID");
+    };
+    const recalc = function () {
+        let total = 0;
+        let qtySum = 0;
+        let checkedCount = 0;
+        let enabledCount = 0;
+        itemRows.forEach(function (row) {
+            const cb = row.querySelector("[data-cart-check]");
+            if (!cb || cb.disabled) {
+                return;
+            }
+            enabledCount += 1;
+            if (cb.checked) {
+                checkedCount += 1;
+                const price = parseFloat(row.dataset.unitPrice || "0") || 0;
+                const qty = parseInt(row.dataset.qty || "0", 10) || 0;
+                total += price * qty;
+                qtySum += qty;
+            }
+        });
+        if (checkAll) {
+            checkAll.checked = enabledCount > 0 && checkedCount === enabledCount;
+            checkAll.indeterminate = checkedCount > 0 && checkedCount < enabledCount;
+        }
+        document.querySelectorAll("[data-cart-selected-count], [data-cart-subtotal-count]").forEach(function (el) {
+            el.textContent = String(qtySum);
+        });
+        document.querySelectorAll("[data-cart-total-display], [data-cart-subtotal-display]").forEach(function (el) {
+            el.textContent = formatRupiah(total);
+        });
+    };
+
+    if (checkAll) {
+        checkAll.addEventListener("change", function () {
+            itemRows.forEach(function (row) {
+                const cb = row.querySelector("[data-cart-check]");
+                if (cb && !cb.disabled) {
+                    cb.checked = checkAll.checked;
+                }
+            });
+            recalc();
+        });
+    }
+    itemRows.forEach(function (row) {
+        const cb = row.querySelector("[data-cart-check]");
+        if (cb) {
+            cb.addEventListener("change", recalc);
+        }
+    });
+})();
+
+// Checkout: cek kode kupon via AJAX (external script agar patuh CSP)
+(function () {
+    const btnCek = document.getElementById("btn_cek_kupon");
+    const inputKode = document.getElementById("kode_kupon");
+    const feedback = document.getElementById("kupon_feedback");
+    if (!btnCek || !inputKode || !feedback) {
+        return;
+    }
+    const url = btnCek.dataset.kuponUrl;
+    const subtotalVal = btnCek.dataset.kuponSubtotal || "0";
+
+    btnCek.addEventListener("click", function () {
+        const kode = inputKode.value.trim();
+        if (!kode) {
+            feedback.textContent = "Masukkan kode kupon terlebih dahulu.";
+            feedback.className = "text-xs mt-1.5 text-amber-700 font-medium block";
+            return;
+        }
+        const csrfInput = document.querySelector('input[name="csrf_token"]');
+        const csrfToken = csrfInput ? csrfInput.value : "";
+        fetch(url, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": csrfToken,
+                "X-Requested-With": "XMLHttpRequest",
+            },
+            body: JSON.stringify({ kode: kode, subtotal: subtotalVal }),
+        })
+            .then(function (res) {
+                return res.json().then(function (data) { return { ok: res.ok, data: data }; });
+            })
+            .then(function (result) {
+                if (result.ok && result.data && result.data.valid) {
+                    feedback.textContent = result.data.pesan || "Kode kupon valid.";
+                    feedback.className = "text-xs mt-1.5 text-emerald-700 font-semibold block";
+                } else {
+                    feedback.textContent = (result.data && result.data.pesan) || "Kode kupon tidak valid.";
+                    feedback.className = "text-xs mt-1.5 text-coral font-medium block";
+                }
+            })
+            .catch(function () {
+                feedback.textContent = "Gagal memeriksa kode kupon.";
+                feedback.className = "text-xs mt-1.5 text-coral font-medium block";
+            });
+    });
+})();
+
+// Konfirmasi pembayaran: tampilkan nama file bukti transfer yang dipilih
+document.addEventListener("change", function (event) {
+    const input = event.target.closest("[data-bukti-input]");
+    if (!input) {
+        return;
+    }
+    const label = input.closest("label");
+    const preview = label && label.querySelector("[data-bukti-filename]");
+    if (!preview) {
+        return;
+    }
+    if (input.files && input.files.length) {
+        preview.textContent = "File dipilih: " + input.files[0].name;
+        preview.classList.remove("hidden");
+    } else {
+        preview.textContent = "";
+        preview.classList.add("hidden");
+    }
+});
