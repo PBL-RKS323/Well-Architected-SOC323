@@ -99,7 +99,7 @@
                 <a href="{{ url_for('auth.login', next=request.full_path.rstrip('?')) }}"
                    aria-label="Masuk"
                    class="w-9 h-9 rounded-full border border-slate-200 bg-white hover:bg-soft flex items-center justify-center text-ink transition">
-                    {{ icon('user', 'w-4 h-4') }}
+                    {{ icon('user', 'w-4 h-4') }}<span class="sr-only">Masuk</span>
                 </a>
             {% endif %}
 
