@@ -151,5 +151,13 @@ def syarat_ketentuan():
     return render_template("toko/syarat_ketentuan.html")
 
 
+def tentang():
+    return render_template("toko/tentang.html")
+
+
+def bantuan():
+    return render_template("toko/bantuan.html")
+
+
 def privasi():
     return render_template("toko/privasi.html")
