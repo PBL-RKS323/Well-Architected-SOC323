@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% from '_icons.html' import icon %}
 {% from '_macros.html' import avatar %}
-{% block body_class %}pb-20 md:pb-0 bg-soft flex flex-col min-h-screen{% endblock %}
+{% block body_class %}pb-20 md:pb-0 flex flex-col{% endblock %}
 {% block body %}
 {% set ep = request.endpoint %}
 {% set is_admin = current_user and current_user.is_staf_toko() %}
@@ -15,19 +15,19 @@
         </a>
 
         <!-- PRIMARY NAV (DESKTOP) -->
-        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-ink" aria-label="Menu navigasi {{ app_name }}">
-            <a href="{{ url_for('toko.beranda') }}" class="py-1.5 transition hover:text-brand {{ 'text-brand font-semibold' if ep == 'toko.beranda' else '' }}">Beranda</a>
-            <a href="{{ url_for('toko.jelajah') }}" class="py-1.5 transition hover:text-brand {{ 'text-brand font-semibold' if ep == 'toko.jelajah' and not request.args.get('kategori') and not request.args.get('promo') else '' }}">Produk</a>
-            {% for k in kategori_nav[:3] %}
+        <nav class="hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-medium text-ink" aria-label="Menu navigasi {{ app_name }}">
+            <a href="{{ url_for('toko.beranda') }}" class="py-1.5 transition hover:text-brand whitespace-nowrap {{ 'text-brand font-semibold' if ep == 'toko.beranda' else '' }}">Beranda</a>
+            <a href="{{ url_for('toko.jelajah') }}" class="py-1.5 transition hover:text-brand whitespace-nowrap {{ 'text-brand font-semibold' if ep == 'toko.jelajah' and not request.args.get('kategori') and not request.args.get('promo') else '' }}">Produk</a>
+            {% for k in kategori_nav[:4] %}
             <a href="{{ url_for('toko.jelajah', kategori=k) }}" class="py-1.5 transition hover:text-brand whitespace-nowrap {{ 'text-brand font-semibold' if request.args.get('kategori') == k else '' }}">{{ k }}</a>
             {% endfor %}
             <a href="{{ url_for('toko.jelajah', promo=1) }}" class="py-1.5 transition hover:text-brand whitespace-nowrap {{ 'text-brand font-semibold' if request.args.get('promo') else '' }}">Promo</a>
         </nav>
 
         <!-- SEARCH BAR (DESKTOP) -->
-        <form action="{{ url_for('toko.jelajah') }}" method="GET" role="search" class="hidden md:flex flex-1 max-w-sm items-center bg-soft border border-slate-200 rounded-full overflow-hidden focus-within:border-brand focus-within:bg-white focus-within:ring-2 focus-within:ring-brand/15 transition">
+        <form action="{{ url_for('toko.jelajah') }}" method="GET" role="search" class="hidden md:flex flex-1 max-w-sm lg:max-w-[220px] xl:max-w-sm items-center bg-soft border border-slate-200 rounded-full overflow-hidden focus-within:border-brand focus-within:bg-white focus-within:ring-2 focus-within:ring-brand/15 transition">
             <input type="search" name="q" value="{{ request.args.get('q', '') if ep == 'toko.jelajah' else '' }}" maxlength="100"
-                   placeholder="Cari produk {{ app_name }}..." aria-label="Cari produk"
+                   placeholder="Cari produk..." aria-label="Cari produk"
                    class="flex-1 min-w-0 bg-transparent text-xs sm:text-sm pl-4 pr-2 py-2 outline-none placeholder:text-muted text-ink">
             <button type="submit" aria-label="Cari" class="text-muted hover:text-brand px-3 py-2 flex items-center justify-center transition cursor-pointer">
                 {{ icon('search', 'w-4 h-4') }}
