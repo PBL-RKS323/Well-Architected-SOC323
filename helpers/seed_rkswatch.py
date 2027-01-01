@@ -40,8 +40,9 @@ def _salin_foto(app, src_rel):
 def isi_katalog_rkswatch(app):
     """Menambahkan kategori, produk, varian, dan FAQ RKSWATCH yang belum ada (idempoten).
 
-    Produk dicek dari `slug`; FAQ dari teks `pertanyaan`. Data yang sudah ada tidak ditimpa.
-    Mengembalikan dict jumlah item yang ditambahkan.
+    Produk dicek dari `slug`; FAQ dari teks `pertanyaan`. Data produk yang sudah ada tidak ditimpa;
+    jawaban & urutan FAQ yang sudah ada diselaraskan dengan seed. Mengembalikan dict jumlah item
+    yang ditambahkan.
     """
     data = baca_katalog_rkswatch(app)
     kat_dibuat = produk_dibuat = faq_dibuat = 0
@@ -95,7 +96,13 @@ def isi_katalog_rkswatch(app):
         produk_dibuat += 1
 
     for f in data.get("faq") or []:
-        if Faq.query.filter_by(pertanyaan=f["pertanyaan"]).first():
+        faq = Faq.query.filter_by(pertanyaan=f["pertanyaan"]).first()
+        if faq is not None:
+            # Teks jawaban & urutan diselaraskan dengan seed (mis. perbaikan redaksi),
+            # tanpa mengubah pertanyaan agar tidak membuat entri ganda.
+            faq.jawaban = f["jawaban"]
+            faq.urutan = f.get("urutan", faq.urutan)
+            faq.aktif = True
             continue
         db.session.add(Faq(pertanyaan=f["pertanyaan"], jawaban=f["jawaban"], urutan=f.get("urutan", 0)))
         faq_dibuat += 1

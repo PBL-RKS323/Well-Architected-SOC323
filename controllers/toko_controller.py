@@ -32,19 +32,22 @@ def _escape_like(teks):
     return teks.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
 
 
+MAKS_PRODUK_UNGULAN = 4
+
+
 def beranda():
     """Halaman utama: produk unggulan, kategori, produk per ekosistem brand, dan FAQ"""
     # Produk unggulan: tandai `is_featured` (diurutkan peringkat terlaris); jika belum ada,
-    # pakai diskon terbesar seperti sebelumnya.
+    # pakai diskon terbesar seperti sebelumnya. Maksimal 4 slide hero carousel.
     unggulan = (Produk.query.filter(Produk.stok > 0, Produk.is_featured.is_(True))
                 .order_by(Produk.best_seller_rank.is_(None), Produk.best_seller_rank.asc(),
-                          Produk.created_at.desc()).limit(3).all())
+                          Produk.created_at.desc()).limit(MAKS_PRODUK_UNGULAN).all())
     if not unggulan:
         diskon = case((Produk.harga_normal > Produk.harga, (Produk.harga_normal - Produk.harga) / Produk.harga_normal),
                       else_=0)
-        # Carousel: 3 produk tersedia dengan diskon terbesar (atau terbaru jika tidak ada diskon)
+        # Carousel: maksimal 4 produk tersedia dengan diskon terbesar (atau terbaru jika tidak ada diskon)
         unggulan = (Produk.query.filter(Produk.stok > 0)
-                    .order_by(diskon.desc(), Produk.created_at.desc()).limit(3).all())
+                    .order_by(diskon.desc(), Produk.created_at.desc()).limit(MAKS_PRODUK_UNGULAN).all())
 
     ekosistem = []
     for merek in Produk.MEREK:
