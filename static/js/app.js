@@ -424,3 +424,163 @@ document.querySelectorAll("[data-nav-dropdown-wrap]").forEach(function (wrap) {
         });
     });
 })();
+
+// Kartu produk: auto-switch angle 0.5 detik saat hover & ganti varian warna interaktif
+(function () {
+    const AUTO_SWITCH_MS = 500;
+    const preloaded = new Set();
+
+    function preloadUrls(urls) {
+        urls.forEach(function (url) {
+            if (!url || preloaded.has(url)) {
+                return;
+            }
+            preloaded.add(url);
+            const img = new Image();
+            img.src = url;
+        });
+    }
+
+    function parseGallery(raw) {
+        if (!raw) {
+            return [];
+        }
+        try {
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+            return [];
+        }
+    }
+
+    function renderDots(media, count, activeIdx) {
+        let wrap = media.querySelector("[data-card-dots]");
+        if (count <= 1) {
+            if (wrap) {
+                wrap.remove();
+            }
+            return;
+        }
+        if (!wrap) {
+            wrap = document.createElement("div");
+            wrap.className = "absolute bottom-2 inset-x-0 flex items-center justify-center gap-1 pointer-events-none z-10";
+            wrap.setAttribute("data-card-dots", "");
+            wrap.setAttribute("aria-hidden", "true");
+            media.appendChild(wrap);
+        }
+        const existing = wrap.querySelectorAll("[data-card-dot]");
+        if (existing.length !== count) {
+            wrap.textContent = "";
+            for (let i = 0; i < count; i += 1) {
+                const dot = document.createElement("span");
+                dot.setAttribute("data-card-dot", "");
+                dot.className = "h-1.5 rounded-full transition-all duration-200 " +
+                    (i === activeIdx ? "w-3.5 bg-dark" : "w-1.5 bg-slate-300");
+                wrap.appendChild(dot);
+            }
+        } else {
+            existing.forEach(function (dot, i) {
+                const aktif = i === activeIdx;
+                dot.classList.toggle("w-3.5", aktif);
+                dot.classList.toggle("bg-dark", aktif);
+                dot.classList.toggle("w-1.5", !aktif);
+                dot.classList.toggle("bg-slate-300", !aktif);
+            });
+        }
+    }
+
+    function updateCardAngle(media, idx) {
+        const items = parseGallery(media.dataset.cardGallery);
+        if (!items.length) {
+            return;
+        }
+        const nextIdx = ((idx % items.length) + items.length) % items.length;
+        const item = items[nextIdx];
+        const img = media.querySelector("[data-card-img]") || media.querySelector("img");
+        const card = media.closest("[data-product-card]");
+        const cardName = (card && card.dataset.productName) || "Produk";
+
+        media.dataset.angleIdx = String(nextIdx);
+        if (img && item && item.src) {
+            img.src = item.src;
+            img.alt = item.label ? cardName + " - " + item.label : cardName;
+        }
+        renderDots(media, items.length, nextIdx);
+    }
+
+    document.querySelectorAll("[data-card-media]").forEach(function (media) {
+        let hoverTimer = null;
+
+        function stopHover() {
+            if (hoverTimer) {
+                window.clearInterval(hoverTimer);
+                hoverTimer = null;
+            }
+        }
+
+        media.addEventListener("mouseenter", function () {
+            const items = parseGallery(media.dataset.cardGallery);
+            if (items.length <= 1) {
+                return;
+            }
+            preloadUrls(items.map(function (it) { return it && it.src; }));
+            stopHover();
+            hoverTimer = window.setInterval(function () {
+                if (document.hidden) {
+                    return;
+                }
+                const current = parseInt(media.dataset.angleIdx || "0", 10) || 0;
+                updateCardAngle(media, current + 1);
+            }, AUTO_SWITCH_MS);
+        });
+
+        media.addEventListener("mouseleave", function () {
+            stopHover();
+            updateCardAngle(media, 0);
+        });
+    });
+
+    document.querySelectorAll("[data-swatch-row]").forEach(function (row) {
+        row.addEventListener("click", function (event) {
+            const btn = event.target.closest("[data-card-swatch]");
+            if (!btn) {
+                return;
+            }
+            event.preventDefault();
+            event.stopPropagation();
+
+            row.querySelectorAll("[data-card-swatch]").forEach(function (s) {
+                const aktif = s === btn;
+                s.setAttribute("aria-pressed", String(aktif));
+                s.classList.toggle("border-brand", aktif);
+                s.classList.toggle("ring-2", aktif);
+                s.classList.toggle("ring-brand", aktif);
+                s.classList.toggle("ring-offset-1", aktif);
+                s.classList.toggle("border-slate-300", !aktif);
+                s.classList.toggle("hover:border-slate-500", !aktif);
+            });
+
+            const card = row.closest("[data-product-card]");
+            if (!card) {
+                return;
+            }
+            const media = card.querySelector("[data-card-media]");
+            if (!media) {
+                return;
+            }
+
+            const gallery = parseGallery(btn.dataset.gallery);
+            if (gallery.length) {
+                media.dataset.cardGallery = JSON.stringify(gallery);
+                preloadUrls(gallery.map(function (it) { return it && it.src; }));
+                const keepIdx = parseInt(media.dataset.angleIdx || "0", 10) || 0;
+                updateCardAngle(media, Math.min(keepIdx, gallery.length - 1));
+            } else if (btn.dataset.image) {
+                const single = [{ src: btn.dataset.image, label: btn.dataset.colorName || "" }];
+                media.dataset.cardGallery = JSON.stringify(single);
+                preloadUrls([btn.dataset.image]);
+                updateCardAngle(media, 0);
+            }
+        });
+    });
+})();
