@@ -20,14 +20,43 @@
 {% endif %}
 {% endmacro %}
 
-{# Kartu produk RKSWATCH: bersih, rounded-2xl, border halus, tombol dark pill #}
+{# Kartu produk RKSWATCH: bersih, rounded-2xl, auto-switch angle 0.5s saat hover, dan ganti warna interaktif #}
 {% macro kartu(produk, cls="") %}
-<article class="bg-white rounded-2xl p-3 flex flex-col border border-slate-200 hover:-translate-y-0.5 hover:shadow-md transition duration-150 group relative {{ cls }}">
-    <div class="relative rounded-xl bg-white aspect-square overflow-hidden mb-3 border border-slate-100">
+{% set card_gallery = [] %}
+{% if produk.gallery is defined and produk.gallery %}
+    {% for item in produk.gallery %}
+        {% set item_src = item.src if item is mapping else item %}
+        {% set item_label = (item.label if item is mapping else '') or '' %}
+        {% set _ = card_gallery.append({'src': url_for('static', filename=item_src), 'label': item_label}) %}
+    {% endfor %}
+{% elif produk.swatches is defined and produk.swatches and produk.swatches[0].gallery %}
+    {% for item in produk.swatches[0].gallery %}
+        {% set item_src = item.src if item is mapping else item %}
+        {% set item_label = (item.label if item is mapping else '') or '' %}
+        {% set _ = card_gallery.append({'src': url_for('static', filename=item_src), 'label': item_label}) %}
+    {% endfor %}
+{% endif %}
+{% set has_angles = card_gallery | length > 1 %}
+<article class="bg-white rounded-2xl p-3 flex flex-col border border-slate-200 hover:-translate-y-0.5 hover:shadow-md transition duration-150 group relative {{ cls }}"
+         data-product-card data-product-name="{{ produk.nama_produk }}">
+    <div class="relative rounded-xl bg-white aspect-square overflow-hidden mb-3 border border-slate-100"
+         data-card-media
+         data-angle-idx="0"
+         {% if card_gallery %}data-card-gallery='{{ card_gallery | tojson }}'{% endif %}>
         <a href="{{ url_for('toko.produk_detail', produk_id=produk.id) }}" class="block w-full h-full">
             <img src="{{ url_for('static', filename='uploads/' ~ produk.gambar) }}" alt="{{ produk.nama_produk }}" loading="lazy"
+                 data-card-img
                  class="w-full h-full object-contain p-3 group-hover:scale-105 transition duration-200">
         </a>
+        {% if has_angles %}
+        <div class="absolute bottom-2 inset-x-0 flex items-center justify-center gap-1 pointer-events-none z-10"
+             data-card-dots aria-hidden="true">
+            {% for _item in card_gallery %}
+            <span data-card-dot
+                  class="h-1.5 rounded-full transition-all duration-200 {{ 'w-3.5 bg-dark' if loop.first else 'w-1.5 bg-slate-300' }}"></span>
+            {% endfor %}
+        </div>
+        {% endif %}
         {% if produk.stok == 0 %}
             <span class="absolute top-2 left-2 bg-dark text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Habis</span>
         {% elif produk.diskon_persen %}
@@ -54,9 +83,28 @@
     </a>
 
     {% if produk.swatches is defined and produk.swatches %}
-    <div class="flex items-center gap-1.5 my-2">
+    <div class="flex flex-wrap items-center gap-1.5 my-2" data-swatch-row>
         {% for sw in produk.swatches %}
-        <span class="w-4 h-4 rounded-full border border-slate-300" style="background: {{ sw.hex }};" title="{{ sw.name }}"></span>
+        {% set sw_gallery = [] %}
+        {% if sw.gallery is defined and sw.gallery %}
+            {% for g_item in sw.gallery %}
+                {% set g_src = g_item.src if g_item is mapping else g_item %}
+                {% set g_label = (g_item.label if g_item is mapping else '') or '' %}
+                {% set _ = sw_gallery.append({'src': url_for('static', filename=g_src), 'label': g_label}) %}
+            {% endfor %}
+        {% elif sw.image is defined and sw.image %}
+            {% set _ = sw_gallery.append({'src': url_for('static', filename=sw.image), 'label': sw.name}) %}
+        {% endif %}
+        <button type="button"
+                data-card-swatch
+                data-color-name="{{ sw.name }}"
+                {% if sw.image is defined and sw.image %}data-image="{{ url_for('static', filename=sw.image) }}"{% endif %}
+                {% if sw_gallery %}data-gallery='{{ sw_gallery | tojson }}'{% endif %}
+                aria-label="Pilih warna {{ sw.name }}"
+                aria-pressed="{{ 'true' if loop.first else 'false' }}"
+                title="{{ sw.name }}"
+                class="w-4 h-4 rounded-full border cursor-pointer transition {{ 'border-brand ring-2 ring-brand ring-offset-1' if loop.first else 'border-slate-300 hover:border-slate-500' }}"
+                style="background: {{ sw.hex or '#CBD5E1' }};"></button>
         {% endfor %}
     </div>
     {% endif %}
