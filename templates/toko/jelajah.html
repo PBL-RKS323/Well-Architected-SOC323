@@ -46,12 +46,15 @@
         </label>
         <div class="flex items-center gap-2.5 shrink-0">
             <label for="catalogSortSelect" class="text-xs sm:text-sm text-muted whitespace-nowrap">Urutkan:</label>
-            <select id="catalogSortSelect" name="urut" data-auto-submit-form="catalogFilterForm"
-                    class="h-11 rounded-xl bg-white border border-slate-200 pl-3.5 pr-9 text-xs sm:text-sm font-medium text-ink outline-none focus:outline-none focus:ring-0 focus:border-brand cursor-pointer transition">
-                {% for kode, (label, _) in urutan.items() %}
-                <option value="{{ kode }}" {{ 'selected' if urut == kode }}>{{ label }}</option>
-                {% endfor %}
-            </select>
+            <div class="relative">
+                <select id="catalogSortSelect" name="urut" data-auto-submit-form="catalogFilterForm"
+                        class="appearance-none h-11 rounded-xl bg-white border border-slate-200 pl-3.5 pr-9 text-xs sm:text-sm font-medium text-ink leading-none outline-none focus:outline-none focus:ring-0 focus:border-brand cursor-pointer transition">
+                    {% for kode, (label, _) in urutan.items() %}
+                    <option value="{{ kode }}" {{ 'selected' if urut == kode }}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+                <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted flex items-center">{{ icon('chevron-down', 'w-4 h-4') }}</span>
+            </div>
         </div>
     </form>
 
@@ -83,13 +86,16 @@
                 {% if merek_list %}
                 <div class="space-y-2 pt-4 border-t border-slate-100">
                     <label for="catalogBrandSelect" class="block text-xs font-bold text-ink">Merek</label>
-                    <select id="catalogBrandSelect" name="merek" form="catalogFilterForm" data-auto-submit-form="catalogFilterForm"
-                            class="w-full h-9 rounded-xl border border-slate-200 bg-soft px-3 text-xs font-medium text-ink outline-none focus:bg-white focus:border-brand cursor-pointer transition">
-                        <option value="">Semua Merek</option>
-                        {% for m in merek_list %}
-                        <option value="{{ m }}" {{ 'selected' if f.merek == m }}>{{ m }}</option>
-                        {% endfor %}
-                    </select>
+                    <div class="relative">
+                        <select id="catalogBrandSelect" name="merek" form="catalogFilterForm" data-auto-submit-form="catalogFilterForm"
+                                class="appearance-none w-full h-9 rounded-xl border border-slate-200 bg-soft pl-3 pr-8 text-xs font-medium text-ink leading-none outline-none focus:bg-white focus:border-brand cursor-pointer transition">
+                            <option value="">Semua Merek</option>
+                            {% for m in merek_list %}
+                            <option value="{{ m }}" {{ 'selected' if f.merek == m }}>{{ m }}</option>
+                            {% endfor %}
+                        </select>
+                        <span class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-muted flex items-center">{{ icon('chevron-down', 'w-3.5 h-3.5') }}</span>
+                    </div>
                 </div>
                 {% endif %}
 

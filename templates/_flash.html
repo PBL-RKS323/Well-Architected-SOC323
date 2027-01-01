@@ -1,7 +1,22 @@
 {% with messages = get_flashed_messages(with_categories=true) %}
     {% for category, message in messages %}
         {% set msg_low = (message or '') | lower %}
-        {% if 'ke favorit' not in msg_low and 'dari favorit' not in msg_low and 'ditambahkan ke keranjang' not in msg_low and 'keranjangmu masih kosong' not in msg_low %}
+        {% set abaikan = (
+            'ke favorit',
+            'dari favorit',
+            'ditambahkan ke keranjang',
+            'dihapus dari keranjang',
+            'keranjangmu masih kosong',
+            'berhasil keluar',
+            'selamat datang',
+            'berhasil masuk',
+            'berhasil login',
+        ) %}
+        {% set ns = namespace(tampil=true) %}
+        {% for kata in abaikan %}
+            {% if kata in msg_low %}{% set ns.tampil = false %}{% endif %}
+        {% endfor %}
+        {% if ns.tampil %}
         {% set colors = {
             'success': 'bg-emerald-50 text-emerald-800 border-emerald-200',
             'danger': 'bg-red-50 text-red-800 border-red-200',
