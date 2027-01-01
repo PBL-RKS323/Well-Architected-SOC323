@@ -1,0 +1,18 @@
+{% extends 'layouts/toko.html' %}
+{% block title %}Tentang - {{ app_name }}{% endblock %}
+{% block content %}
+<article class="bg-white border border-slate-100 rounded-2xl p-6 space-y-4 max-w-3xl mx-auto">
+    <h1 class="font-display text-3xl font-extrabold">Tentang {{ app_name }}</h1>
+    <p>{{ app_name }} adalah toko demo wearable (smartwatch dan smartband) yang dibuat untuk tugas kuliah PBL Politeknik Negeri Batam. Seluruh produk, harga, dan transaksi di situs ini bukan jual beli sungguhan.</p>
+    <p>Katalog berisi produk resmi {{ app_name }} dengan pilihan warna, ukuran, dan galeri multi-angle. Pengunjung dapat mencari produk, membandingkan, menyimpan favorit, dan melakukan simulasi pemesanan setelah masuk ke akun.</p>
+    <dl class="grid sm:grid-cols-[8rem_1fr] gap-x-4 gap-y-2 text-sm pt-2">
+        <dt class="text-muted">Alamat</dt>
+        <dd>{{ config.TOKO_ALAMAT }}</dd>
+        <dt class="text-muted">Jam layanan</dt>
+        <dd>{{ config.TOKO_JAM_BUKA }}</dd>
+        <dt class="text-muted">Pengelola</dt>
+        <dd>Tim PBL RKS-323 Well-Architected SOC</dd>
+    </dl>
+    <p class="text-xs text-muted pt-2">Butuh bantuan memakai situs? Lihat halaman <a href="{{ url_for('toko.bantuan') }}" class="text-brand font-semibold hover:underline">Bantuan</a>.</p>
+</article>
+{% endblock %}
