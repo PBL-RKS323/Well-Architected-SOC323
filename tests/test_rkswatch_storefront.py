@@ -12,8 +12,10 @@ def test_beranda_menampilkan_produk_unggulan_dan_faq_dari_db(app, client):
     _seed(app)
     html = client.get("/").get_data(as_text=True)
     assert "RKSWATCH" in html
-    # Produk unggulan (is_featured) tampil di hero & grid
+    # Produk unggulan (is_featured) tampil di hero & grid; seed punya 4 unggulan
     assert "RKSWATCH Active S1" in html
+    assert "RKSWATCH Elite X" in html
+    assert html.count('aria-roledescription="slide"') == 4
     # Kategori RKSWATCH tampil di bagian kategori
     assert "Smartwatch Harian" in html and "Smartband" in html
     # FAQ berasal dari tabel faq
