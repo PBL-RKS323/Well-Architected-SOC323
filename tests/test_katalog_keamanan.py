@@ -33,13 +33,13 @@ def test_katalog_dikelompokkan_per_ekosistem(client):
     assert bagian.index("iPhone 16") < bagian.index("Ekosistem Xiaomi")
 
 
-def test_carousel_maksimal_empat_produk_unggulan(client):
+def test_carousel_maksimal_tiga_produk_unggulan(client):
     login(client, "admin@tokoelektronik.id", ADMIN_PASSWORD)
     for i in range(5):
         client.post("/admin/produk/tambah", data=produk_data(nama_produk=f"Produk {i}"),
                     content_type="multipart/form-data")
     html = client.get("/").get_data(as_text=True)
-    assert "data-carousel" in html and html.count('aria-roledescription="slide"') == 4
+    assert "data-carousel" in html and html.count('aria-roledescription="slide"') == 3
 
 
 def test_merek_di_luar_daftar_ditolak(client):

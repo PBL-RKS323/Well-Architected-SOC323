@@ -203,9 +203,6 @@ class PesananItem(db.Model):
     # Salinan data produk saat checkout (harga produk bisa berubah setelahnya)
     nama_produk = db.Column(db.String(100), nullable=False)
     merek = db.Column(db.String(50), nullable=False)
-    # Salinan varian yang dipilih saat checkout (mis. warna "Midnight Black", ukuran "L")
-    warna = db.Column(db.String(60), nullable=True)
-    ukuran = db.Column(db.String(30), nullable=True)
     harga = db.Column(db.Numeric(12, 2), nullable=False)
     jumlah = db.Column(db.Integer, nullable=False)
 

@@ -1,46 +1,46 @@
 {% from '_icons.html' import icon %}
 
-{# Input form bergaya RKSWATCH: label jelas, border rapi, fokus bersih #}
+{# Input form bergaya e-commerce Shopee: label jelas, border rapi, fokus bersih #}
 {% macro field(f, ikon=None) %}
 <div>
-    {{ f.label(class="block text-xs font-semibold mb-1.5 text-ink") }}
-    {% set cls = "w-full bg-white border rounded-xl py-2.5 text-sm text-ink transition focus:border-brand focus:ring-2 focus:ring-brand/15 focus:outline-none placeholder:text-slate-400 "
-                 ~ ("border-coral " if f.errors else "border-slate-200 ")
-                 ~ ("pl-10 " if ikon else "pl-3.5 ")
-                 ~ ("pr-10" if f.type == "PasswordField" else "pr-3.5") %}
+    {{ f.label(class="block text-xs font-medium mb-1.5 text-gray-700") }}
+    {% set cls = "w-full bg-white border rounded-xs py-2 text-xs text-gray-900 transition focus:border-brand focus:outline-none placeholder:text-gray-400 "
+                 ~ ("border-red-500 " if f.errors else "border-gray-300 ")
+                 ~ ("pl-9 " if ikon else "pl-3 ")
+                 ~ ("pr-9" if f.type == "PasswordField" else "pr-3") %}
     <div class="relative">
         {% if ikon %}
-        <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">{{ icon(ikon, 'w-4 h-4') }}</span>
+        <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">{{ icon(ikon, 'w-4 h-4') }}</span>
         {% endif %}
         {{ f(class=cls, **kwargs) }}
         {% if f.type == "PasswordField" %}
         <button type="button" data-toggle-password aria-label="Tampilkan kata sandi"
-                class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-400 hover:text-ink cursor-pointer transition">
+                class="absolute inset-y-0 right-0 px-2.5 flex items-center text-gray-400 hover:text-gray-700 cursor-pointer">
             <span data-icon="show">{{ icon('eye', 'w-4 h-4') }}</span>
             <span data-icon="hide" class="hidden">{{ icon('eye-off', 'w-4 h-4') }}</span>
         </button>
         {% endif %}
     </div>
     {% for error in f.errors %}
-        <span class="text-coral text-xs block mt-1.5">{{ error }}</span>
+        <span class="text-red-500 text-[11px] block mt-1">{{ error }}</span>
     {% endfor %}
 </div>
 {% endmacro %}
 
 {% macro checkbox(f) %}
 <div>
-    <label class="flex items-start gap-2.5 text-xs text-muted cursor-pointer leading-relaxed">
-        {{ f(class="mt-0.5 w-4 h-4 rounded border-slate-300 accent-brand shrink-0") }}
+    <label class="flex items-start gap-2 text-xs text-gray-600 cursor-pointer">
+        {{ f(class="mt-0.5 w-3.5 h-3.5 rounded-xs border-gray-300 accent-brand") }}
         <span>{{ f.label.text }}</span>
     </label>
     {% for error in f.errors %}
-        <span class="text-coral text-xs block mt-1.5">{{ error }}</span>
+        <span class="text-red-500 text-[11px] block mt-1">{{ error }}</span>
     {% endfor %}
 </div>
 {% endmacro %}
 
 {% macro tombol_utama(f, cls="") %}
-{{ f(class="w-full min-h-11 bg-dark hover:bg-dark-hover text-white text-sm font-semibold py-2.5 px-5 rounded-full cursor-pointer transition shadow-xs " ~ cls) }}
+{{ f(class="w-full bg-brand hover:bg-brand-dark text-white text-xs font-medium py-2.5 rounded-xs cursor-pointer transition shadow-xs " ~ cls) }}
 {% endmacro %}
 
 {# Judul halaman dengan tombol kembali di kiri #}
@@ -63,14 +63,9 @@
 {% endmacro %}
 
 {# Tombol "Masuk dengan Google" + pemisah "atau". #}
-{% macro tombol_google(teks, next=None, pemisah_atas=False) %}
-{% if pemisah_atas %}
-<div class="flex items-center gap-3 text-xs text-muted my-4" aria-hidden="true">
-    <span class="flex-1 h-px bg-slate-200"></span> atau <span class="flex-1 h-px bg-slate-200"></span>
-</div>
-{% endif %}
+{% macro tombol_google(teks, next=None) %}
 <a href="{{ url_for('auth.login_google', next=next) }}"
-   class="w-full flex items-center justify-center gap-2.5 min-h-11 bg-white border border-slate-200 hover:bg-soft hover:border-slate-300 rounded-full text-sm font-semibold text-ink transition shadow-xs">
+   class="w-full flex items-center justify-center gap-2.5 min-h-10 bg-white border border-gray-300 hover:bg-gray-50 rounded-xs text-xs font-medium text-gray-800 shadow-xs">
     <svg class="w-4 h-4" viewBox="0 0 48 48" aria-hidden="true">
         <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
         <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
@@ -79,11 +74,9 @@
     </svg>
     {{ teks }}
 </a>
-{% if not pemisah_atas %}
-<div class="flex items-center gap-3 text-xs text-muted my-4" aria-hidden="true">
-    <span class="flex-1 h-px bg-slate-200"></span> atau <span class="flex-1 h-px bg-slate-200"></span>
+<div class="flex items-center gap-3 text-[11px] text-gray-400 my-4" aria-hidden="true">
+    <span class="flex-1 h-px bg-gray-200"></span> atau <span class="flex-1 h-px bg-gray-200"></span>
 </div>
-{% endif %}
 {% endmacro %}
 
 {# Kolom kode OTP 6 digit: keyboard angka di HP, isi otomatis dari SMS/email jika didukung #}

@@ -166,11 +166,8 @@ def checkout():
                 db.session.rollback()
                 flash(f"Stok {nama} baru saja berubah. Periksa kembali keranjangmu.", "warning")
                 return redirect(url_for("belanja.keranjang"))
-            pesanan.items.append(PesananItem(
-                produk_id=produk.id, nama_produk=produk.nama_produk, merek=produk.merek,
-                warna=item.warna.nama if item.warna else None,
-                ukuran=item.ukuran.nama if item.ukuran else None,
-                harga=produk.harga, jumlah=item.jumlah))
+            pesanan.items.append(PesananItem(produk_id=produk.id, nama_produk=produk.nama_produk,
+                                             merek=produk.merek, harga=produk.harga, jumlah=item.jumlah))
 
         pesanan.riwayat.append(PesananRiwayat(status=Pesanan.MENUNGGU_PEMBAYARAN, oleh="pelanggan",
                                               keterangan="Pesanan dibuat"))
@@ -318,18 +315,11 @@ def beli_lagi(kode):
         produk = item.produk
         if produk is None or produk.stok == 0:
             continue
-        warna = next((w for w in produk.warna_list if item.warna and w.nama == item.warna), None)
-        ukuran = next((u for u in produk.ukuran_list if item.ukuran and u.nama == item.ukuran), None)
         isi = KeranjangItem.query.filter_by(user_id=g.user.id, produk_id=produk.id).first()
         if isi is None:
-            isi = KeranjangItem(user_id=g.user.id, produk_id=produk.id, jumlah=0, warna=warna, ukuran=ukuran)
+            isi = KeranjangItem(user_id=g.user.id, produk_id=produk.id, jumlah=0)
             isi.produk = produk
             db.session.add(isi)
-        else:
-            if warna is not None:
-                isi.warna = warna
-            if ukuran is not None:
-                isi.ukuran = ukuran
         isi.jumlah = min(isi.jumlah + item.jumlah, isi.batas)
         ditambah += 1
     db.session.commit()

@@ -37,16 +37,6 @@ def syarat_ketentuan():
     return toko_controller.syarat_ketentuan()
 
 
-@toko_bp.route("/tentang")
-def tentang():
-    return toko_controller.tentang()
-
-
-@toko_bp.route("/bantuan")
-def bantuan():
-    return toko_controller.bantuan()
-
-
 @toko_bp.route("/privasi")
 def privasi():
     return toko_controller.privasi()

@@ -17,7 +17,7 @@ class Config:
     # koneksi mati diganti baru, bukan jadi error 500 untuk pengunjung pertama.
     SQLALCHEMY_ENGINE_OPTIONS = {"pool_pre_ping": True, "pool_recycle": 1800}
 
-    APP_NAME = os.getenv("APP_NAME", "RKSWATCH")
+    APP_NAME = os.getenv("APP_NAME", "Elektronik Store")
     # Isi 1 di server publik: tampilkan pemberitahuan bahwa ini toko demo (rekening & produk bukan asli)
     DEMO_MODE = _flag("DEMO_MODE", "1")
 

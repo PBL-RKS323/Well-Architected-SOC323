@@ -16,20 +16,6 @@ def _jumlah_dari_form(default=1):
     return max(0, min(jumlah, KeranjangItem.MAKS_PER_PRODUK))
 
 
-def _varian_dari_form(produk):
-    """Varian warna/ukuran yang dipilih pelanggan. Jika produk punya varian tetapi tidak ada yang
-    dipilih (atau pilihan tidak sah / milik produk lain), pakai varian pertama."""
-    warna_id = request.form.get("warna_id", type=int)
-    warna = next((w for w in produk.warna_list if w.id == warna_id), None) if warna_id else None
-    if warna is None and produk.warna_list:
-        warna = produk.warna_list[0]
-    ukuran_id = request.form.get("ukuran_id", type=int)
-    ukuran = next((u for u in produk.ukuran_list if u.id == ukuran_id), None) if ukuran_id else None
-    if ukuran is None and produk.ukuran_list:
-        ukuran = produk.ukuran_list[0]
-    return warna, ukuran
-
-
 def _item_milik_user(item_id):
     # Item hanya bisa diubah pemiliknya (mencegah IDOR: mengubah keranjang orang lain lewat ID)
     return KeranjangItem.query.filter_by(id=item_id, user_id=g.user.id).first_or_404()
@@ -77,27 +63,21 @@ def tambah(produk_id):
         return redirect(kembali)
 
     jumlah = max(1, _jumlah_dari_form())
-    warna, ukuran = _varian_dari_form(produk)
     item = KeranjangItem.query.filter_by(user_id=g.user.id, produk_id=produk.id).first()
     if item is None:
-        item = KeranjangItem(user_id=g.user.id, produk_id=produk.id, jumlah=0, warna=warna, ukuran=ukuran)
+        item = KeranjangItem(user_id=g.user.id, produk_id=produk.id, jumlah=0)
         db.session.add(item)
         item.produk = produk
-    else:
-        # Satu baris keranjang per produk: pilihan varian terbaru menggantikan pilihan sebelumnya
-        item.warna = warna
-        item.ukuran = ukuran
 
     diminta = item.jumlah + jumlah
     item.jumlah = min(diminta, item.batas)
     db.session.commit()
 
-    label = produk.nama_produk + (f" ({warna.nama})" if warna is not None else "")
     if diminta > item.jumlah:
-        flash(f"Jumlah {label} di keranjang dibatasi {item.jumlah} unit "
+        flash(f"Jumlah {produk.nama_produk} di keranjang dibatasi {item.jumlah} unit "
               f"(stok tersedia / maksimal {KeranjangItem.MAKS_PER_PRODUK} per pesanan).", "warning")
     else:
-        flash(f"{label} ditambahkan ke keranjang.", "success")
+        flash(f"{produk.nama_produk} ditambahkan ke keranjang.", "success")
 
     if request.form.get("beli"):
         return redirect(url_for("belanja.checkout"))
