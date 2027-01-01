@@ -49,18 +49,12 @@
     <article class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col">
         <!-- HEADER PESANAN -->
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 text-xs">
-            <div class="flex items-center gap-2 min-w-0">
-                <span class="font-bold text-ink">{{ app_name }}</span>
-                <span class="text-slate-300">|</span>
-                <span class="text-muted font-mono text-[11px]">#{{ p.kode }}</span>
+            <div class="flex flex-wrap items-center gap-2.5 min-w-0">
+                <span class="font-bold text-ink font-mono">#{{ p.kode }}</span>
+                <span class="text-muted">{{ p.created_at | tanggal }}</span>
             </div>
-            <div class="flex items-center gap-2 text-right">
-                <div class="hidden sm:block text-xs text-muted">
-                    {{ info_status(p) }}
-                </div>
-                <span class="font-bold uppercase tracking-wider {{ WARNA_STATUS.get(p.status, 'text-ink') }} text-[11px]">
-                    {{ p.label_status }}
-                </span>
+            <div class="shrink-0">
+                {{ badge_status(p) }}
             </div>
         </div>
 
@@ -74,7 +68,7 @@
                         <a href="{{ url_for('belanja.pesanan_detail', kode=p.kode) }}" class="font-semibold text-xs sm:text-sm text-ink line-clamp-2 hover:text-brand transition">
                             {{ item.nama_produk }}
                         </a>
-                        <p class="text-[11px] text-muted mt-1">{{ item.merek }} &middot; x{{ item.jumlah }}</p>
+                        <p class="text-[11px] text-muted mt-1">{{ item.merek }} {{ item.jumlah }}x</p>
                     </div>
                 </div>
                 <div class="text-right shrink-0">
@@ -87,7 +81,11 @@
         <!-- RINGKASAN HARGA -->
         <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 mt-auto">
             <div class="text-xs text-muted">
-                Dipesan pada {{ p.created_at | tanggal(false) }}
+                {% if p.status == 'menunggu_pembayaran' %}
+                    Bayar sebelum {{ p.batas_bayar | tanggal }}
+                {% else %}
+                    Dipesan pada {{ p.created_at | tanggal(false) }}
+                {% endif %}
             </div>
             <div class="flex items-center justify-end gap-2">
                 <span class="text-xs text-muted">Total Pesanan:</span>
