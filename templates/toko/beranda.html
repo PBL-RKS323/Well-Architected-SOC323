@@ -6,141 +6,152 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/rkswatch-editorial.css') }}">
 {% endblock %}
 
-{% block content %}
+{% block hero %}
 {% set hero_themes = [
     {'accent': '#28C7D9', 'top': '#E3ECF3', 'bottom': '#B9CBD9', 'edge': '#DCE6EF'},
     {'accent': '#5E8068', 'top': '#E6EEE8', 'bottom': '#BFD0C4', 'edge': '#DCE6DE'},
     {'accent': '#EA580C', 'top': '#F8ECE3', 'bottom': '#E8C8B2', 'edge': '#F2DFD1'},
     {'accent': '#B08D57', 'top': '#F5EFE4', 'bottom': '#DDD0B8', 'edge': '#EDE4D5'},
 ] %}
+{% if unggulan %}
+<!-- HERO CAROUSEL SECTION: RKSWATCH SPLIT-CIRCLE EDITORIAL (FULL WIDTH) -->
+<section class="hero-editorial" id="heroCarousel" data-carousel aria-label="Produk unggulan" aria-roledescription="carousel"
+         style="--hero-accent: #28C7D9; --arch-top: #E3ECF3; --arch-bottom: #B9CBD9; --arch-edge: #DCE6EF;">
+    <div class="hero-editorial-watermark" aria-hidden="true">{{ app_name }}</div>
 
-<div class="space-y-12 md:space-y-14">
+    <div class="hero-editorial-inner">
+        <nav class="hero-editorial-pagination" aria-label="Pilih slide produk unggulan">
+            {% for p in unggulan %}
+            {% set theme = hero_themes[loop.index0 % (hero_themes | length)] %}
+            <button type="button"
+                    class="hero-page-btn{% if loop.first %} active{% endif %}"
+                    data-hero-slide="{{ loop.index0 }}"
+                    data-accent="{{ theme.accent }}"
+                    data-arch-top="{{ theme.top }}"
+                    data-arch-bottom="{{ theme.bottom }}"
+                    data-arch-edge="{{ theme.edge }}"
+                    aria-label="Slide {{ '%02d' | format(loop.index) }}: {{ p.nama_produk }}"
+                    aria-pressed="{{ 'true' if loop.first else 'false' }}">
+                <span>{{ '%02d' | format(loop.index) }}</span>
+            </button>
+            {% endfor %}
+        </nav>
 
-    <!-- HERO CAROUSEL SECTION: RKSWATCH SPLIT-CIRCLE EDITORIAL -->
-    {% if unggulan %}
-    <section class="hero-editorial" id="heroCarousel" data-carousel aria-label="Produk unggulan" aria-roledescription="carousel"
-             style="--hero-accent: #28C7D9; --arch-top: #E3ECF3; --arch-bottom: #B9CBD9; --arch-edge: #DCE6EF;">
-        <div class="hero-editorial-watermark" aria-hidden="true">{{ app_name }}</div>
-
-        <div class="hero-editorial-inner">
-            <nav class="hero-editorial-pagination" aria-label="Pilih slide produk unggulan">
+        <div class="hero-editorial-visual">
+            <div class="hero-arch-wrap" aria-hidden="true">
                 {% for p in unggulan %}
                 {% set theme = hero_themes[loop.index0 % (hero_themes | length)] %}
-                <button type="button"
-                        class="hero-page-btn{% if loop.first %} active{% endif %}"
-                        data-hero-slide="{{ loop.index0 }}"
-                        data-accent="{{ theme.accent }}"
-                        data-arch-top="{{ theme.top }}"
-                        data-arch-bottom="{{ theme.bottom }}"
-                        data-arch-edge="{{ theme.edge }}"
-                        aria-label="Slide {{ '%02d' | format(loop.index) }}: {{ p.nama_produk }}"
-                        aria-pressed="{{ 'true' if loop.first else 'false' }}">
-                    <span>{{ '%02d' | format(loop.index) }}</span>
-                </button>
+                <svg class="hero-arch-svg hero-arch-layer{% if loop.first %} active{% endif %}"
+                     viewBox="0 0 420 720" preserveAspectRatio="xMidYMid slice">
+                    <defs>
+                        <linearGradient id="heroArchGrad-{{ loop.index0 }}" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color: {{ theme.bottom }}; stop-opacity: 0.92;" />
+                            <stop offset="32%" style="stop-color: {{ theme.top }}; stop-opacity: 0.96;" />
+                            <stop offset="68%" style="stop-color: {{ theme.edge }}; stop-opacity: 0.94;" />
+                            <stop offset="100%" style="stop-color: {{ theme.bottom }}; stop-opacity: 0.96;" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M 122 0 L 298 0 L 298 118 C 298 190, 404 226, 404 360 C 404 494, 298 530, 298 602 L 298 720 L 122 720 L 122 602 C 122 530, 16 494, 16 360 C 16 226, 122 190, 122 118 Z"
+                          fill="url(#heroArchGrad-{{ loop.index0 }})" />
+                </svg>
                 {% endfor %}
-            </nav>
-
-            <div class="hero-editorial-visual">
-                <div class="hero-arch-wrap" aria-hidden="true">
-                    <svg class="hero-arch-svg" viewBox="0 0 420 720" preserveAspectRatio="xMidYMid slice">
-                        <defs>
-                            <linearGradient id="heroArchGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                <stop offset="0%" style="stop-color: var(--arch-bottom); stop-opacity: 0.92;" />
-                                <stop offset="32%" style="stop-color: var(--arch-top); stop-opacity: 0.96;" />
-                                <stop offset="68%" style="stop-color: var(--arch-edge); stop-opacity: 0.94;" />
-                                <stop offset="100%" style="stop-color: var(--arch-bottom); stop-opacity: 0.96;" />
-                            </linearGradient>
-                            <radialGradient id="heroHaloGlow" cx="50%" cy="50%" r="50%">
-                                <stop offset="56%" stop-color="#FFFFFF" stop-opacity="0.98" />
-                                <stop offset="78%" stop-color="#FFFFFF" stop-opacity="0.52" />
-                                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
-                            </radialGradient>
-                            <filter id="heroRingShadow" x="-25%" y="-25%" width="150%" height="150%">
-                                <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#FFFFFF" flood-opacity="0.9" />
-                            </filter>
-                        </defs>
-                        <path d="M 122 0 L 298 0 L 298 118 C 298 190, 404 226, 404 360 C 404 494, 298 530, 298 602 L 298 720 L 122 720 L 122 602 C 122 530, 16 494, 16 360 C 16 226, 122 190, 122 118 Z"
-                              fill="url(#heroArchGrad)" />
-                        <circle cx="210" cy="360" r="154" fill="url(#heroHaloGlow)" />
-                        <circle cx="210" cy="360" r="144" fill="none" stroke="#FFFFFF" stroke-width="11" filter="url(#heroRingShadow)" />
-                    </svg>
-                </div>
-
-                <div class="hero-product-stage">
-                    {% for p in unggulan %}
-                    <a href="{{ url_for('toko.produk_detail', produk_id=p.id) }}"
-                       class="hero-product-slide{% if loop.first %} active{% endif %}"
-                       aria-hidden="{{ 'false' if loop.first else 'true' }}"
-                       tabindex="{{ '0' if loop.first else '-1' }}">
-                        <img src="{{ url_for('static', filename='uploads/' ~ p.gambar) }}" alt="{{ p.nama_produk }}" {{ 'loading=lazy' if not loop.first }}>
-                    </a>
-                    {% endfor %}
-                </div>
+                <svg class="hero-arch-svg hero-arch-ring" viewBox="0 0 420 720" preserveAspectRatio="xMidYMid slice">
+                    <defs>
+                        <radialGradient id="heroHaloGlow" cx="50%" cy="50%" r="50%">
+                            <stop offset="56%" stop-color="#FFFFFF" stop-opacity="0.98" />
+                            <stop offset="78%" stop-color="#FFFFFF" stop-opacity="0.52" />
+                            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+                        </radialGradient>
+                        <filter id="heroRingShadow" x="-25%" y="-25%" width="150%" height="150%">
+                            <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#FFFFFF" flood-opacity="0.9" />
+                        </filter>
+                    </defs>
+                    <circle cx="210" cy="360" r="154" fill="url(#heroHaloGlow)" />
+                    <circle cx="210" cy="360" r="144" fill="none" stroke="#FFFFFF" stroke-width="11" filter="url(#heroRingShadow)" />
+                </svg>
             </div>
 
-            <div class="hero-editorial-copy">
+            <div class="hero-product-stage">
                 {% for p in unggulan %}
-                <div class="hero-copy-slide{% if loop.first %} active{% endif %}"
-                     role="group" aria-roledescription="slide"
-                     aria-label="{{ loop.index }} dari {{ unggulan | length }}"
-                     aria-hidden="{{ 'false' if loop.first else 'true' }}">
-                    <div class="hero-cat-rail" aria-hidden="true">
-                        <span>{{ p.kategori }}</span>
-                        <i class="hero-cat-bar"></i>
-                    </div>
-                    <div class="hero-copy-main">
-                        {% if p.diskon_persen %}
-                        <div class="hero-badge-row">
-                            <span class="text-xs font-bold text-coral bg-red-50 px-3 py-1 rounded-full">Diskon {{ p.diskon_persen }}%</span>
-                        </div>
-                        {% endif %}
-                        {% if loop.first %}
-                        <h1 class="hero-editorial-title">{{ p.nama_produk }}</h1>
-                        {% else %}
-                        <h2 class="hero-editorial-title">{{ p.nama_produk }}</h2>
-                        {% endif %}
-                        {% set desc_first = ((p.deskripsi or '') | trim).split('.', 1)[0] | trim %}
-                        {% if desc_first %}
-                            {% set hero_desc = desc_first ~ ('.' if '.' in (p.deskripsi or '') else '') %}
-                        {% elif p.ringkasan_spesifikasi %}
-                            {% set hero_desc = p.ringkasan_spesifikasi %}
-                        {% else %}
-                            {% set hero_desc = 'Desain presisi dan nyaman untuk menemani rutinitas harian Anda bersama ' ~ app_name ~ '.' %}
-                        {% endif %}
-                        <p class="hero-editorial-desc">
-                            {{ hero_desc }}
-                        </p>
-                        <div class="hero-meta-strip">
-                            <span class="hero-meta-price">{{ p.harga | rupiah }}</span>
-                            {% if p.diskon_persen %}
-                            <span class="hero-meta-old">{{ p.harga_normal | rupiah }}</span>
-                            {% endif %}
-                        </div>
-                        <div class="hero-cta-row">
-                            <a href="{{ url_for('toko.produk_detail', produk_id=p.id) }}" class="hero-editorial-cta">
-                                <span>Belanja Sekarang</span>
-                                {{ icon('arrow-right', 'w-4 h-4') }}
-                            </a>
-                            <a href="{{ url_for('toko.jelajah') }}" class="hero-editorial-cta-ghost">
-                                Lihat Koleksi
-                            </a>
-                        </div>
-                    </div>
-                </div>
+                <a href="{{ url_for('toko.produk_detail', produk_id=p.id) }}"
+                   class="hero-product-slide{% if loop.first %} active{% endif %}"
+                   aria-hidden="{{ 'false' if loop.first else 'true' }}"
+                   tabindex="{{ '0' if loop.first else '-1' }}">
+                    <img src="{{ url_for('static', filename='uploads/' ~ p.gambar) }}" alt="{{ p.nama_produk }}" {{ 'loading=lazy' if not loop.first }}>
+                </a>
                 {% endfor %}
             </div>
         </div>
 
-        {% if unggulan | length > 1 %}
-        <div class="hero-editorial-bottom">
-            <button type="button" class="hero-scroll-btn" data-hero-scroll aria-label="Gulir ke slide berikutnya atau kategori">
-                <span>SCROLL</span>
-                <span class="hero-mouse-icon" aria-hidden="true"><i></i></span>
-            </button>
+        <div class="hero-editorial-copy">
+            {% for p in unggulan %}
+            <div class="hero-copy-slide{% if loop.first %} active{% endif %}"
+                 role="group" aria-roledescription="slide"
+                 aria-label="{{ loop.index }} dari {{ unggulan | length }}"
+                 aria-hidden="{{ 'false' if loop.first else 'true' }}">
+                <div class="hero-cat-rail" aria-hidden="true">
+                    <span>{{ p.kategori }}</span>
+                    <i class="hero-cat-bar"></i>
+                </div>
+                <div class="hero-copy-main">
+                    {% if p.diskon_persen %}
+                    <div class="hero-badge-row">
+                        <span class="text-xs font-bold text-coral bg-red-50 px-3 py-1 rounded-full">Diskon {{ p.diskon_persen }}%</span>
+                    </div>
+                    {% endif %}
+                    {% if loop.first %}
+                    <h1 class="hero-editorial-title">{{ p.nama_produk }}</h1>
+                    {% else %}
+                    <h2 class="hero-editorial-title">{{ p.nama_produk }}</h2>
+                    {% endif %}
+                    {% set desc_first = ((p.deskripsi or '') | trim).split('.', 1)[0] | trim %}
+                    {% if desc_first %}
+                        {% set hero_desc = desc_first ~ ('.' if '.' in (p.deskripsi or '') else '') %}
+                    {% elif p.ringkasan_spesifikasi %}
+                        {% set hero_desc = p.ringkasan_spesifikasi %}
+                    {% else %}
+                        {% set hero_desc = 'Desain presisi dan nyaman untuk menemani rutinitas harian Anda bersama ' ~ app_name ~ '.' %}
+                    {% endif %}
+                    <p class="hero-editorial-desc">
+                        {{ hero_desc }}
+                    </p>
+                    <div class="hero-meta-strip">
+                        <span class="hero-meta-price">{{ p.harga | rupiah }}</span>
+                        {% if p.diskon_persen %}
+                        <span class="hero-meta-old">{{ p.harga_normal | rupiah }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="hero-cta-row">
+                        <a href="{{ url_for('toko.produk_detail', produk_id=p.id) }}" class="hero-editorial-cta"{{ '' if loop.first else ' tabindex="-1"' }}>
+                            <span>Belanja Sekarang</span>
+                            {{ icon('arrow-right', 'w-4 h-4') }}
+                        </a>
+                        <a href="{{ url_for('toko.jelajah') }}" class="hero-editorial-cta-ghost"{{ '' if loop.first else ' tabindex="-1"' }}>
+                            Lihat Koleksi
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
         </div>
-        {% endif %}
-    </section>
-    {% else %}
+    </div>
+
+    {% if unggulan | length > 1 %}
+    <div class="hero-editorial-bottom">
+        <button type="button" class="hero-scroll-btn" data-hero-scroll aria-label="Gulir ke slide berikutnya atau kategori">
+            <span>SCROLL</span>
+            <span class="hero-mouse-icon" aria-hidden="true"><i></i></span>
+        </button>
+    </div>
+    {% endif %}
+</section>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="space-y-12 md:space-y-14">
+
+    {% if not unggulan %}
     <section class="rounded-3xl bg-white p-8 md:p-14 text-center border border-slate-200 shadow-xs">
         <span class="story-kicker">{{ app_name }}</span>
         <h1 class="font-display text-3xl md:text-4xl font-extrabold text-ink">Presisi Wearable untuk Setiap Ritme Hari Anda</h1>

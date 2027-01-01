@@ -6,6 +6,7 @@
     }
 
     const pageBtns = Array.from(heroCarousel.querySelectorAll("[data-hero-slide]"));
+    const archLayers = Array.from(heroCarousel.querySelectorAll(".hero-arch-layer"));
     const productSlides = Array.from(heroCarousel.querySelectorAll(".hero-product-slide"));
     const copySlides = Array.from(heroCarousel.querySelectorAll(".hero-copy-slide"));
     const scrollBtn = heroCarousel.querySelector("[data-hero-scroll]");
@@ -15,10 +16,12 @@
 
     let activeSlide = 0;
     let heroTimer = null;
+    let isHovered = false;
     let wheelLock = false;
     let wheelAccum = 0;
     let wheelResetTimer = null;
     const HERO_INTERVAL_MS = 5500;
+    const HERO_HOVER_INTERVAL_MS = 1000;
     const WHEEL_COOLDOWN_MS = 650;
     const WHEEL_THRESHOLD = 28;
 
@@ -36,6 +39,9 @@
             b.classList.toggle("active", isActive);
             b.setAttribute("aria-pressed", String(isActive));
         });
+        archLayers.forEach(function (layer, i) {
+            layer.classList.toggle("active", i === activeSlide);
+        });
         productSlides.forEach(function (s, i) {
             const isActive = i === activeSlide;
             s.classList.toggle("active", isActive);
@@ -46,6 +52,9 @@
             const isActive = i === activeSlide;
             s.classList.toggle("active", isActive);
             s.setAttribute("aria-hidden", String(!isActive));
+            s.querySelectorAll("a, button").forEach(function (el) {
+                el.setAttribute("tabindex", isActive ? "0" : "-1");
+            });
         });
     }
 
@@ -61,11 +70,12 @@
         if (pageBtns.length <= 1) {
             return;
         }
+        const delay = isHovered ? HERO_HOVER_INTERVAL_MS : HERO_INTERVAL_MS;
         heroTimer = window.setInterval(function () {
             if (!document.hidden) {
                 setHeroSlide(activeSlide + 1);
             }
-        }, HERO_INTERVAL_MS);
+        }, delay);
     }
 
     function lockWheel() {
@@ -127,8 +137,14 @@
         }
     }, { passive: false });
 
-    heroCarousel.addEventListener("mouseenter", stopHeroAuto);
-    heroCarousel.addEventListener("mouseleave", startHeroAuto);
+    heroCarousel.addEventListener("mouseenter", function () {
+        isHovered = true;
+        startHeroAuto();
+    });
+    heroCarousel.addEventListener("mouseleave", function () {
+        isHovered = false;
+        startHeroAuto();
+    });
     heroCarousel.addEventListener("keydown", function (e) {
         if (e.key === "ArrowDown" || e.key === "ArrowRight") {
             e.preventDefault();
