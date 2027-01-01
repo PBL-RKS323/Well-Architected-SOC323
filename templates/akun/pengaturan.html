@@ -15,13 +15,13 @@
     {% endif %}
 
     <div>
-        <h1 class="font-display text-2xl font-extrabold text-ink">Pengaturan &amp; Keamanan</h1>
-        <p class="text-[13px] text-muted mt-0.5">Kelola data diri, kontak, foto profil, dan keamanan akun Anda.</p>
+        <h1 class="font-display text-2xl md:text-3xl font-extrabold text-ink">Pengaturan & Biodata Akun</h1>
+        <p class="text-muted text-sm mt-1">Kelola data diri, kontak, foto profil, dan keamanan akun Anda</p>
     </div>
 
-    <div class="grid md:grid-cols-2 gap-4">
+    <div class="grid md:grid-cols-2 gap-6">
         {# 1. Foto Profil #}
-        <section id="foto" class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 md:col-span-2 scroll-mt-32">
+        <section id="foto" class="bg-white p-6 rounded-3xl border border-slate-100 md:col-span-2 shadow-sm scroll-mt-32">
             <h2 class="font-display text-lg font-bold mb-4">Foto Profil</h2>
             <div class="flex flex-col sm:flex-row sm:items-center gap-5">
                 {{ avatar(current_user, 'w-20 h-20 font-display text-2xl font-extrabold ring-4 ring-brand-soft/70') }}
@@ -30,7 +30,7 @@
                     {{ avatar_form.avatar.label(class="block text-sm font-semibold mb-1.5") }}
                     <div class="flex flex-col sm:flex-row gap-3">
                         {{ avatar_form.avatar(accept="image/jpeg,image/png", class="flex-1 min-w-0 text-sm text-muted file:mr-3 file:min-h-11 file:px-4 file:rounded-full file:border-0 file:bg-brand-soft file:text-brand file:font-semibold file:cursor-pointer") }}
-                        {{ avatar_form.submit(class="sm:w-auto h-10 bg-dark hover:bg-dark-hover text-white text-sm font-semibold px-5 rounded-xl cursor-pointer transition") }}
+                        {{ avatar_form.submit(class="sm:w-auto bg-brand hover:bg-brand-dark text-white font-medium px-6 py-3 rounded-full cursor-pointer transition") }}
                     </div>
                     <p class="text-xs text-muted mt-2">JPG atau PNG, maksimal 2 MB. Foto dipotong persegi dan data lokasi (EXIF) otomatis dibersihkan.</p>
                     {% for error in avatar_form.avatar.errors %}<span class="text-coral text-xs block mt-1.5">{{ error }}</span>{% endfor %}
@@ -45,7 +45,7 @@
         </section>
 
         {# 2. Form Biodata Diri (Standar E-Commerce) #}
-        <section class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 md:col-span-2">
+        <section class="bg-white p-6 rounded-3xl border border-slate-100 md:col-span-2 shadow-sm">
             <div class="flex items-center gap-3 mb-4">
                 <span class="w-10 h-10 rounded-xl bg-brand-soft text-brand flex items-center justify-center">{{ icon('user', 'w-5 h-5') }}</span>
                 <div>
@@ -94,7 +94,7 @@
         </section>
 
         {# 3. Ubah Email #}
-        <section class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200">
+        <section class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
             <div class="flex items-center gap-3 mb-4">
                 <span class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">{{ icon('mail', 'w-5 h-5') }}</span>
                 <div>
@@ -113,7 +113,7 @@
         </section>
 
         {# 4. Ubah Kata Sandi #}
-        <section class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200">
+        <section class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
             <div class="flex items-center gap-3 mb-4">
                 <span class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">{{ icon('lock', 'w-5 h-5') }}</span>
                 <div>

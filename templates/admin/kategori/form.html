@@ -1,31 +1,11 @@
 {% extends 'layouts/admin.html' %}
 {% from '_macros.html' import field %}
-{% from '_icons.html' import icon %}
 {% block title %}{{ 'Tambah' if mode == 'tambah' else 'Edit' }} Kategori - {{ app_name }}{% endblock %}
 {% block content %}
-<a href="{{ url_for('admin.kategori') }}" class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-muted hover:text-ink mb-4 transition">
-    {{ icon('arrow-left', 'w-4 h-4') }} Kembali ke daftar kategori
-</a>
-<div class="mb-5">
-    <h1 class="font-display text-2xl font-extrabold text-ink">{{ 'Tambah' if mode == 'tambah' else 'Edit' }} Kategori</h1>
-    <p class="text-[13px] text-muted mt-0.5">Atur nama, slug URL, urutan tampil, dan status kategori.</p>
-</div>
-<form method="POST" class="bg-white border border-slate-200 rounded-2xl p-6 space-y-4 max-w-2xl" novalidate>
-    {{ form.hidden_tag() }}
-    {{ field(form.nama) }}
-    {{ field(form.slug, placeholder='Kosongkan untuk dibuat dari nama') }}
-    <div class="grid sm:grid-cols-2 gap-4">
-        {{ field(form.ikon) }}
-        {{ field(form.urutan) }}
-    </div>
-    {{ field(form.deskripsi, rows=3) }}
-    <label class="inline-flex items-center gap-2 text-sm font-medium text-ink cursor-pointer">
-        {{ form.aktif() }} {{ form.aktif.label.text }}
-    </label>
-    <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-100">
-        <a href="{{ url_for('admin.kategori') }}"
-           class="h-10 px-4 inline-flex items-center bg-white border border-slate-200 hover:bg-soft rounded-xl text-sm font-semibold text-ink transition">Batal</a>
-        {{ form.submit(class='h-10 px-5 bg-dark hover:bg-dark-hover text-white text-sm font-semibold rounded-xl cursor-pointer transition') }}
-    </div>
-</form>
-{% endblock %}
+<a href="{{ url_for('admin.kategori') }}" class="text-sm font-medium text-muted">Kembali ke daftar kategori</a>
+<h1 class="font-display text-3xl font-extrabold my-6">{{ 'Tambah' if mode == 'tambah' else 'Edit' }} Kategori</h1>
+<form method="POST" class="bg-white border border-slate-100 rounded-2xl p-6 space-y-5 max-w-2xl" novalidate>
+{{ form.hidden_tag() }}{{ field(form.nama) }}{{ field(form.slug, placeholder='Kosongkan untuk dibuat dari nama') }}{{ field(form.ikon) }}{{ field(form.deskripsi, rows=3) }}{{ field(form.urutan) }}
+<label class="flex items-center gap-2">{{ form.aktif() }} {{ form.aktif.label.text }}</label>
+<div class="flex gap-3"><a href="{{ url_for('admin.kategori') }}" class="border px-4 py-3 rounded-full">Batal</a>{{ form.submit(class='bg-brand text-white px-5 py-3 rounded-full cursor-pointer') }}</div>
+</form>{% endblock %}
