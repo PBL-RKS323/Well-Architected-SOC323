@@ -94,9 +94,21 @@
                             <span class="text-xs font-bold text-coral bg-red-50 px-3 py-1 rounded-full">Diskon {{ p.diskon_persen }}%</span>
                         </div>
                         {% endif %}
+                        {% if loop.first %}
                         <h1 class="hero-editorial-title">{{ p.nama_produk }}</h1>
+                        {% else %}
+                        <h2 class="hero-editorial-title">{{ p.nama_produk }}</h2>
+                        {% endif %}
+                        {% set desc_first = ((p.deskripsi or '') | trim).split('.', 1)[0] | trim %}
+                        {% if desc_first %}
+                            {% set hero_desc = desc_first ~ ('.' if '.' in (p.deskripsi or '') else '') %}
+                        {% elif p.ringkasan_spesifikasi %}
+                            {% set hero_desc = p.ringkasan_spesifikasi %}
+                        {% else %}
+                            {% set hero_desc = 'Desain presisi dan nyaman untuk menemani rutinitas harian Anda bersama ' ~ app_name ~ '.' %}
+                        {% endif %}
                         <p class="hero-editorial-desc">
-                            {{ p.ringkasan_spesifikasi or 'Desain presisi dan nyaman untuk menemani rutinitas harian Anda bersama ' ~ app_name ~ '.' }}
+                            {{ hero_desc }}
                         </p>
                         <div class="hero-meta-strip">
                             <span class="hero-meta-price">{{ p.harga | rupiah }}</span>
@@ -152,7 +164,7 @@
                 Lihat Semua {{ icon('arrow-right', 'w-3.5 h-3.5') }}
             </a>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5">
             {% for k in kategori_list %}
             <a href="{{ url_for('toko.jelajah', kategori=k) }}"
                class="bg-white border border-slate-200 rounded-2xl py-5 px-3 flex flex-col items-center gap-2.5 hover:border-brand hover:-translate-y-0.5 hover:shadow-sm transition text-center group">
