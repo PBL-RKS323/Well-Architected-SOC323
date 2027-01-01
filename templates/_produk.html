@@ -73,14 +73,24 @@
                 {{ icon('heart', 'w-4 h-4') }}
             </button>
         </form>
+        {% elif not g.user %}
+        <a href="{{ url_for('auth.login', next=request.full_path.rstrip('?')) }}"
+           aria-label="Masuk untuk menyimpan {{ produk.nama_produk }} ke wishlist"
+           class="absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-white/95 border border-slate-200 hover:border-brand text-ink hover:text-brand flex items-center justify-center transition">
+            {{ icon('heart', 'w-4 h-4') }}
+        </a>
         {% endif %}
     </div>
 
     <span class="text-[11px] font-medium text-muted mb-0.5">{{ produk.kategori }}</span>
 
-    <a href="{{ url_for('toko.produk_detail', produk_id=produk.id) }}" class="mb-1 flex-1">
+    <a href="{{ url_for('toko.produk_detail', produk_id=produk.id) }}" class="mb-1">
         <h3 class="text-sm font-bold leading-snug line-clamp-2 text-ink group-hover:text-brand transition">{{ produk.nama_produk }}</h3>
     </a>
+
+    {% if produk.spec_short is defined and produk.spec_short %}
+    <p class="text-[11.5px] text-muted leading-snug line-clamp-2 mb-1">{{ produk.spec_short }}</p>
+    {% endif %}
 
     {% if produk.swatches is defined and produk.swatches %}
     <div class="flex flex-wrap items-center gap-1.5 my-2" data-swatch-row>
@@ -109,16 +119,21 @@
     </div>
     {% endif %}
 
-    <div class="flex items-end justify-between gap-2 pt-2.5 border-t border-slate-100 mt-auto">
+    <div class="flex flex-wrap items-end justify-between gap-2 pt-2.5 border-t border-slate-100 mt-auto">
         <div class="min-w-0">
             {% if produk.diskon_persen %}
                 <p class="text-[11px] text-muted line-through">{{ produk.harga_normal | rupiah }}</p>
             {% endif %}
             <p class="font-bold text-sm text-price">{{ produk.harga | rupiah }}</p>
         </div>
-        {% if produk.stok > 0 %}
-            {{ _tombol_tambah(produk) }}
-        {% endif %}
+        <div class="flex items-center gap-2 shrink-0">
+            {% if produk.stok > 0 %}
+                <span class="hidden sm:inline text-[11px] font-semibold text-emerald-700 whitespace-nowrap">Tersedia &middot; {{ produk.stok }}</span>
+                {{ _tombol_tambah(produk) }}
+            {% else %}
+                <span class="text-[11px] font-semibold text-coral">Habis</span>
+            {% endif %}
+        </div>
     </div>
 </article>
 {% endmacro %}
