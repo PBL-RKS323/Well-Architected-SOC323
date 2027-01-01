@@ -52,12 +52,12 @@
             </a>
         </nav>
 
-        <div class="p-3 border-t border-slate-200">
-            <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-soft border border-slate-200/80">
+        <div class="p-3 border-t border-slate-200 shrink-0">
+            <div class="flex items-center gap-2.5 px-2.5 py-2.5 rounded-xl bg-soft border border-slate-200/80 min-w-0">
                 {{ avatar(current_user, 'w-9 h-9 text-xs shrink-0') }}
-                <span class="flex-1 min-w-0">
+                <span class="flex-1 min-w-0 leading-tight">
                     <span class="block text-xs font-bold text-ink truncate">{{ current_user.display_name }}</span>
-                    <span class="block text-[11px] text-muted truncate">{{ current_user.email or current_user.label_role }}</span>
+                    <span class="block text-[11px] text-muted truncate mt-0.5">{{ current_user.email or current_user.label_role }}</span>
                 </span>
                 <form action="{{ url_for('auth.logout') }}" method="POST">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

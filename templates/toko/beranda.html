@@ -165,24 +165,46 @@
     {% endif %}
 
     <!-- KATEGORI BELANJA -->
+    {% set KAT_MEDIA = {
+        'Smartwatch Harian': ('images/rkswatch/smartwatch-harian/deep-navy/angle-right.jpg', 'Ringan & serbaguna'),
+        'Smartwatch Olahraga': ('images/rkswatch/smartwatch-olahraga/apex-x1/arctic-lime/angle-left.jpg', 'Sporty, breathable & tangguh'),
+        'Smartwatch Premium': ('images/rkswatch/smartwatch-premium/elite-x/saddle-brown/angle-right.jpg', 'Metalik, kulit & kaca lengkung'),
+        'Smartband': ('images/rkswatch/smartband/slimfit-s1/cloud-gray/angle-right.jpg', 'Ramping, ringan & minimalis')
+    } %}
     <section id="kategori" class="space-y-5">
         <div class="flex items-end justify-between gap-4">
             <div>
                 <h2 class="font-display text-xl md:text-2xl font-extrabold text-ink">Kategori Belanja</h2>
-                <p class="text-xs sm:text-sm text-muted mt-1">Pilih kategori yang sesuai dengan kebutuhan aktivitas harian Anda.</p>
+                <p class="text-xs sm:text-sm text-muted mt-1">Pilih perangkat wearable yang sesuai dengan aktivitas harian Anda.</p>
             </div>
             <a href="{{ url_for('toko.jelajah') }}" class="text-xs font-semibold text-brand hover:underline flex items-center gap-1 shrink-0">
                 Lihat Semua {{ icon('arrow-right', 'w-3.5 h-3.5') }}
             </a>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {% for k in kategori_list %}
+            {% set km = KAT_MEDIA.get(k) %}
             <a href="{{ url_for('toko.jelajah', kategori=k) }}"
-               class="bg-white border border-slate-200 rounded-2xl py-5 px-3 flex flex-col items-center gap-2.5 hover:border-brand hover:-translate-y-0.5 hover:shadow-sm transition text-center group">
-                <span class="w-12 h-12 rounded-xl bg-soft group-hover:bg-brand-soft flex items-center justify-center transition">
-                    {{ icon(IKON_KATEGORI.get(k, 'package'), 'w-6 h-6 text-brand') }}
-                </span>
-                <span class="text-xs font-semibold text-ink group-hover:text-brand truncate w-full transition">{{ k }}</span>
+               class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col hover:border-slate-300 hover:-translate-y-0.5 hover:shadow-md transition group">
+                <div class="aspect-square rounded-xl bg-white overflow-hidden flex items-center justify-center p-2 mb-3">
+                    {% if km %}
+                    <img src="{{ url_for('static', filename=km[0]) }}" alt="{{ k }}" loading="lazy"
+                         class="w-full h-full object-contain group-hover:scale-105 transition duration-200">
+                    {% else %}
+                    <span class="w-16 h-16 rounded-2xl bg-soft flex items-center justify-center">
+                        {{ icon(IKON_KATEGORI.get(k, 'watch'), 'w-8 h-8 text-ink') }}
+                    </span>
+                    {% endif %}
+                </div>
+                <div class="flex items-center justify-between gap-2 mt-auto pt-1">
+                    <div class="min-w-0">
+                        <span class="block text-sm font-bold text-ink truncate group-hover:text-brand transition">{{ k }}</span>
+                        <span class="block text-xs text-muted truncate mt-0.5">{{ km[1] if km else 'Koleksi resmi ' ~ app_name }}</span>
+                    </div>
+                    <span class="w-8 h-8 rounded-full border border-slate-200 bg-soft group-hover:bg-dark group-hover:border-dark group-hover:text-white flex items-center justify-center text-ink shrink-0 transition">
+                        {{ icon('arrow-right', 'w-3.5 h-3.5') }}
+                    </span>
+                </div>
             </a>
             {% endfor %}
         </div>

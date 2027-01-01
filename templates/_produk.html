@@ -15,7 +15,7 @@
 <form action="{{ url_for('belanja.keranjang_tambah', produk_id=produk.id) }}" method="POST">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <input type="hidden" name="next" value="{{ request.full_path.rstrip('?') }}">
-    <button type="submit" aria-label="Tambah {{ produk.nama_produk }} ke keranjang" class="{{ kelas }}">{{ icon('plus', 'w-4 h-4') }}</button>
+    <button type="submit" aria-label="Tambah {{ produk.nama_produk }} ke keranjang" class="{{ kelas }}">{{ icon('shopping-bag', 'w-4 h-4') }}</button>
 </form>
 {% endif %}
 {% endmacro %}

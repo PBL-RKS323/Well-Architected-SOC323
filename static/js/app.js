@@ -838,3 +838,56 @@ document.addEventListener("change", function (event) {
         preview.classList.add("hidden");
     }
 });
+
+// Form ulasan: label rating interaktif & quick-tag pilihan cepat (CSP-safe)
+document.querySelectorAll("[data-review-form]").forEach(function (form) {
+    const labels = {
+        "1": "1 / 5 Kurang Puas",
+        "2": "2 / 5 Cukup",
+        "3": "3 / 5 Lumayan",
+        "4": "4 / 5 Puas",
+        "5": "5 / 5 Sangat Puas",
+    };
+    const ratingEl = form.querySelector("[data-rating-label]");
+    const textarea = form.querySelector('textarea[name="komentar"]');
+    const syncRating = function () {
+        const checked = form.querySelector('input[name="rating"]:checked');
+        if (ratingEl) {
+            ratingEl.textContent = checked ? (labels[checked.value] || (checked.value + " / 5")) : "Pilih bintang";
+        }
+    };
+    form.addEventListener("change", function (event) {
+        if (event.target.name === "rating") {
+            syncRating();
+        }
+    });
+    syncRating();
+
+    form.querySelectorAll("[data-review-tag]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            const active = btn.getAttribute("aria-pressed") === "true";
+            btn.setAttribute("aria-pressed", String(!active));
+            btn.classList.toggle("border-brand", !active);
+            btn.classList.toggle("text-brand", !active);
+            btn.classList.toggle("bg-brand-soft", !active);
+            btn.classList.toggle("border-slate-200", active);
+            btn.classList.toggle("text-slate-700", active);
+            btn.classList.toggle("bg-white", active);
+            if (!textarea) {
+                return;
+            }
+            const tag = btn.dataset.reviewTag;
+            const current = textarea.value.trim();
+            if (!active) {
+                if (!current.toLowerCase().includes(tag.toLowerCase())) {
+                    textarea.value = current ? current + ", " + tag : tag;
+                }
+            } else {
+                const parts = current.split(",").map(function (s) { return s.trim(); }).filter(function (s) {
+                    return s && s.toLowerCase() !== tag.toLowerCase();
+                });
+                textarea.value = parts.join(", ");
+            }
+        });
+    });
+});

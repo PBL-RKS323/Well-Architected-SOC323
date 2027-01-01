@@ -58,10 +58,10 @@
 
             {% if not is_admin %}
             <a href="{{ url_for('belanja.favorit') if current_user else url_for('auth.login', next=url_for('belanja.favorit')) }}"
-               class="relative w-9 h-9 rounded-full border border-slate-200 bg-white hover:bg-soft flex items-center justify-center text-ink transition {{ 'bg-brand-soft border-blue-200 text-brand' if ep == 'belanja.favorit' else '' }}"
+               class="relative w-9 h-9 rounded-full border border-slate-200 bg-white hover:bg-soft flex items-center justify-center text-ink transition {{ 'border-slate-400 bg-soft' if ep == 'belanja.favorit' else '' }}"
                aria-label="Wishlist">
                 {{ icon('heart', 'w-4 h-4') }}
-                <span data-wishlist-count class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-blue-500 text-white text-[10px] font-bold flex items-center justify-center leading-none {{ '' if favorit_count else 'hidden' }}">
+                <span data-wishlist-count class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-dark text-white text-[10px] font-bold flex items-center justify-center leading-none {{ '' if favorit_count else 'hidden' }}">
                     {{ favorit_count or 0 }}
                 </span>
             </a>
@@ -70,9 +70,13 @@
             {% if current_user %}
                 <div class="relative group/user">
                     <a href="{{ url_for('akun.profil') }}"
-                       class="w-9 h-9 rounded-full border border-slate-200 bg-white hover:bg-soft flex items-center justify-center overflow-hidden transition cursor-pointer {{ 'ring-2 ring-brand/20 border-blue-200' if ep in ('akun.profil', 'akun.alamat', 'belanja.pesanan') else '' }}"
+                       class="w-9 h-9 rounded-full border border-slate-200 bg-white hover:bg-soft flex items-center justify-center overflow-hidden transition cursor-pointer {{ 'ring-2 ring-dark/15 border-slate-400' if ep in ('akun.profil', 'akun.alamat', 'belanja.pesanan') else '' }}"
                        aria-label="Akun saya">
-                        {{ avatar(current_user, 'w-full h-full object-cover text-xs') }}
+                        {% if current_user.avatar %}
+                            <img src="{{ url_for('static', filename='uploads/avatar/' ~ current_user.avatar) }}" alt="" class="w-full h-full object-cover">
+                        {% else %}
+                            <span class="text-xs font-bold text-ink" aria-hidden="true">{{ current_user.initials }}</span>
+                        {% endif %}
                     </a>
                     <div class="absolute right-0 top-full pt-2 hidden group-hover/user:block hover:block z-50">
                         <div class="w-48 bg-white border border-slate-200 rounded-2xl shadow-lg py-1.5">
@@ -103,7 +107,7 @@
 
             {% if not is_admin %}
             <a href="{{ url_for('belanja.keranjang') }}"
-               class="relative w-9 h-9 rounded-full border border-slate-200 bg-white hover:bg-soft flex items-center justify-center text-ink transition {{ 'bg-brand-soft border-blue-200 text-brand' if ep in ('belanja.keranjang', 'belanja.checkout') else '' }}"
+               class="relative w-9 h-9 rounded-full border border-slate-200 bg-white hover:bg-soft flex items-center justify-center text-ink transition {{ 'border-slate-400 bg-soft' if ep in ('belanja.keranjang', 'belanja.checkout') else '' }}"
                aria-label="Keranjang belanja">
                 {{ icon('shopping-bag', 'w-4 h-4') }}
                 {% if cart_count %}
@@ -230,7 +234,7 @@
                 <span>Toko Resmi {{ app_name }}</span>
             </div>
         </div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4 text-[11px] text-slate-400 flex flex-wrap items-center justify-center sm:justify-between gap-x-6 gap-y-1">
+        <div class="sr-only">
             <span>Metode Pembayaran: BCA &middot; Mandiri &middot; BNI &middot; BRI &middot; BSI &middot; CIMB Niaga &middot; Indomaret &middot; Alfamart &middot; QRIS</span>
             <span>Jasa Pengiriman: SPX Express &middot; J&amp;T Express &middot; J&amp;T Cargo &middot; SiCepat &middot; JNE &middot; Anteraja &middot; Pos Indonesia</span>
         </div>

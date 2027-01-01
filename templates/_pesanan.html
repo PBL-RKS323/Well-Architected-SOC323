@@ -18,9 +18,9 @@
 {# Foto produk di item pesanan: persegi bersih dengan border halus #}
 {% macro foto_item(item, cls="w-16 h-16") %}
 {% if item.produk %}
-<img src="{{ url_for('static', filename='uploads/' ~ item.produk.gambar) }}" alt="{{ item.nama_produk }}" class="{{ cls }} shrink-0 rounded-xs border border-gray-200 object-cover bg-gray-50">
+<img src="{{ url_for('static', filename='uploads/' ~ item.produk.gambar) }}" alt="{{ item.nama_produk }}" class="{{ cls }} shrink-0 rounded-xl border border-slate-200 object-contain p-1 bg-soft">
 {% else %}
-<span class="{{ cls }} shrink-0 rounded-xs border border-gray-200 bg-gray-50 text-gray-400 flex items-center justify-center">{{ icon('package', 'w-5 h-5') }}</span>
+<span class="{{ cls }} shrink-0 rounded-xl border border-slate-200 bg-soft text-muted flex items-center justify-center">{{ icon('package', 'w-5 h-5') }}</span>
 {% endif %}
 {% endmacro %}
 

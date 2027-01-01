@@ -85,6 +85,29 @@
     </section>
 
     <div class="space-y-4">
+        {% set PRODUK_FOTO_MAP = {
+            'RKSWATCH Active S1': 'images/rkswatch/smartwatch-harian/silver-mist/front.jpg',
+            'RKSWATCH Fit Pro': 'images/rkswatch/smartwatch-olahraga/apex-x1/arctic-lime/front.jpg',
+            'RKSWATCH Elite X': 'images/rkswatch/smartwatch-premium/elite-x/saddle-brown/front.jpg',
+            'RKSWATCH Band Lite': 'images/rkswatch/smartband/slimfit-s1/cloud-gray/front.jpg',
+            'RKSWATCH Urban Metal M1': 'images/rkswatch/smartwatch-premium/urban-metal-m1/champagne-gold/front.jpg',
+            'RKSWATCH Sovereign S1': 'images/rkswatch/smartwatch-premium/sovereign-s1/graphite-black/front.jpg',
+            'RKSWATCH Atelier Q1': 'images/rkswatch/smartwatch-premium/atelier-q1/graphite-steel/front.jpg',
+            'RKSWATCH Lumina D1': 'images/rkswatch/smartwatch-premium/lumina-d1/cloud-silver/front.jpg',
+            'RKSWATCH Tactical Trail': 'images/rkswatch/smartwatch-olahraga/tactical/matte-graphite-black/front.jpg',
+            'RKSWATCH Stride X1': 'images/rkswatch/smartwatch-olahraga/stride-x1/performance-orange/front.jpg',
+            'RKSWATCH Pulse S1': 'images/rkswatch/smartwatch-olahraga/pulse-s1/midnight-black/front.jpg',
+            'RKSWATCH Vertex S1': 'images/rkswatch/smartwatch-olahraga/vertex-s1/forest-green/front.jpg',
+            'RKSWATCH Core S1': 'images/rkswatch/smartwatch-harian/core-s1/obsidian-black/front.jpg',
+            'RKSWATCH Round R1': 'images/rkswatch/smartwatch-harian/round-r1/juniper-green/front.jpg',
+            'RKSWATCH Classic C1': 'images/rkswatch/smartwatch-harian/classic-c1/classic-silver/front.jpg',
+            'RKSWATCH Lite A1': 'images/rkswatch/smartwatch-harian/lite-a1/mint-sage/front.jpg',
+            'RKSWATCH Band Pro': 'images/rkswatch/smartband/pulse-band/slate-blue/front.jpg',
+            'RKSWATCH Edge Band': 'images/rkswatch/smartband/edge-s1/midnight-black/front.jpg',
+            'RKSWATCH Flow Band': 'images/rkswatch/smartband/flow-s1/sage-green/front.jpg',
+            'RKSWATCH Neo Band': 'images/rkswatch/smartband/neo-s1/midnight-black/front.jpg',
+            'RKSWATCH Stride Band': 'images/rkswatch/smartband/stride-band/midnight-black/front.jpg'
+        } %}
         <section class="bg-white border border-slate-200 rounded-2xl p-5">
             <div class="flex items-center justify-between gap-2 mb-2">
                 <h2 class="font-display text-base font-extrabold text-ink">Produk Terlaris</h2>
@@ -92,10 +115,14 @@
             </div>
             <div class="divide-y divide-slate-100">
                 {% for t in terlaris %}
+                {% set static_foto = PRODUK_FOTO_MAP.get(t.nama_produk) %}
                 <div class="flex items-center gap-3 py-2.5">
                     {% if t.gambar is defined and t.gambar %}
                     <img src="{{ url_for('static', filename='uploads/' ~ t.gambar) }}" alt="{{ t.nama_produk }}"
                          class="w-11 h-11 rounded-lg bg-soft border border-slate-100 object-contain p-1 shrink-0">
+                    {% elif static_foto %}
+                    <img src="{{ url_for('static', filename=static_foto) }}" alt="{{ t.nama_produk }}"
+                         class="w-11 h-11 rounded-lg bg-white border border-slate-200 object-contain p-0.5 shrink-0">
                     {% else %}
                     <span class="w-11 h-11 rounded-lg bg-soft border border-slate-100 flex items-center justify-center text-muted shrink-0">
                         {{ icon('watch', 'w-5 h-5') }}
