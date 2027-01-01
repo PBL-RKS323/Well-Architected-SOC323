@@ -65,18 +65,32 @@
             </span>
         {% endif %}
         {% if g.user and g.user.punya_izin('belanja') %}
-        <form action="{{ url_for('belanja.favorit_toggle', produk_id=produk.id) }}" method="POST" class="absolute top-2 right-2 z-10">
+        {% set is_fav = (g.user.daftar_favorit is defined and g.user.daftar_favorit.filter_by(produk_id=produk.id).first() is not none) %}
+        <form action="{{ url_for('belanja.favorit_toggle', produk_id=produk.id) }}" method="POST"
+              data-wishlist-form data-produk-id="{{ produk.id }}"
+              class="absolute top-2 right-2 z-10">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <input type="hidden" name="next" value="{{ request.full_path.rstrip('?') }}">
-            <button type="submit" aria-label="Favoritkan {{ produk.nama_produk }}"
-                    class="w-8 h-8 rounded-full bg-white/95 border border-slate-200 hover:border-brand text-ink hover:text-brand flex items-center justify-center transition cursor-pointer">
-                {{ icon('heart', 'w-4 h-4') }}
+            <button type="submit"
+                    data-wishlist-btn data-produk-id="{{ produk.id }}"
+                    aria-label="{{ 'Hapus ' ~ produk.nama_produk ~ ' dari wishlist' if is_fav else 'Simpan ' ~ produk.nama_produk ~ ' ke wishlist' }}"
+                    aria-pressed="{{ 'true' if is_fav else 'false' }}"
+                    class="w-8 h-8 rounded-full border flex items-center justify-center transition-colors duration-200 cursor-pointer {{ 'bg-red-50 border-red-200 text-red-500 hover:bg-red-100' if is_fav else 'bg-white/95 border-slate-200 text-ink hover:border-red-200 hover:text-red-500' }}">
+                <span data-heart-outline class="{{ 'hidden' if is_fav else '' }}">{{ icon('heart', 'w-4 h-4') }}</span>
+                <span data-heart-filled class="{{ '' if is_fav else 'hidden' }}">{{ icon('heart-fill', 'w-4 h-4') }}</span>
             </button>
         </form>
         {% elif not g.user %}
         <a href="{{ url_for('auth.login', next=request.full_path.rstrip('?')) }}"
            aria-label="Masuk untuk menyimpan {{ produk.nama_produk }} ke wishlist"
-           class="absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-white/95 border border-slate-200 hover:border-brand text-ink hover:text-brand flex items-center justify-center transition">
+           class="absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-white/95 border border-slate-200 hover:border-red-200 text-ink hover:text-red-500 flex items-center justify-center transition-colors duration-200">
+            {{ icon('heart', 'w-4 h-4') }}
+        </a>
+        {% elif g.user %}
+        <a href="{{ url_for('belanja.favorit') if g.user.punya_izin('belanja') else url_for('admin.dashboard') }}"
+           aria-label="Wishlist {{ produk.nama_produk }}"
+           class="absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-white/95 border border-slate-200 text-muted flex items-center justify-center opacity-70"
+           title="Login sebagai pelanggan untuk menyimpan wishlist">
             {{ icon('heart', 'w-4 h-4') }}
         </a>
         {% endif %}
