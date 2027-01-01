@@ -216,6 +216,8 @@
                 <li><a href="{{ url_for('auth.login') }}" class="hover:text-brand transition">Masuk</a></li>
                 <li><a href="{{ url_for('auth.register') }}" class="hover:text-brand transition">Daftar Akun Baru</a></li>
                 {% endif %}
+                <li><a href="{{ url_for('toko.tentang') }}" class="hover:text-brand transition">Tentang {{ app_name }}</a></li>
+                <li><a href="{{ url_for('toko.bantuan') }}" class="hover:text-brand transition">Pusat Bantuan</a></li>
                 <li><a href="{{ url_for('toko.syarat_ketentuan') }}" class="hover:text-brand transition">Syarat &amp; Ketentuan</a></li>
                 <li><a href="{{ url_for('toko.privasi') }}" class="hover:text-brand transition">Kebijakan Privasi</a></li>
                 <li><a href="{{ url_for('toko.kredit_foto') }}" class="hover:text-brand transition">Kredit Foto Produk</a></li>

@@ -1,31 +1,167 @@
 {% extends 'layouts/toko.html' %}
-{% block title %}Bantuan - {{ app_name }}{% endblock %}
-{% block content %}
-<article class="bg-white border border-slate-100 rounded-2xl p-6 space-y-5 max-w-3xl mx-auto">
-    <h1 class="font-display text-3xl font-extrabold">Bantuan</h1>
-    <p>Panduan singkat memakai toko demo {{ app_name }}.</p>
+{% from '_icons.html' import icon %}
+{% block title %}Pusat Bantuan &amp; Dukungan - {{ app_name }}{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/rkswatch-editorial.css') }}">
+{% endblock %}
 
-    <section class="space-y-1">
-        <h2 class="font-display font-bold">Cara berbelanja</h2>
-        <ol class="list-decimal pl-5 text-sm space-y-1">
-            <li>Buka <a href="{{ url_for('toko.jelajah') }}" class="text-brand font-semibold hover:underline">Produk</a> atau pilih kategori di beranda.</li>
+{% block content %}
+<div class="space-y-8 md:space-y-10">
+    <nav aria-label="Breadcrumb" class="text-xs sm:text-sm">
+        <ol class="flex items-center gap-1 text-muted">
+            <li><a href="{{ url_for('toko.beranda') }}" class="inline-flex items-center min-h-8 hover:text-brand transition">Beranda</a></li>
+            <li aria-hidden="true">{{ icon('chevron-right', 'w-4 h-4') }}</li>
+            <li class="font-semibold text-ink" aria-current="page">Bantuan</li>
+        </ol>
+    </nav>
+
+    <!-- SUPPORT HERO -->
+    <section class="bg-white border border-slate-200 rounded-3xl px-6 py-10 sm:p-12 text-center space-y-4">
+        <span class="inline-flex items-center rounded-full bg-brand-soft text-brand text-xs font-semibold px-3 py-1">
+            Layanan Pelanggan {{ app_name }}
+        </span>
+        <h1 class="font-display text-2xl sm:text-4xl font-extrabold text-ink tracking-tight">
+            Pusat Bantuan &amp; Dukungan {{ app_name }}
+        </h1>
+        <p class="text-sm text-muted max-w-xl mx-auto leading-relaxed">
+            Temukan jawaban seputar garansi resmi 24 bulan, pelacakan pengiriman, atau panduan pairing smartwatch Anda.
+        </p>
+        <div class="max-w-lg mx-auto relative pt-1">
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-muted pointer-events-none">
+                {{ icon('search', 'w-4 h-4') }}
+            </span>
+            <input type="search" id="faqSearchInput"
+                   placeholder="Cari topik bantuan (misal: garansi, GPS, baterai)..."
+                   aria-label="Cari topik bantuan"
+                   class="w-full h-11 rounded-full bg-soft border border-slate-200 pl-11 pr-4 text-sm text-ink placeholder:text-muted outline-none focus:bg-white focus:border-brand focus:ring-2 focus:ring-brand/15 transition">
+        </div>
+    </section>
+
+    <!-- 3 TOPIK BANTUAN -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-3">
+            <span class="w-11 h-11 rounded-xl bg-brand-soft text-brand flex items-center justify-center">
+                {{ icon('shield-check', 'w-5 h-5') }}
+            </span>
+            <h2 class="text-sm font-bold text-ink">Garansi &amp; Perbaikan</h2>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">Prosedur klaim garansi resmi {{ app_name }} 24 bulan, cek status servis, dan daftar lokasi service center resmi.</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-3">
+            <span class="w-11 h-11 rounded-xl bg-brand-soft text-brand flex items-center justify-center">
+                {{ icon('truck', 'w-5 h-5') }}
+            </span>
+            <h2 class="text-sm font-bold text-ink">Pengiriman &amp; Pelacakan</h2>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">Pantau nomor resi pesanan Anda, estimasi pengiriman ke seluruh Indonesia, dan syarat retur 7 hari.</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-3">
+            <span class="w-11 h-11 rounded-xl bg-brand-soft text-brand flex items-center justify-center">
+                {{ icon('bluetooth', 'w-5 h-5') }}
+            </span>
+            <h2 class="text-sm font-bold text-ink">Panduan Perangkat</h2>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">Cara menghubungkan smartwatch ke aplikasi {{ app_name }} Health, kalibrasi Dual-Band GPS, dan pembaruan firmware.</p>
+        </div>
+    </section>
+
+    <!-- PANDUAN SINGKAT CARA BERBELANJA -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-6 space-y-3">
+        <h2 class="font-display text-lg font-extrabold text-ink">Cara berbelanja</h2>
+        <ol class="list-decimal pl-5 text-sm text-slate-600 space-y-1.5">
+            <li>Buka <a href="{{ url_for('toko.jelajah') }}" class="text-brand font-semibold hover:underline">Produk</a> atau pilih kategori melalui menu di atas.</li>
             <li>Buka detail produk, pilih warna dan ukuran, lalu tambahkan ke keranjang.</li>
-            <li>Masuk atau daftar akun, cek keranjang, lalu lanjut ke checkout.</li>
-            <li>Pilih alamat pengiriman dan metode pembayaran, kemudian unggah bukti pembayaran (simulasi).</li>
-            <li>Pantau status pesanan di menu pesanan akun.</li>
+            <li>Masuk atau daftar akun, periksa keranjang, lalu lanjut ke halaman checkout.</li>
+            <li>Pilih alamat pengiriman dan metode pembayaran, lalu unggah bukti pembayaran (simulasi).</li>
+            <li>Pantau status pesanan di menu Pesanan Saya.</li>
         </ol>
     </section>
 
-    <section class="space-y-1">
-        <h2 class="font-display font-bold">Pembayaran &amp; pengiriman</h2>
-        <p class="text-sm">Detail rekening, ongkos kirim, dan estimasi pengiriman tampil di halaman checkout. Jangan melakukan transfer sungguhan karena ini toko demo.</p>
-    </section>
+    <!-- FAQ + HUBUNGI DUKUNGAN -->
+    <section class="grid grid-cols-1 lg:grid-cols-[1.3fr_0.9fr] gap-5 items-start">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
+            <div>
+                <h2 class="font-display text-lg font-extrabold text-ink">Pertanyaan yang Sering Diajukan</h2>
+                <p class="text-xs sm:text-sm text-muted mt-0.5">Klik pertanyaan di bawah ini untuk melihat penjelasan lengkap.</p>
+            </div>
+            {% set default_faqs = [
+                {'pertanyaan': 'Bagaimana cara mengklaim garansi resmi RKSWATCH 24 bulan?', 'jawaban': 'Siapkan nomor pesanan RKSWATCH atau kartu garansi digital pada halaman Riwayat Pesanan, lalu ajukan tiket klaim melalui tim dukungan kami.'},
+                {'pertanyaan': 'Apakah smartwatch RKSWATCH kompatibel dengan iPhone dan Android?', 'jawaban': 'Ya, seluruh lini smartwatch dan smartband RKSWATCH mendukung Android 9.0+ dan iOS 14.0+ melalui aplikasi RKSWATCH Health.'},
+                {'pertanyaan': 'Apakah RKSWATCH Fit Pro dan Elite X aman digunakan berenang?', 'jawaban': 'Keduanya memiliki sertifikasi ketahanan air 5ATM dan IP68, aman untuk berenang di kolam, kehujanan, dan aktivitas olahraga luar ruangan. Hindari sauna atau menyelam laut dalam.'},
+                {'pertanyaan': 'Berapa lama estimasi pengiriman pesanan dari RKSWATCH?', 'jawaban': 'Detail ongkos kirim dan estimasi pengiriman ditampilkan langsung di halaman checkout. Pengiriman standar memakan waktu 2–5 hari kerja tergantung wilayah tujuan.'},
+                {'pertanyaan': 'Bagaimana cara menjaga kesehatan baterai smartwatch?', 'jawaban': 'Gunakan kabel charger magnetik resmi RKSWATCH, hindari membiarkan baterai habis total dalam waktu lama, dan aktifkan pembaruan firmware berkala di aplikasi RKSWATCH Health.'},
+            ] %}
+            {% set tampil_faq = faq_list if (faq_list is defined and faq_list) else default_faqs %}
+            <div class="space-y-3" id="faqAccordionList">
+                {% for item in tampil_faq %}
+                <details class="group bg-soft rounded-2xl p-4 border border-slate-200 open:bg-white open:border-brand/40 transition"
+                         data-faq-item{% if loop.first %} open{% endif %}>
+                    <summary class="font-semibold text-sm text-ink cursor-pointer list-none flex items-center justify-between gap-3">
+                        <span>{{ item.pertanyaan }}</span>
+                        <span class="w-7 h-7 rounded-full bg-white border border-slate-200 group-open:bg-brand group-open:border-brand group-open:text-white flex items-center justify-center shrink-0 transition">
+                            {{ icon('chevron-down', 'w-4 h-4 group-open:rotate-180 transition') }}
+                        </span>
+                    </summary>
+                    <p class="text-xs sm:text-sm text-muted mt-3 leading-relaxed">{{ item.jawaban }}</p>
+                </details>
+                {% endfor %}
+            </div>
+            <p class="hidden text-sm text-muted text-center py-4" id="faqEmptyState">Tidak ada topik FAQ yang cocok dengan pencarian Anda.</p>
+        </div>
 
-    <section class="space-y-1">
-        <h2 class="font-display font-bold">Pertanyaan lain</h2>
-        <p class="text-sm">Pertanyaan yang sering diajukan (garansi, kompatibilitas, ketahanan air, pengiriman) ada di bagian Pertanyaan Umum pada <a href="{{ url_for('toko.beranda') }}" class="text-brand font-semibold hover:underline">beranda</a>.</p>
-    </section>
+        <div class="space-y-4">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
+                <div>
+                    <h2 class="font-display text-lg font-extrabold text-ink">Hubungi Tim Dukungan</h2>
+                    <p class="text-xs text-muted mt-0.5">Balasan rata-rata dalam waktu kurang dari 2 jam kerja.</p>
+                </div>
+                <form data-support-demo-form class="space-y-3" novalidate>
+                    <div>
+                        <label for="supportName" class="block text-xs font-semibold text-ink mb-1">Nama Lengkap</label>
+                        <input id="supportName" type="text" required placeholder="Nama Anda"
+                               class="w-full h-10 rounded-xl bg-soft border border-slate-200 px-3.5 text-sm text-ink outline-none focus:bg-white focus:border-brand focus:ring-2 focus:ring-brand/15 transition">
+                    </div>
+                    <div>
+                        <label for="supportEmail" class="block text-xs font-semibold text-ink mb-1">Alamat Email</label>
+                        <input id="supportEmail" type="email" required placeholder="nama@email.com"
+                               class="w-full h-10 rounded-xl bg-soft border border-slate-200 px-3.5 text-sm text-ink outline-none focus:bg-white focus:border-brand focus:ring-2 focus:ring-brand/15 transition">
+                    </div>
+                    <div>
+                        <label for="supportTopic" class="block text-xs font-semibold text-ink mb-1">Topik Bantuan</label>
+                        <select id="supportTopic"
+                                class="w-full h-10 rounded-xl bg-soft border border-slate-200 px-3.5 text-sm text-ink outline-none focus:bg-white focus:border-brand focus:ring-2 focus:ring-brand/15 transition">
+                            <option>Klaim Garansi &amp; Servis</option>
+                            <option>Pengiriman &amp; Pelacakan</option>
+                            <option>Panduan Perangkat</option>
+                            <option>Lainnya</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="supportMsg" class="block text-xs font-semibold text-ink mb-1">Pesan Anda</label>
+                        <textarea id="supportMsg" rows="3" required placeholder="Jelaskan kendala atau nomor pesanan Anda..."
+                                  class="w-full rounded-xl bg-soft border border-slate-200 px-3.5 py-2.5 text-sm text-ink outline-none focus:bg-white focus:border-brand focus:ring-2 focus:ring-brand/15 transition resize-y"></textarea>
+                    </div>
+                    <button type="submit" class="w-full h-11 rounded-full bg-dark hover:bg-dark-hover text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition cursor-pointer">
+                        {{ icon('send', 'w-4 h-4') }}
+                        <span>Kirim Pesan</span>
+                    </button>
+                    <p class="hidden text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2"
+                       data-support-demo-notice role="status"></p>
+                    <p class="text-[11px] text-muted">Formulir ini hanya simulasi pada toko demo (tidak mengirim tiket ke server). Baca juga
+                        <a href="{{ url_for('toko.syarat_ketentuan') }}" class="text-brand font-semibold hover:underline">Syarat &amp; Ketentuan</a> dan
+                        <a href="{{ url_for('toko.privasi') }}" class="text-brand font-semibold hover:underline">Privasi</a>.
+                    </p>
+                </form>
+            </div>
 
-    <p class="text-xs text-muted pt-2">Baca juga <a href="{{ url_for('toko.syarat_ketentuan') }}" class="text-brand font-semibold hover:underline">Syarat &amp; Ketentuan</a> dan <a href="{{ url_for('toko.privasi') }}" class="text-brand font-semibold hover:underline">Privasi</a>.</p>
-</article>
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 flex items-center gap-3.5">
+                <span class="w-11 h-11 rounded-full bg-brand-soft text-brand flex items-center justify-center shrink-0">
+                    {{ icon('phone', 'w-5 h-5') }}
+                </span>
+                <div class="min-w-0">
+                    <strong class="block text-sm text-ink">Hotline Resmi {{ app_name }}</strong>
+                    <a href="tel:+627784698567" class="text-sm font-semibold text-brand hover:underline">+62 (778) 469-8567</a>
+                    <div class="text-xs text-muted">{{ config.TOKO_JAM_BUKA }}</div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
 {% endblock %}

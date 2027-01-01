@@ -584,3 +584,39 @@ document.querySelectorAll("[data-nav-dropdown-wrap]").forEach(function (wrap) {
         });
     });
 })();
+
+// Pencarian FAQ & simulasi form dukungan di halaman /bantuan
+(function () {
+    const faqInput = document.getElementById("faqSearchInput");
+    if (faqInput) {
+        const items = Array.from(document.querySelectorAll("[data-faq-item]"));
+        const emptyEl = document.getElementById("faqEmptyState");
+        faqInput.addEventListener("input", function () {
+            const q = faqInput.value.toLowerCase().trim();
+            let visible = 0;
+            items.forEach(function (item) {
+                const match = !q || item.textContent.toLowerCase().includes(q);
+                item.classList.toggle("hidden", !match);
+                if (match) {
+                    visible += 1;
+                }
+            });
+            if (emptyEl) {
+                emptyEl.classList.toggle("hidden", visible > 0);
+            }
+        });
+    }
+
+    const demoForm = document.querySelector("[data-support-demo-form]");
+    if (demoForm) {
+        demoForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            const notice = demoForm.querySelector("[data-support-demo-notice]");
+            if (notice) {
+                notice.textContent = "Terima kasih! Ini adalah toko demo sehingga pesan tidak dikirim ke server.";
+                notice.classList.remove("hidden");
+            }
+            demoForm.reset();
+        });
+    }
+})();
