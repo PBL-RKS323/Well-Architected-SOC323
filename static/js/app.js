@@ -328,3 +328,99 @@ document.querySelectorAll("[data-tabs]").forEach(function (wadah) {
     });
     pilih(0, false);
 });
+
+// Dropdown Kategori di navbar desktop (hover & klik, tutup dengan Escape / klik luar)
+document.querySelectorAll("[data-nav-dropdown-wrap]").forEach(function (wrap) {
+    const btn = wrap.querySelector("[data-nav-dropdown]");
+    const menu = wrap.querySelector("[data-nav-dropdown-menu]");
+    if (!btn || !menu) {
+        return;
+    }
+    const chevron = btn.querySelector("svg");
+    let open = false;
+    let pinned = false;
+
+    const setOpen = function (state) {
+        open = state;
+        menu.classList.toggle("hidden", !state);
+        btn.setAttribute("aria-expanded", String(state));
+        if (chevron) {
+            chevron.classList.toggle("rotate-180", state);
+        }
+    };
+
+    wrap.addEventListener("mouseenter", function () {
+        setOpen(true);
+    });
+    wrap.addEventListener("mouseleave", function () {
+        if (!pinned) {
+            setOpen(false);
+        }
+    });
+    btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (pinned) {
+            pinned = false;
+            setOpen(false);
+        } else {
+            pinned = true;
+            setOpen(true);
+        }
+    });
+    menu.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            pinned = false;
+            setOpen(false);
+        });
+    });
+    document.addEventListener("click", function (e) {
+        if (open && !wrap.contains(e.target)) {
+            pinned = false;
+            setOpen(false);
+        }
+    });
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && open) {
+            const restoreFocus = wrap.contains(document.activeElement);
+            pinned = false;
+            setOpen(false);
+            if (restoreFocus) {
+                btn.focus();
+            }
+        }
+    });
+});
+
+// Menu navigasi seluler (mobile hamburger toggle)
+(function () {
+    const toggle = document.querySelector("[data-mobile-menu-toggle]");
+    const panel = document.getElementById("navMobileMenu");
+    if (!toggle || !panel) {
+        return;
+    }
+    const iconOpen = toggle.querySelector('[data-menu-icon="open"]');
+    const iconClose = toggle.querySelector('[data-menu-icon="close"]');
+
+    const setMenu = function (show) {
+        panel.classList.toggle("hidden", !show);
+        toggle.setAttribute("aria-expanded", String(show));
+        toggle.setAttribute("aria-label", show ? "Tutup menu navigasi" : "Buka menu navigasi");
+        if (iconOpen) { iconOpen.classList.toggle("hidden", show); }
+        if (iconClose) { iconClose.classList.toggle("hidden", !show); }
+    };
+
+    toggle.addEventListener("click", function () {
+        setMenu(panel.classList.contains("hidden"));
+    });
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !panel.classList.contains("hidden")) {
+            setMenu(false);
+            toggle.focus();
+        }
+    });
+    panel.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            setMenu(false);
+        });
+    });
+})();
